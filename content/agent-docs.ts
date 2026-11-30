@@ -1,4 +1,4 @@
-import { ADD_ONS, AUDIT_BUILD_NOTE, AUDIT_DELIVERABLES, AUDIT_HELP, AUDIT_PROMISE, BOOKING_PRIVACY, CARE, DOORS, EVERY_TIER, FIT_CALL, HOSTING, HOSTING_LITE, PRESENCE, TIERS, WEBSITES } from './pricing';
+import { ADD_ONS, CUSTOM_APP, AUDIT_BUILD_NOTE, AUDIT_DELIVERABLES, AUDIT_HELP, AUDIT_PROMISE, BOOKING_PRIVACY, CARE, DOORS, EVERY_TIER, FIT_CALL, HOSTING, HOSTING_LITE, PRESENCE, TIERS, WEBSITES } from './pricing';
 import { FAQ_GROUPS, faqGroup } from './faq';
 import { MODULES } from './modules';
 import { MODULE_DETAILS } from './module-details';
@@ -52,9 +52,10 @@ const pricingMarkdown = (generated: string): string => {
 
 ## Where to start
 
-Three ways in, each starting with the free 30-minute call (${ORIGIN}${FIT_CALL}):
+Four ways in, each starting with the free 30-minute call (${ORIGIN}${FIT_CALL}):
 
 ${DOORS.map((d) => `- **${d.name}: ${priceText(d)}${d.per ? ` ${d.per}` : ''}.** ${d.line} More: ${abs(d.more)}`).join('\n')}
+- **${CUSTOM_APP.name}: ${priceText(CUSTOM_APP)}.** ${CUSTOM_APP.note} More: ${abs('/pricing/#custom-app')}
 
 "From" means the price starts there; your exact price is set in writing before work starts.
 
@@ -63,6 +64,7 @@ ${DOORS.map((d) => `- **${d.name}: ${priceText(d)}${d.per ? ` ${d.per}` : ''}.**
 | Tier | Name | Price | Terms |
 |---|---|---|---|
 ${TIERS.map((t) => `| ${t.op.replace('TIER ', '')} | ${cell(t.name)} (${cell(t.sub)}) | ${priceText(t)} | ${cell(t.per ?? '')} |`).join('\n')}
+| — | ${CUSTOM_APP.name} | ${priceText(CUSTOM_APP)} | ${CUSTOM_APP.per} |
 | — | ${CARE.name} (${CARE.where.toLowerCase()}) | ${CARE.price} | ${CARE.per} |
 | — | ${PRESENCE.name}: ${lower(PRESENCE.first.name)} | ${PRESENCE.first.price} | on a call |
 | — | ${PRESENCE.name}: ${PRESENCE.sprint.name} | ${PRESENCE.sprint.price} | ${PRESENCE.sprint.per} |
@@ -83,6 +85,14 @@ ${t.sub}. ${t.forWho}
 ${bullets(t.includes)}
 
 Next step: [${t.cta.label}](${abs(t.cta.href)})`).join('\n\n')}
+
+## ${CUSTOM_APP.name}, ${priceText(CUSTOM_APP)} (${CUSTOM_APP.per})
+
+${CUSTOM_APP.note}
+
+${bullets(CUSTOM_APP.includes)}
+
+Next step: [${CUSTOM_APP.cta.label}](${abs(CUSTOM_APP.cta.href)})
 
 ## What the audit leaves you with
 
@@ -316,6 +326,7 @@ export const pricingJsonLd = () => {
     ...TIERS.filter((t) => dollars(t.price) > 0).flatMap((t) => t.id === 'recon'
       ? [offer(`${t.sub} (remote)`, audit.remote, '/book/', t.forWho), offer(`${t.sub} (in person, San Diego)`, audit.inPerson, '/book/?event=in-person', t.forWho)]
       : [offer(`${t.name}: ${t.sub}`, t.price, t.cta.href, t.forWho, { monthly: monthly(t.per), from: t.from })]),
+    offer(CUSTOM_APP.name, CUSTOM_APP.price, '/pricing/#custom-app', `${CUSTOM_APP.note} It includes: ${CUSTOM_APP.includes.map(lower).join('; ')}.`, { from: true }),
     offer(`${CARE.name} (${CARE.where.toLowerCase()})`, CARE.price, '/contact/?topic=care', CARE.includes.join('. ') + '.', { monthly: true }),
     ...ADD_ONS.filter((a) => dollars(a.price) > 0).map((a) => offer(`Add-on: ${a.name}`, a.price, '/pricing/#add-ons', a.note, { from: /from/i.test(a.price) })),
     offer(`${PRESENCE.name} (${lower(PRESENCE.first.name)})`, '0', FIT_CALL, `${PRESENCE.what} ${PRESENCE.first.note}`),

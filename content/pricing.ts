@@ -32,15 +32,15 @@ export const TIERS: Tier[] = [
     cta: { label: 'Book the audit', href: '/book/' },
   },
   {
-    id: 'foundation', op: 'TIER 02', name: 'Foundation', price: '$1,950', from: true, per: 'one time', sub: 'Command Center install',
-    forWho: 'You want one dashboard for your files, notes, docs and one AI agent.',
-    includes: ['Installed on a machine you own', 'Up to 6 modules, switched on for how you work', 'One AI agent, set up and briefed', 'A stock theme (Field Manual, Harbor and more)', 'Your files organized into one structure', 'One 90-minute training session, 14 days of support'],
+    id: 'foundation', op: 'TIER 02', name: 'Foundation', price: '$1,950', from: true, per: 'one time', sub: 'House call and install',
+    forWho: 'You want it set up for you: your gear checked, one dashboard installed, and your AI taught your business.',
+    includes: ['A house call: in person in San Diego, or by video call anywhere', 'What you already own checked first: your computer, network and accounts', 'Your Command Center installed on a machine you own, up to 6 modules', 'Your business written down for AI: services, prices, policies, common questions and how you talk', 'Connected to the AI you already pay for: ChatGPT, Claude, Grok or Gemini', 'One AI agent set up, with five real jobs tested on your own work', 'Your files organized into one structure, on a stock theme', 'One 90-minute training session, 14 days of support'],
     cta: { label: 'Start with Foundation', href: '/contact/?topic=foundation' },
   },
   {
-    id: 'operator', op: 'TIER 03', name: 'Operator', price: '$4,950', from: true, per: 'one time', sub: 'Full build', featured: true,
-    forWho: 'You want the whole super app, in your brand, with your old apps moved in.',
-    includes: ['Every module, switched on or off as you like', 'Up to 3 AI agents with their own jobs', 'A custom theme built from your brand', 'Your notes, docs and files moved in from your old apps', 'Two workflows built end to end', 'Two training sessions, 30 days of support'],
+    id: 'operator', op: 'TIER 03', name: 'Operator', price: '$4,950', from: true, per: 'one time', sub: 'House call and full build', featured: true,
+    forWho: 'You want the whole system in your brand, your old apps moved in and two jobs running for you.',
+    includes: ['Everything in Foundation, with every module on or off as you like', 'Up to 3 AI agents with their own jobs', 'Your notes, docs and files moved in from your old apps, and added to what your AI knows', 'Two workflows built end to end', 'A custom theme built from your brand', 'Two training sessions, 30 days of support'],
     cta: { label: 'Build the full system', href: '/contact/?topic=operator' },
   },
   {
@@ -202,6 +202,19 @@ export const FIT_CALL = '/book/?event=fit';
 export const FREE_PREVIEW_CALL = `${FIT_CALL}&for=preview`;
 export const FREE_REPORT_CALL = `${FIT_CALL}&for=report`;
 
+// 2026-11-30 DRAFT (waits on Bruce): a custom app gets a starting price on /pricing/ so the page reads as four lines:
+// websites, the audit, the house call and a custom app. The number is Claude's recommendation, between the two builds;
+// nobody has paid it yet. It is NOT a fourth door: outside /pricing/ the home page still says "Scoped" until Bruce says.
+// Same day: Foundation and Operator are worded as what Bruce does (he comes out, checks the gear, installs, connects,
+// and writes the business down so any AI the owner already pays for knows it), since the software itself is headed to
+// open source. Same prices.
+export const CUSTOM_APP = {
+  name: 'Custom app', price: '$2,950', from: true, per: 'scoped in writing',
+  note: 'Software that doesn’t exist yet, built around how you work, for the web or your phone.',
+  includes: ['One job done well: the screens, the sign-in and the data behind it', 'Runs on a machine or an account you own', 'Scope, price and timeline in writing before work starts', 'Training on your real work, and 30 days of fixes after launch'],
+  cta: { label: 'Book a free call', href: FIT_CALL },
+};
+
 // 2026-10-22 (Bruce): three doors. Outside /pricing/ these are the only prices the site shows, always worded this way,
 // each with one button to the free call. Every other price lives on /pricing/ (and /pricing.md), and the audit's own
 // pages show its in-person price. No "was" or "normally" prices anywhere (Bus. & Prof. Code §17501).
@@ -215,6 +228,6 @@ export const DOORS: Door[] = [
     line: 'Your workflow mapped, the first things worth fixing ranked, and a 30-day plan you can run without me.',
     cta: { label: 'Book a free call', href: FIT_CALL }, more: '/ai-leverage-audit/' },
   { id: 'command-center', name: 'Command Center', price: tierById('foundation').price, from: true,
-    line: 'One private dashboard for your files, docs, tasks and AI agents, built to how you work, on a machine you own.',
+    line: 'I come out, check the gear you own, install one private dashboard and teach your AI your business.',
     cta: { label: 'Book a free call', href: FIT_CALL }, more: '/command-center/' },
 ];

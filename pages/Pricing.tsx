@@ -11,7 +11,7 @@ import { Loadout } from '../components/offers/Loadout';
 import { PresenceCards, WebsiteCards } from '../components/offers/WebsiteCards';
 import { useHashScroll } from '../components/offers/useHashScroll';
 import { COMPARE_ROWS, COMPARE_TIERS, auditPrices, tier } from '../components/offers/tiers';
-import { ADD_ONS, DOORS, EVERY_TIER, FIT_CALL, TIERS, type Tier, HOSTING, HOSTING_LITE, PRESENCE, WEBSITES } from '../content/pricing';
+import { ADD_ONS, CUSTOM_APP, DOORS, EVERY_TIER, FIT_CALL, TIERS, type Tier, HOSTING, HOSTING_LITE, PRESENCE, WEBSITES } from '../content/pricing';
 import { faqGroup } from '../content/faq';
 import { LOOPS } from '../content/media';
 
@@ -31,7 +31,7 @@ export const Pricing: React.FC = () => {
   const brief = LOOPS.missionBrief;
   const steps = [
     ['01', 'Recon', `The ${audit.remote} audit maps how you work and names the first things worth fixing.`],
-    ['02', 'Build', 'Your Command Center goes on a machine you own, with only the modules you use.'],
+    ['02', 'Build', 'I come out, check the gear you own and install your Command Center, with only the modules you use.'],
     ['03', 'Train', 'You and your people learn it on your real work, not a demo.'],
     ['04', 'Command', 'I host it and keep it current, or care for it on your machine. New features roll in; your theme stays yours.'],
   ];
@@ -41,7 +41,7 @@ export const Pricing: React.FC = () => {
       <PageIntro
         op="OP-05" tag="Pricing"
         title={<>Pay once. <span className="sig">Own the system.</span></>}
-        sub={<p>Start with a clear plan. Add a build when it makes sense. The audit is a plan and one thing you keep. Foundation and Operator are builds: I install the software on a machine you own, paid once. After that, monthly is optional: Command, where I host it for you, or care on your own machine. Stop either anytime.</p>}
+        sub={<p>Start with a clear plan. Add a build when it makes sense. The audit is a plan and one thing you keep. Foundation and Operator are house calls: I check the gear you already own, install your Command Center on it, connect your accounts and write your business down so the AI you already pay for knows it. Paid once. After that, monthly is optional: Command, where I host it for you, or care on your own machine. Stop either anytime.</p>}
         actions={<>
           <a href="#loadout" className="btn btn-primary">Build your loadout <ArrowRight size={18} /></a>
           <Link to={FIT_CALL} className="btn btn-outline">Book a free call</Link>
@@ -56,9 +56,9 @@ export const Pricing: React.FC = () => {
         }
       />
 
-      {/* ── the three doors, pointing down the page ── */}
-      <nav aria-label="Three ways in" className="border-b border-line bg-ground-2">
-        <ol className="container-x grid divide-y divide-line md:grid-cols-3 md:divide-x md:divide-y-0">
+      {/* ── four lines, pointing down the page: the three doors and the custom app (2026-11-30 draft) ── */}
+      <nav aria-label="Four ways in" className="border-b border-line bg-ground-2">
+        <ol className="container-x grid divide-y divide-line md:grid-cols-4 md:divide-x md:divide-y-0">
           {DOORS.map((d) => (
             <li key={d.id}>
               <a href={DOOR_ANCHOR[d.id]} className="group flex items-baseline justify-between gap-4 py-4 md:flex-col md:items-start md:gap-1 md:px-6 md:py-5">
@@ -67,6 +67,12 @@ export const Pricing: React.FC = () => {
               </a>
             </li>
           ))}
+          <li>
+            <a href="#custom-app" className="group flex items-baseline justify-between gap-4 py-4 md:flex-col md:items-start md:gap-1 md:px-6 md:py-5">
+              <span className="font-semibold text-ink">{CUSTOM_APP.name} <span aria-hidden="true" className="text-ink-3 group-hover:text-ink">↓</span></span>
+              <span className="display text-2xl md:text-3xl group-hover:text-signal-text"><span className="label mr-1.5 align-middle">from </span><span className="tabular-nums">{CUSTOM_APP.price}</span></span>
+            </a>
+          </li>
         </ol>
       </nav>
 
@@ -101,11 +107,28 @@ export const Pricing: React.FC = () => {
           <SectionHeader num="02" label="Tiers" />
           <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
             <Display className="reveal text-5xl md:text-6xl">Pick a tier. <span className="sig">Same standard.</span></Display>
-            <p className="reveal hidden text-lg text-ink-2 md:block">The audit tells you what’s worth building. Foundation gets you one dashboard and an agent. Operator is the whole system in your brand. Command: I host it and keep it current.</p>
+            <p className="reveal hidden text-lg text-ink-2 md:block">The audit tells you what’s worth building. Foundation is the house call: your gear checked, one dashboard installed and your AI taught your business. Operator is the whole system in your brand. Command: I host it and keep it current.</p>
           </div>
           <Swipe label="Tiers" desktop="md:grid md:grid-cols-2 md:gap-4 xl:grid-cols-4" className="mt-8 md:mt-10">
             {ladder.map((t) => <TierCard key={t.id} t={t} />)}
           </Swipe>
+          <div id="custom-app" className="reveal mt-6 grid scroll-mt-24 gap-4 border-theme border-signal bg-ground p-5 rounded-theme-lg md:mt-4 md:gap-6 md:p-6 lg:grid-cols-[0.9fr_1.6fr_auto] lg:items-center">
+            <div>
+              <p className="label">No dashboard needed</p>
+              <p className="display mt-2 text-3xl">{CUSTOM_APP.name}</p>
+              <p className="display mt-2 text-3xl md:mt-3"><span className="label mr-1.5 align-middle">from</span>{CUSTOM_APP.price} <span className="label align-middle">{CUSTOM_APP.per}</span></p>
+            </div>
+            <div>
+              <p className="text-ink-2">{CUSTOM_APP.note}</p>
+              <ul className="mt-4 grid gap-2 text-[15px] text-ink sm:grid-cols-2">
+                {CUSTOM_APP.includes.map((x) => <Check key={x}>{x}</Check>)}
+              </ul>
+            </div>
+            <div className="flex flex-col gap-3">
+              <Link to={CUSTOM_APP.cta.href} className="btn btn-primary">{CUSTOM_APP.cta.label}</Link>
+              <Link to="/#built" className="btn btn-outline">See what’s built</Link>
+            </div>
+          </div>
           <div className="reveal panel mt-6 grid gap-4 p-5 md:mt-4 md:gap-6 md:p-6 lg:grid-cols-[0.9fr_1.6fr_auto] lg:items-center">
             <div>
               <p className="label">{gov.op}</p>
