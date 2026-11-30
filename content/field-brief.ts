@@ -46,4 +46,4 @@ export const FIELD_BRIEF = {
 
 /** Pages where the prompt never shows: someone is already booking, writing in, inside the full-screen demo, or on the
  * link-in-bio page (/links/), which is only links. */
-export const NO_PROMPT_PATHS = ['/websites', '/book', '/contact', '/ai-leverage-audit', '/live-demo', '/review', '/privacy-policy', '/sms-consent', '/links'];
+export const NO_PROMPT_PATHS = ['/websites', '/book', '/contact', '/ai-leverage-audit', '/live-demo', '/review', '/privacy-policy', '/sms-consent', '/links', '/ig'];

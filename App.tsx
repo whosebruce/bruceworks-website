@@ -5,6 +5,8 @@ import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { FieldBriefPrompt } from './components/FieldBrief';
 import { RouteMetadata } from './components/RouteMetadata';
+import { AdPixels } from './components/Tracking';
+import { TAGGED_LINKS } from './content/tracking';
 import { ThemeProvider } from './theme/ThemeProvider';
 
 // Pages. Home loads with the app (it's where most visits start); every other page loads when it's opened, so the
@@ -51,6 +53,7 @@ function App() {
     <Router>
       <ScrollToTop />
       <RouteMetadata />
+      <AdPixels />
       <div className="flex min-h-screen flex-col bg-ground text-ink-2">
         <AnnouncementBar />
         <Header />
@@ -80,6 +83,8 @@ function App() {
             <Route path="/case-studies" element={<CaseStudies />} />
             <Route path="/case-studies/:slug" element={<CaseStudy />} />
             <Route path="/links" element={<Links />} />
+            {/* the short addresses Bruce hands out, each counted under its own name (content/tracking.ts) */}
+            {TAGGED_LINKS.map((t) => <Route key={t.path} path={t.path} element={t.shows === 'links' ? <Links /> : <Home />} />)}
             <Route path="*" element={<NotFound />} />
           </Routes>
           </React.Suspense>

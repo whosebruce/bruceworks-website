@@ -162,7 +162,26 @@
     <link rel="preload" href="/fonts/BigShouldersDisplay-800.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- Cloudflare Web Analytics -->
-    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"9aa1822720be4e7f8482d161fdb5ed75"}'></script>
+    <script>
+      // The visit counter (cookieless). bruceworks.net/?count=off keeps this browser out of the counts from then on and
+      // ?count=on puts it back, so Bruce's own devices don't pad the numbers; automated browsers are never counted.
+      // content/tracking.ts has the rest.
+      (function () {
+        var off = false;
+        try {
+          var q = new URLSearchParams(window.location.search).get('count');
+          if (q === 'off') localStorage.setItem('bw.nocount', '1');
+          if (q === 'on') localStorage.removeItem('bw.nocount');
+          off = localStorage.getItem('bw.nocount') === '1';
+        } catch (e) {}
+        if (off || navigator.webdriver) return;
+        var s = document.createElement('script');
+        s.defer = true;
+        s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        s.setAttribute('data-cf-beacon', '{"token":"9aa1822720be4e7f8482d161fdb5ed75"}');
+        document.head.appendChild(s);
+      })();
+    </script>
     <!-- End Cloudflare Web Analytics -->
   </head>
   <body class="flex flex-col min-h-screen">

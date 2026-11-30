@@ -4,6 +4,23 @@ Every release of [bruceworks.net](https://bruceworks.net). The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/)
 for the site as a whole (see "Releases" in the README).
 
+## [2.16.0] - 2026-11-29
+
+### Added
+- **Short addresses that say where a visitor came from**: `bruceworks.net/ig` (Instagram bio, shows the Links page),
+  `/g` (Google Business Profile), `/card` (business cards, flyers and printed codes) and `/mail` (email signature),
+  which show the home page. Cloudflare's visit counter lists each under its own name, so visits that used to pile up
+  under "direct" split by where the link was handed out. They stay out of search (noindex, off the sitemap). The list
+  is in `content/tracking.ts`.
+- **A don't-count-me switch**: opening `bruceworks.net/?count=off` on a phone or computer keeps that browser out of
+  the visit counts from then on, and `?count=on` puts it back. Automated browsers are never counted. A browser that is
+  switched off sees one small line at the bottom of the footer saying so, with "Count it again".
+- **Ad pixels, built and switched off**: the Meta pixel and the Google tag load only once an id is set in
+  `content/tracking.ts`, and never for a browser that sends Global Privacy Control, used the off switch, or isn't
+  counted. With an id set the footer shows one line about ad cookies with "Turn off ad cookies". No id is set in this
+  release, so no cookie is placed and nothing new shows. `docs/ADS-PIXELS.md` has the steps and the privacy wording
+  for switching them on.
+
 ## [2.15.2] - 2026-11-20
 
 ### Added

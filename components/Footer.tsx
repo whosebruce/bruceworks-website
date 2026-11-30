@@ -6,6 +6,7 @@ import { Logo } from './Logo';
 import { ThemeRow } from './ThemePicker';
 import { FieldBriefFooter } from './FieldBrief';
 import { BbbSeal } from './BbbSeal';
+import { TrackingNotice } from './Tracking';
 
 // The channels, as their own logos (Bruce, 2026-11-15; LinkedIn added). YouTube, Instagram and Facebook are the Simple
 // Icons shapes (CC0, simple-icons 16.36.0). Simple Icons no longer carries LinkedIn, so its "in" is drawn here.
@@ -84,5 +85,6 @@ export const Footer: React.FC = () => (
         <div className="hidden flex-wrap items-center gap-3 md:flex"><span className="label">Theme</span><ThemeRow compact /></div>
       </div>
     </div>
+    <TrackingNotice />
   </footer>
 );

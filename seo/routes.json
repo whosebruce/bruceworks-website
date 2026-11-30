@@ -520,6 +520,37 @@
       "description": "Rate your experience with Bruce Works and share feedback directly with Bruce.",
       "robots": "noindex,nofollow",
       "sitemap": null
+    },
+    {
+      "path": "/ig/",
+      "title": "Links | Bruce Works LLC",
+      "description": "Bruce Works in one place: book a free call, the website, the BBB Accredited Business profile, Bruce Works OS, Redlyn, Chalklyn and the Bruce Works channels.",
+      "robots": "noindex,follow",
+      "sitemap": null
+    },
+    {
+      "path": "/g/",
+      "title": "Bruce Works LLC | Websites, Custom Apps and AI for Small Businesses",
+      "description": "The handyman for the digital side of your business: websites built for phones, custom apps, and AI agents that do real work. Local business? See your homepage before you pay.",
+      "ogDescription": "Websites, custom apps and AI agents for small businesses, done for you by a service-disabled veteran-owned company. Run a local business? See your homepage before you pay.",
+      "robots": "noindex,follow",
+      "sitemap": null
+    },
+    {
+      "path": "/card/",
+      "title": "Bruce Works LLC | Websites, Custom Apps and AI for Small Businesses",
+      "description": "The handyman for the digital side of your business: websites built for phones, custom apps, and AI agents that do real work. Local business? See your homepage before you pay.",
+      "ogDescription": "Websites, custom apps and AI agents for small businesses, done for you by a service-disabled veteran-owned company. Run a local business? See your homepage before you pay.",
+      "robots": "noindex,follow",
+      "sitemap": null
+    },
+    {
+      "path": "/mail/",
+      "title": "Bruce Works LLC | Websites, Custom Apps and AI for Small Businesses",
+      "description": "The handyman for the digital side of your business: websites built for phones, custom apps, and AI agents that do real work. Local business? See your homepage before you pay.",
+      "ogDescription": "Websites, custom apps and AI agents for small businesses, done for you by a service-disabled veteran-owned company. Run a local business? See your homepage before you pay.",
+      "robots": "noindex,follow",
+      "sitemap": null
     }
   ],
   "staticPages": [
