@@ -12,25 +12,23 @@ One release, in this order:
    Either one alone works.
 2. Add the section below to `public/privacy-policy/index.html`, after "Email list (the Field Brief)", and move the
    policy's effective date to the release date. Change the "Data sharing" paragraph as noted under the section.
-3. Build, then open the site in a normal browser and check: the footer shows the ad-cookie line; "Turn off ad
-   cookies" reloads the page with neither pixel loading; a browser sending Global Privacy Control loads neither.
+3. Build, then open the site in a normal browser and check: the footer shows the ad-cookie line; "Turn off" reloads the page with neither pixel loading; a browser sending Global Privacy Control loads neither.
 4. In Meta Events Manager and Google Ads, confirm page views arrive.
 
 ## What a visitor sees
 
 One line of small print at the bottom of the footer, no pop-up:
 
-> This site uses cookies from Meta and Google to show Bruce Works ads to people who visited. Turn off ad cookies ·
-> Privacy policy
+> This site uses cookies. Turn off · Privacy policy
 
-A browser that sends Global Privacy Control, used "Turn off ad cookies", or opened `?count=off` gets no pixel.
+A browser that sends Global Privacy Control, used "Turn off", or opened `?count=off` gets no pixel.
 
 ## Privacy policy section (draft, for Bruce to approve)
 
 ```html
 <h2 id="advertising-cookies">Advertising cookies</h2>
 <p>This site uses the Meta Pixel and the Google tag. They place cookies in your browser and tell Meta and Google which pages of this site that browser opened, so we can show Bruce Works ads on Facebook, Instagram and Google to people who have visited, and see whether an ad led to a visit. They don&rsquo;t see what you type into our forms, and we don&rsquo;t send them your name, email address or phone number.</p>
-<p>You can turn this off. Use &ldquo;Turn off ad cookies&rdquo; at the bottom of any page, and this site stops loading both in that browser. If your browser sends the Global Privacy Control signal, we never load them. You can also manage ad settings in your Meta and Google accounts.</p>
+<p>You can turn this off. Use &ldquo;Turn off&rdquo; next to the cookie line at the bottom of any page, and this site stops loading both in that browser. If your browser sends the Global Privacy Control signal, we never load them. You can also manage ad settings in your Meta and Google accounts.</p>
 <p>Our visit counter, Cloudflare Web Analytics, is separate and uses no cookies.</p>
 ```
 

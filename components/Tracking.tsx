@@ -74,7 +74,7 @@ export const TrackingNotice: React.FC = () => {
       <div className="container-x space-y-1 py-4 text-xs leading-relaxed text-ink-3">
         {ADS_ON && !quiet && (refused
           ? <p>Ad cookies are off in this browser. {localStorageHas(NO_ADS_KEY) && <button type="button" onClick={adsBackOn} className={link}>Turn them back on</button>}</p>
-          : <p>This site uses cookies from Meta and Google to show Bruce Works ads to people who visited. <button type="button" onClick={adsOff} className={link}>Turn off ad cookies</button> · <a href="/privacy-policy/#advertising-cookies" className={link}>Privacy policy</a></p>)}
+          : <p>This site uses cookies. <button type="button" onClick={adsOff} className={link}>Turn off</button> ·<a href="/privacy-policy/#advertising-cookies" className={link}>Privacy policy</a></p>)}
         {quiet && <p>This browser isn’t counted in site visits{ADS_ON ? ' and gets no ad cookies' : ''}. <button type="button" onClick={countAgain} className={link}>Count it again</button></p>}
       </div>
     </div>

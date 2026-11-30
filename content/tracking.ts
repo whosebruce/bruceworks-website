@@ -29,7 +29,7 @@ export const GOOGLE_TAG_ID = '';
 export const ADS_ON = META_PIXEL_ID !== '' || GOOGLE_TAG_ID !== '';
 
 export const NO_COUNT_KEY = 'bw.nocount';   // set by ?count=off (index.html)
-export const NO_ADS_KEY = 'bw.noads';       // set by the footer's "Turn off ad cookies"
+export const NO_ADS_KEY = 'bw.noads';       // set by the footer's "Turn off"
 
 const flag = (key: string) => {
   try { return localStorage.getItem(key) === '1'; } catch { return false; }

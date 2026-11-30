@@ -17,7 +17,7 @@ for the site as a whole (see "Releases" in the README).
   switched off sees one small line at the bottom of the footer saying so, with "Count it again".
 - **Ad pixels, built and switched off**: the Meta pixel and the Google tag load only once an id is set in
   `content/tracking.ts`, and never for a browser that sends Global Privacy Control, used the off switch, or isn't
-  counted. With an id set the footer shows one line about ad cookies with "Turn off ad cookies". No id is set in this
+  counted. With an id set the footer shows one line about ad cookies with "Turn off". No id is set in this
   release, so no cookie is placed and nothing new shows. `docs/ADS-PIXELS.md` has the steps and the privacy wording
   for switching them on.
 
