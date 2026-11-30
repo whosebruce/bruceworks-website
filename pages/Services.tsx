@@ -23,7 +23,6 @@ export const Services: React.FC = () => {
   const audit = auditPrices();
   const foundation = tier('foundation');
   const operator = tier('operator');
-  const command = tier('command');
   const creds = LOOPS.credentials;
 
   return (
@@ -138,7 +137,7 @@ export const Services: React.FC = () => {
           <div className="mt-8 grid gap-6 lg:grid-cols-2 lg:items-end">
             <Display className="reveal text-5xl md:text-6xl">One dashboard, <span className="sig">on your machine.</span></Display>
             <div className="reveal space-y-4 text-lg text-ink-2">
-              <p>Your files, notes, docs, tasks and AI agents in one place, built to how you work. It isn’t a platform you rent seats on: it runs on hardware you own (or, in a few slots, on my servers), and your accounts stay yours.</p>
+              <p>Your files, notes, docs, tasks and AI agents in one place, built to how you work. It isn’t a platform you rent seats on: it runs on hardware you own, and your accounts stay yours.</p>
               <p className="text-base">A typical install targets completion within 30 days after scope, access and source material are complete. Final timing is confirmed in writing.</p>
               <p className="font-mono text-sm font-semibold uppercase tracking-[0.12em] text-ink">{priceText(foundation)}, {foundation.per} <span className="text-ink-3">·</span> scope and price in writing before work starts</p>
             </div>
@@ -167,7 +166,7 @@ export const Services: React.FC = () => {
             <SectionHeader num="05" label="Offer 04 // Workflow buildouts" />
             <Display className="reveal mt-8 text-5xl md:text-6xl">One workflow at a time, <span className="sig">built end to end.</span></Display>
             <p className="reveal mt-6 text-lg text-ink-2">Pick one bounded job with an owner, inputs, outputs, a review point and a definition of done. I build it inside your Command Center, or on its own in the tools you already use, then write it down, train the people who run it and hand it over.</p>
-            <p className="reveal mt-6 font-mono text-sm font-semibold uppercase tracking-[0.12em] text-ink">On its own after the audit <span className="text-ink-3">·</span> two included in {operator.name} <span className="text-ink-3">·</span> a small one every month with {command.name} or care</p>
+            <p className="reveal mt-6 font-mono text-sm font-semibold uppercase tracking-[0.12em] text-ink">On its own after the audit <span className="text-ink-3">·</span> two included in {operator.name} <span className="text-ink-3">·</span> a small one every month with {CARE.name}</p>
             <p className="reveal label mt-8">Jobs that fit</p>
             <ul className="reveal mt-3 grid gap-2 text-ink sm:grid-cols-2">
               <Check>Lead intake and follow-up</Check>
@@ -232,7 +231,7 @@ export const Services: React.FC = () => {
           <SectionHeader num="07" label="Offer 06 // Training and care" />
           <div className="mt-8 grid gap-6 lg:grid-cols-2 lg:items-end">
             <Display className="reveal text-5xl md:text-6xl">Learn it on real work. <span className="sig">Keep it current.</span></Display>
-            <p className="reveal text-lg text-ink-2">Training comes with every build, on your own files and jobs. After that, monthly is optional: {command.name} hosts it for you and keeps it current, or {CARE.name.toLowerCase()} does the same on your own machine, for the same monthly price. Stop either anytime. <Link to="/pricing/#hosted" className="font-semibold text-ink underline underline-offset-4">Monthly prices</Link></p>
+            <p className="reveal text-lg text-ink-2">Training comes with every build, on your own files and jobs. After that, monthly {CARE.name} is optional: I keep it current on your own machine. Stop anytime. <Link to="/pricing/#support" className="font-semibold text-ink underline underline-offset-4">Monthly prices</Link></p>
           </div>
           <Swipe label="Training and managed care" desktop="md:grid md:grid-cols-2 md:gap-4" className="mt-8 md:mt-10">
             <div className="panel h-full p-5 md:p-8">
@@ -245,12 +244,11 @@ export const Services: React.FC = () => {
               </ul>
             </div>
             <div className="h-full border-theme border-signal bg-ground p-5 rounded-theme-lg md:p-8">
-              <p className="label">{command.name} · monthly, after a build</p>
+              <p className="label">{CARE.name} · monthly, after a build</p>
               <ul className="mt-5 space-y-3 text-ink">
-                {command.includes.map((x) => <Check key={x}>{x}</Check>)}
+                {CARE.includes.map((x) => <Check key={x}>{x}</Check>)}
               </ul>
-              <Link to={command.cta.href} className="btn btn-primary mt-6 w-full sm:w-auto">{command.cta.label}</Link>
-              <p className="mt-4 text-sm text-ink-3">Keeping it on your own machine? {CARE.name} is the same care at the same price. <Link to="/contact/?topic=care" className="underline underline-offset-2 hover:text-ink">Ask about care</Link></p>
+              <Link to={CARE.cta.href} className="btn btn-primary mt-6 w-full sm:w-auto">{CARE.cta.label}</Link>
             </div>
           </Swipe>
         </div>

@@ -8,19 +8,19 @@ import { FieldBriefOptIn, fieldBriefOnSubmit } from '../components/FieldBrief';
 import { useHashScroll } from '../components/offers/useHashScroll';
 import { tier } from '../components/offers/tiers';
 import { company, identifiers, samRegistration } from '../content/government';
-import { CARE, FIT_CALL, HOSTING } from '../content/pricing';
+import { CARE, FIT_CALL } from '../content/pricing';
 import { STILLS } from '../content/media';
 
 // /contact/: one form for every kind of inquiry, posting to FormSubmit (no email app needed). ?topic= presets the
 // inquiry type: government (route verifier checks it), foundation, operator and command (the pricing CTAs). A loadout
 // sent from the /pricing/ estimator rides along in router state and is attached as a hidden field.
 
-// `command` is Tier 04, Bruce hosting it (2026-10-04); `care` is monthly care on the client's own machine. Old
-// ?topic=hosting links (the waitlist) land on `command`. `workflow` is one workflow buildout, on its own after the audit
+// `care` is Support on the client's own machine (hosting came off the menu 2026-11-30). Old ?topic=hosting and
+// ?topic=command links land on `care`. `workflow` is one workflow buildout, on its own after the audit
 // (2026-10-06).
-type Topic = 'general' | 'website' | 'workflow' | 'foundation' | 'operator' | 'command' | 'care' | 'government';
-const TOPICS: Topic[] = ['general', 'website', 'workflow', 'foundation', 'operator', 'command', 'care', 'government'];
-const ALIAS: Record<string, Topic> = { hosting: 'command', websites: 'website' };
+type Topic = 'general' | 'website' | 'workflow' | 'foundation' | 'operator' | 'care' | 'government';
+const TOPICS: Topic[] = ['general', 'website', 'workflow', 'foundation', 'operator', 'care', 'government'];
+const ALIAS: Record<string, Topic> = { hosting: 'care', command: 'care', support: 'care', websites: 'website' };
 const isTopic = (t: string | null): t is Topic => !!t && (TOPICS as string[]).includes(t);
 const topicOf = (t: string | null): Topic | null => (t && ALIAS[t]) || (isTopic(t) ? t : null);
 
@@ -30,11 +30,10 @@ const SUBJECT: Record<Topic, string> = {
   workflow: 'Workflow buildout inquiry from bruceworks.net',
   foundation: 'Foundation install inquiry from bruceworks.net',
   operator: 'Operator build inquiry from bruceworks.net',
-  command: 'Command (hosted by Bruce) inquiry from bruceworks.net',
-  care: 'Monthly care inquiry from bruceworks.net',
+  care: 'Support inquiry from bruceworks.net',
   government: 'Government/teaming opportunity inquiry from bruceworks.net',
 };
-const INQUIRY_TYPE: Record<Topic, string> = { general: 'general', website: 'website', workflow: 'workflow-buildout', foundation: 'foundation', operator: 'operator', command: 'command-hosted', care: 'monthly-care', government: 'government-team' };
+const INQUIRY_TYPE: Record<Topic, string> = { general: 'general', website: 'website', workflow: 'workflow-buildout', foundation: 'foundation', operator: 'operator', care: 'monthly-care', government: 'government-team' };
 
 export const Contact: React.FC = () => {
   useHashScroll();
@@ -52,14 +51,13 @@ export const Contact: React.FC = () => {
     : `https://bruceworks.net/contact/?submitted=true&topic=${topic}`;
 
   // No prices on the topics (Bruce, 2026-10-22): the three doors and /pricing/ carry them.
-  const foundation = tier('foundation'), operator = tier('operator'), command = tier('command');
+  const foundation = tier('foundation'), operator = tier('operator');
   const options: { id: Topic; icon: typeof Phone; title: string; body: React.ReactNode }[] = [
     { id: 'general', icon: MessageSquare, title: 'The audit, or a question', body: 'The AI Leverage Audit, or how any of this works.' },
     { id: 'website', icon: Globe, title: 'A website, or the free report', body: 'A new site, fixes to the one you have, or the free Local Presence Report on how you show up online.' },
     { id: 'workflow', icon: Workflow, title: 'One workflow buildout', body: 'One job built end to end and handed over, on its own after the audit or with a build.' },
     { id: 'foundation', icon: Wrench, title: `${foundation.name} install`, body: foundation.forWho },
     { id: 'operator', icon: Zap, title: `${operator.name} build`, body: operator.forWho },
-    { id: 'command', icon: Server, title: `${command.name} · hosted by Bruce`, body: `${command.forWho} Limited to ${HOSTING.slots} slots, after a build; we confirm it fits before you pay.` },
     { id: 'care', icon: LifeBuoy, title: `${CARE.name} · on your own machine`, body: 'Kept current on the machine you own: new features, health checks, one small workflow a month.' },
     { id: 'government', icon: Landmark, title: 'Government / teaming opportunity', body: <>Agencies, prime contractors and teaming partners. SBA-certified SDVOSB/VOSB · SAM.gov {samRegistration.statusShort} · UEI <span className="font-mono text-[0.95em]">{identifiers.uei}</span> · CAGE <span className="font-mono text-[0.95em]">{identifiers.cage}</span> · California DVBE/SB (Micro).</> },
   ];
@@ -76,14 +74,14 @@ export const Contact: React.FC = () => {
 
   const isGov = topic === 'government';
   const thumbs = STILLS.bruceSalute;
-  const isBuild = topic === 'foundation' || topic === 'operator' || topic === 'command';
+  const isBuild = topic === 'foundation' || topic === 'operator';
 
   return (
     <main>
       <PageIntro
         op="OP-08" tag="Contact"
         title={<>Tell me <span className="sig">the mission.</span></>}
-        sub={<p>A website, an audit, a build, hosting, monthly care or a government opportunity. This form comes straight to me, no email app needed. Rather talk? Call.</p>}
+        sub={<p>A website, an audit, a build, a custom app, support or a government opportunity. This form comes straight to me, no email app needed. Rather talk? Call.</p>}
         aside={
           <Chamfer innerClassName="p-0">
             <ul className="divide-y divide-line-2">

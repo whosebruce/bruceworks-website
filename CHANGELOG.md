@@ -4,6 +4,15 @@ Every release of [bruceworks.net](https://bruceworks.net). The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/)
 for the site as a whole (see "Releases" in the README).
 
+## [2.19.0] - 2026-11-30 (draft, not live)
+
+### Changed
+- /pricing/ reads as four lines: Websites from $500, the audit at $197, Command Center from $1,950, Custom app from $2,950.
+- Foundation and Operator are worded as the house call: in person in San Diego or by video call, the gear checked, installed, connected, and the business written down for the AI the owner already pays for. Same prices.
+- Tier 04 is now the Custom app, from $2,950, with 30 days of fixes after launch. It can be shown in 12 payments like the builds.
+- Hosting by Bruce comes off the menu. The $295 a month is now Support on the customer's own machine, on its own card under the tiers. Old hosting links land on Support.
+- The estimator, contact form, services page, questions, /pricing.md and the offers list follow.
+
 ## [2.18.0] - 2026-11-30
 
 ### Changed
@@ -19,6 +28,16 @@ for the site as a whole (see "Releases" in the README).
   the $500 starter). No "worth $X" figure and no other company's price: the public price guides were too loose to
   stand behind (docs/LOCAL-OFFER.md).
 - The policy pages are standard ones and the cards say they are not written by a lawyer.
+## [2.17.0] - 2026-11-30
+
+### Added
+- **A "Pay once / 12 payments" switch on /pricing/**: above the tier cards and at the top of the estimator. On
+  12 payments, Foundation and Operator show as 12 equal monthly payments (from $162.50 and from $412.50 a month) with
+  the total next to them, on the tier cards, the comparison table and the estimator, where add-ons are spread the same
+  way. Same total as paying once, nothing added. The audit, Command, monthly care and the websites don't change. The
+  page opens on Pay once, so /pricing.md, the offers JSON-LD and the search descriptions are unchanged. A loadout sent
+  from the estimator says when the visitor asked for the 12 payments. The terms are `INSTALLMENTS` in
+  `content/pricing.ts`; the math is in `components/offers/billing.tsx`.
 
 ## [2.16.0] - 2026-11-29
 

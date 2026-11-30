@@ -305,17 +305,17 @@
           {
             "@type": "Question",
             "name": "Is there a monthly fee?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Only if you want one. Foundation and Operator are paid once. After either one, Command (I host it and keep it current) is $295 a month, or monthly care on your own machine is $295 a month. Cancel either anytime." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Only if you want one. Foundation, Operator and a custom app are paid once. After a build, Support on your own machine is $295 a month: I keep it current and fix what breaks. Cancel anytime." }
           },
           {
             "@type": "Question",
             "name": "Can you host it for me?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes, in a few slots. That’s Command: $295 a month after a Foundation or Operator build, on my servers, kept separate from other clients, with everything monthly care includes. We confirm it’s a fit before you pay. No local AI models on hosted slots for now; your agents use the AI plan you already have. Rather not pay monthly for hosting? I can install it on a cloud server in your name instead, as part of a Foundation or Operator build. You pay the cloud provider directly, for a lot less than Command." }
+            "acceptedAnswer": { "@type": "Answer", "text": "No. It runs on a machine you own, and that’s the point: it’s local and it’s yours. No spare machine? I can install it on a cloud server in your name, as part of a Foundation or Operator build. You pay the cloud provider directly, and it stays yours." }
           },
           {
             "@type": "Question",
             "name": "What happens if I stop paying monthly?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Support stops: no new features, no health checks, no monthly workflow, and if something breaks, fixing it is on you. On your own machine it keeps running, and it’s still yours: your data and your files. If I host it, the hosting stops too, and you get a copy of your data to take with you." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Support stops: no new features, no health checks, no monthly workflow, and if something breaks, fixing it is on you. It keeps running on your machine, and it’s still yours: your data and your files." }
           },
           {
             "@type": "Question",
@@ -461,7 +461,7 @@
     {
       "path": "/contact/",
       "title": "Contact Bruce Works | Audits, Builds and Government",
-      "description": "Contact Bruce Works LLC in San Diego about an AI Leverage Audit, a Command Center build, hosting, monthly care or government teaming. Toll-free (866) 829-6757.",
+      "description": "Contact Bruce Works LLC in San Diego about an AI Leverage Audit, a Command Center build, a custom app, support or government teaming. Toll-free (866) 829-6757.",
       "robots": "index,follow,max-image-preview:large",
       "sitemap": { "changefreq": "monthly", "priority": "0.8", "lastmod": "2026-10-01" }
     },

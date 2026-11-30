@@ -43,7 +43,7 @@ export const NAV: Entry[] = [
     { label: 'Experience', href: '/experience/', blurb: 'The service record behind the work.' },
     { label: 'Why hire Bruce', href: '/why-hire-bruce/', blurb: 'Who you get, and the standard he holds.' },
     { label: 'FAQ', href: '/faq/', blurb: 'Straight answers on the system, privacy and price.' },
-    { label: 'Contact', href: '/contact/', blurb: 'Audits, builds, hosting and government work.' },
+    { label: 'Contact', href: '/contact/', blurb: 'Audits, builds, support and government work.' },
   ] },
 ];
 

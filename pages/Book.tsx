@@ -183,7 +183,7 @@ export const Book: React.FC = () => {
             ))}
           </div>
           <p className="mt-6 max-w-3xl text-sm text-ink-3">
-            The open-source apps come with <Link to="/pricing/#hosted" className="underline underline-offset-4 hover:text-ink">Command, hosted by Bruce</Link> (limited slots). Not sure what you’d drop? That’s what the audit is for. <Link to="/ai-leverage-audit/" className="underline underline-offset-4 hover:text-ink">What the audit covers →</Link>
+            The open-source apps go on your own machine, where the job calls for them, as part of <Link to="/pricing/#tiers" className="underline underline-offset-4 hover:text-ink">a build</Link>. Not sure what you’d drop? That’s what the audit is for. <Link to="/ai-leverage-audit/" className="underline underline-offset-4 hover:text-ink">What the audit covers →</Link>
           </p>
         </div>
       </GridBand>}
