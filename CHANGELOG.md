@@ -4,7 +4,7 @@ Every release of [bruceworks.net](https://bruceworks.net). The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/)
 for the site as a whole (see "Releases" in the README).
 
-## [2.19.0] - 2026-11-30 (draft, not live)
+## [2.19.0] - 2026-11-30
 
 ### Changed
 - /pricing/ reads as four lines: Websites from $500, the audit at $197, Command Center from $1,950, Custom app from $2,950.
@@ -12,6 +12,7 @@ for the site as a whole (see "Releases" in the README).
 - Tier 04 is now the Custom app, from $2,950, with 30 days of fixes after launch. It can be shown in 12 payments like the builds.
 - Hosting by Bruce comes off the menu. The $295 a month is now Support on the customer's own machine, on its own card under the tiers. Old hosting links land on Support.
 - The estimator, contact form, services page, questions, /pricing.md and the offers list follow.
+- The 12-payments choice has its own question in the FAQ and its own section in /pricing.md.
 
 ## [2.18.0] - 2026-11-30
 

@@ -309,6 +309,11 @@
           },
           {
             "@type": "Question",
+            "name": "Can I pay for a build over time?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Foundation, Operator and a custom app can be paid in 12 equal monthly payments instead of once. It’s the same total, with nothing added. The audit, Support and the websites aren’t split." }
+          },
+          {
+            "@type": "Question",
             "name": "Can you host it for me?",
             "acceptedAnswer": { "@type": "Answer", "text": "No. It runs on a machine you own, and that’s the point: it’s local and it’s yours. No spare machine? I can install it on a cloud server in your name, as part of a Foundation or Operator build. You pay the cloud provider directly, and it stays yours." }
           },

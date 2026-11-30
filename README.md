@@ -86,7 +86,7 @@ The build writes to `dist/`, which is not committed.
 | Experience & Background | `/experience/` | |
 | Why Hire Bruce | `/why-hire-bruce/` | |
 | Government Capabilities | `/government-capabilities/` | Links the capability statement and certification summary PDFs |
-| Contact | `/contact/` | `?topic=government` and `?topic=hosting` preselect the inquiry |
+| Contact | `/contact/` | `?topic=government` and `?topic=care` preselect the inquiry (old `?topic=hosting` links land on Support) |
 | Links | `/links/` | The Instagram link-in-bio page: book a call, the site, the BBB profile, the products and channels |
 | Review | `/review/` | `noindex`, not in the sitemap |
 | Privacy Policy | `/privacy-policy/` | Static HTML in `public/` |

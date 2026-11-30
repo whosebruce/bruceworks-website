@@ -1,4 +1,4 @@
-import { ADD_ONS, AUDIT_BUILD_NOTE, AUDIT_DELIVERABLES, AUDIT_HELP, AUDIT_PROMISE, BOOKING_PRIVACY, CARE, DOORS, EVERY_TIER, FIT_CALL, HOSTING_LITE, PRESENCE, TIERS, WEBSITES } from './pricing';
+import { ADD_ONS, AUDIT_BUILD_NOTE, AUDIT_DELIVERABLES, AUDIT_HELP, AUDIT_PROMISE, BOOKING_PRIVACY, CARE, DOORS, EVERY_TIER, FIT_CALL, HOSTING_LITE, INSTALLMENTS, PRESENCE, TIERS, WEBSITES } from './pricing';
 import { FAQ_GROUPS, faqGroup } from './faq';
 import { MODULES } from './modules';
 import { MODULE_DETAILS } from './module-details';
@@ -84,6 +84,12 @@ ${t.sub}. ${t.forWho}
 ${bullets(t.includes)}
 
 Next step: [${t.cta.label}](${abs(t.cta.href)})`).join('\n\n')}
+
+## Pay once or in ${INSTALLMENTS.months} payments
+
+${TIERS.filter((t) => (INSTALLMENTS.tiers as readonly string[]).includes(t.id)).map((t) => t.name).join(', ')} can be paid once, or in ${INSTALLMENTS.months} equal monthly payments. Same total, nothing added. The audit, ${CARE.name} and the websites are not split.
+
+${TIERS.filter((t) => (INSTALLMENTS.tiers as readonly string[]).includes(t.id)).map((t) => `- **${t.name}:** ${priceText(t)} once, or ${t.from ? 'from ' : ''}$${(dollars(t.price) / INSTALLMENTS.months).toFixed(2)} a month for ${INSTALLMENTS.months} months.`).join('\n')}
 
 ## What the audit leaves you with
 

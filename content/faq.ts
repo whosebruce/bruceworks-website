@@ -1,7 +1,7 @@
 import { LIVE_MODULES, MODULES } from './modules';
 import { addOn, auditPrices, BUILD_SPEC, priceText, tier } from '../components/offers/tiers';
 import type { QA } from '../components/offers/Accordion';
-import { CARE, FIT_CALL, HOSTING_LITE, PRESENCE, WEBSITES } from './pricing';
+import { CARE, FIT_CALL, HOSTING_LITE, INSTALLMENTS, PRESENCE, WEBSITES } from './pricing';
 
 // The FAQ, grouped. /faq/ shows every group; /pricing/ shows the "pricing" group. Prices come from content/pricing.ts.
 // seo/routes.json carries the same questions and answers as FAQPage JSON-LD for /faq/, and the build's route verifier
@@ -135,6 +135,10 @@ export const FAQ_GROUPS: FAQGroup[] = [
       {
         q: 'Is there a monthly fee?',
         a: `Only if you want one. Foundation, Operator and a custom app are paid once. After a build, ${CARE.name} on your own machine is ${CARE.price} a month: I keep it current and fix what breaks. Cancel anytime.`,
+      },
+      {
+        q: 'Can I pay for a build over time?',
+        a: `Yes. Foundation, Operator and a custom app can be paid in ${INSTALLMENTS.months} equal monthly payments instead of once. It’s the same total, with nothing added. The audit, ${CARE.name} and the websites aren’t split.`,
       },
       {
         q: 'Can you host it for me?',
