@@ -7,6 +7,7 @@ import { DoorPrice, DoorsBand } from '../components/Doors';
 import { Swipe } from '../components/Swipe';
 import { Accordion } from '../components/offers/Accordion';
 import { AgentBrief } from '../components/offers/AgentBrief';
+import { MONTHS, PayProvider, PayToggle, tierPrice, usePay, type PayMode } from '../components/offers/billing';
 import { Loadout } from '../components/offers/Loadout';
 import { PresenceCards, WebsiteCards } from '../components/offers/WebsiteCards';
 import { useHashScroll } from '../components/offers/useHashScroll';
@@ -25,6 +26,7 @@ const DOOR_ANCHOR: Record<(typeof DOORS)[number]['id'], string> = { websites: '#
 export const Pricing: React.FC = () => {
   useReveal();
   useHashScroll({ compare: 'tiers', 'add-ons': 'loadout' });
+  const [mode, setMode] = React.useState<PayMode>('once');
   const audit = auditPrices();
   const gov = tier('gov'), command = tier('command');
   const ladder = TIERS.filter((t) => t.id !== 'gov');
@@ -37,6 +39,7 @@ export const Pricing: React.FC = () => {
   ];
 
   return (
+    <PayProvider value={{ mode, setMode }}>
     <main>
       <PageIntro
         op="OP-05" tag="Pricing"
@@ -103,7 +106,15 @@ export const Pricing: React.FC = () => {
             <Display className="reveal text-5xl md:text-6xl">Pick a tier. <span className="sig">Same standard.</span></Display>
             <p className="reveal hidden text-lg text-ink-2 md:block">The audit tells you what’s worth building. Foundation gets you one dashboard and an agent. Operator is the whole system in your brand. Command: I host it and keep it current.</p>
           </div>
-          <Swipe label="Tiers" desktop="md:grid md:grid-cols-2 md:gap-4 xl:grid-cols-4" className="mt-8 md:mt-10">
+          <div className="reveal mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 md:mt-10">
+            <PayToggle />
+            <p className="max-w-xl text-sm text-ink-2" aria-live="polite">
+              {mode === 'monthly'
+                ? <>Foundation and Operator spread over {MONTHS} monthly payments. <b className="text-ink">Same total as paying once</b>, nothing added. The audit and {command.name} don’t change.</>
+                : <>A build is paid once. Rather spread it out? Switch to see it in {MONTHS} monthly payments.</>}
+            </p>
+          </div>
+          <Swipe label="Tiers" desktop="md:grid md:grid-cols-2 md:gap-4 xl:grid-cols-4" className="mt-6">
             {ladder.map((t) => <TierCard key={t.id} t={t} />)}
           </Swipe>
           <div className="reveal panel mt-6 grid gap-4 p-5 md:mt-4 md:gap-6 md:p-6 lg:grid-cols-[0.9fr_1.6fr_auto] lg:items-center">
@@ -255,16 +266,19 @@ export const Pricing: React.FC = () => {
       <HazardStrip />
       <DoorsBand />
     </main>
+    </PayProvider>
   );
 };
 
-const TierCard: React.FC<{ t: Tier }> = ({ t }) => (
+const TierCard: React.FC<{ t: Tier }> = ({ t }) => {
+  const shown = tierPrice(t, usePay().mode);
+  return (
   <div className={`flex h-full flex-col p-5 md:p-6 ${t.featured ? 'border-theme border-signal bg-ground rounded-theme-lg' : 'panel'}`}>
     <p className="label">{t.op}{t.featured && <span className="sig"> · Recommended</span>}</p>
     <h3 className="display mt-3 text-4xl">{t.name}</h3>
     <p className="text-sm text-ink-3">{t.sub}</p>
-    <p className="display mt-5 text-5xl tabular-nums">{t.from && <span className="label mr-1.5 align-middle">from</span>}<span className={t.featured ? 'sig' : ''}>{t.price}</span></p>
-    <p className="label">{t.per}</p>
+    <p className="display mt-5 text-5xl tabular-nums">{t.from && <span className="label mr-1.5 align-middle">from</span>}<span className={t.featured ? 'sig' : ''}>{shown.price}</span></p>
+    <p className="label">{shown.per}</p>
     <p className="mt-3 text-[15px] text-ink-2 md:mt-4 md:text-base">{t.forWho}</p>
     <ul className="mt-4 space-y-1.5 border-t border-line pt-4 text-[14px] leading-snug text-ink md:mt-5 md:space-y-2 md:pt-5 md:text-[15px]">
       {t.includes.map((x) => <Check key={x}>{x}</Check>)}
@@ -273,12 +287,15 @@ const TierCard: React.FC<{ t: Tier }> = ({ t }) => (
       <Link to={t.cta.href} className={`btn w-full ${t.featured ? 'btn-primary' : 'btn-outline'}`}>{t.cta.label}</Link>
     </div>
   </div>
-);
+  );
+};
 
 const Cell: React.FC<{ v: string | null }> = ({ v }) => v ? <>{v}</> : <><span aria-hidden="true" className="text-ink-3">—</span><span className="sr-only">Not part of this tier</span></>;
 
 /** Desktop: one table, tiers across the top. */
-const CompareTable: React.FC = () => (
+const CompareTable: React.FC = () => {
+  const { mode } = usePay();
+  return (
   <div className="reveal mt-10 hidden border-theme border-line bg-ground-2 rounded-theme-lg lg:block" style={{ overflow: 'hidden' }}>
     <table className="w-full table-fixed border-collapse text-left">
       <caption className="sr-only">What each tier includes</caption>
@@ -286,12 +303,12 @@ const CompareTable: React.FC = () => (
       <thead>
         <tr className="border-b border-line">
           <th scope="col" className="p-4 align-bottom xl:p-5"><span className="label">Tier</span></th>
-          {COMPARE_TIERS.map((id) => { const t = tier(id); return (
+          {COMPARE_TIERS.map((id) => { const t = tier(id); const shown = tierPrice(t, mode); return (
             <th key={id} scope="col" className={`p-4 align-top xl:p-5 ${t.featured ? 'bg-signal/10' : ''}`}>
               <span className="label block">{t.op}{t.featured && <span className="sig"> · Recommended</span>}</span>
               <span className="display mt-2 block text-2xl xl:text-3xl">{t.name}</span>
-              <span className="mt-1 block font-mono text-base font-semibold text-ink">{t.from && <span className="font-normal text-ink-3">from </span>}{t.price}</span>
-              <span className="block font-mono text-xs font-normal text-ink-3">{t.per}</span>
+              <span className="mt-1 block font-mono text-base font-semibold text-ink">{t.from && <span className="font-normal text-ink-3">from </span>}{shown.price}</span>
+              <span className="block font-mono text-xs font-normal text-ink-3">{shown.per}</span>
             </th>
           ); })}
         </tr>
@@ -312,17 +329,19 @@ const CompareTable: React.FC = () => (
       </tbody>
     </table>
   </div>
-);
+  );
+};
 
 /** Phones and tablets: the same rows, one card per tier (a swipe row on phones). */
 const CompareCard: React.FC<{ id: (typeof COMPARE_TIERS)[number] }> = ({ id }) => {
   const t = tier(id);
+  const shown = tierPrice(t, usePay().mode);
   return (
     <div className={`flex h-full flex-col p-5 ${t.featured ? 'border-theme border-signal bg-ground rounded-theme-lg' : 'panel'}`}>
       <p className="label">{t.op}{t.featured && <span className="sig"> · Recommended</span>}</p>
       <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4">
         <h3 className="display text-3xl">{t.name}</h3>
-        <p className="font-mono text-sm font-semibold text-ink">{t.from && <span className="font-normal text-ink-3">from </span>}{t.price} <span className="font-normal text-ink-3">{t.per}</span></p>
+        <p className="font-mono text-sm font-semibold text-ink">{t.from && <span className="font-normal text-ink-3">from </span>}{shown.price} <span className="font-normal text-ink-3">{shown.per}</span></p>
       </div>
       <dl className="mt-4 flex-1 divide-y divide-line-2 border-t border-line">
         {COMPARE_ROWS.filter((r) => r.cells[id]).map((r) => (

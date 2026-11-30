@@ -3,11 +3,12 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Minus, Plus } from 'lucide-react';
 import { addOn, auditPrices, BUILD_SPEC, dollars, money, tier } from './tiers';
 import { CARE, HOSTING } from '../../content/pricing';
+import { MONTHS, PayToggle, payment, tierPrice, usePay } from './billing';
 import { bookHref, DeliverablePicker, pickName, type Pick } from './DeliverablePicker';
 
 // "Build your loadout": start with the audit (and pick the one thing you leave with) or pick a build, add what you
 // need, choose how it's kept current (care on your own machine, or Command: hosted by Bruce), and see the one-time and
-// monthly numbers move. Every price comes from content/pricing.ts. It's an estimate; the audit sets the real scope.
+// monthly numbers move (the build in 12 payments with the switch from ./billing). Every price comes from content/pricing.ts. It's an estimate; the audit sets the real scope.
 
 type Build = 'recon' | 'foundation' | 'operator';
 type Monthly = 'none' | 'care' | 'hosted';
@@ -40,7 +41,7 @@ function asOperator(s: LoadoutState): LoadoutState {
   return { ...s, build: 'operator', agents: Math.max(0, f.agents + s.agents - o.agents), workflows: Math.max(0, f.workflows + s.workflows - o.workflows) };
 }
 
-export function describeLoadout(s: LoadoutState) {
+export function describeLoadout(s: LoadoutState, split = false) {
   const p = priceLoadout(s);
   if (s.build === 'recon') {
     const a = auditPrices();
@@ -48,13 +49,15 @@ export function describeLoadout(s: LoadoutState) {
   }
   const parts = p.lines.map((l) => `${l.label} (${l.value})`);
   if (s.monthly !== 'none') parts.push(`${MONTHLY_LABEL[s.monthly]} (${money(p.monthly)}/month)`);
-  return `Loadout estimate from bruceworks.net/pricing: ${parts.join(' + ')}. Estimated one-time: ${p.from ? 'from ' : ''}${money(p.oneTime)}${p.hardware ? ' plus hardware at cost' : ''}. Monthly: ${p.monthly ? `${money(p.monthly)}/month` : 'none'}.`;
+  return `Loadout estimate from bruceworks.net/pricing: ${parts.join(' + ')}. Estimated one-time: ${p.from ? 'from ' : ''}${money(p.oneTime)}${p.hardware ? ' plus hardware at cost' : ''}. Monthly: ${p.monthly ? `${money(p.monthly)}/month` : 'none'}.${split ? ` Asked to pay the build in ${MONTHS} monthly payments of ${p.from ? 'from ' : ''}${payment(p.oneTime)}.` : ''}`;
 }
 
 const START: LoadoutState = { build: 'recon', agents: 0, workflows: 0, theme: false, moveIn: false, hardware: false, monthly: 'none', deliverable: null };
 
 export const Loadout: React.FC = () => {
   const [s, setS] = React.useState<LoadoutState>(START);
+  const usePayMode = usePay().mode;
+  const split = usePayMode === 'monthly' && s.build !== 'recon';
   const set = (patch: Partial<LoadoutState>) => setS((prev) => ({ ...prev, ...patch }));
   const recon = s.build === 'recon';
   const spec = s.build === 'recon' ? null : BUILD_SPEC[s.build];
@@ -73,8 +76,8 @@ export const Loadout: React.FC = () => {
   const totals = (
     <dl className="grid grid-cols-2 gap-x-4">
       <div>
-        <dt className="label">One time{p.from && <span className="text-ink-2"> · from</span>}</dt>
-        <dd className="display mt-1 text-4xl tabular-nums md:text-5xl lg:text-4xl xl:text-5xl"><span className="sig">{money(p.oneTime)}</span></dd>
+        <dt className="label">{split ? `${MONTHS} payments of` : 'One time'}{p.from && <span className="text-ink-2"> · from</span>}</dt>
+        <dd className="display mt-1 text-4xl tabular-nums md:text-5xl lg:text-4xl xl:text-5xl"><span className="sig">{split ? payment(p.oneTime) : money(p.oneTime)}</span></dd>
       </div>
       <div>
         <dt className="label">Monthly</dt>
@@ -94,10 +97,13 @@ export const Loadout: React.FC = () => {
         {/* 01 where to start */}
         <fieldset className="panel p-3.5 sm:p-5">
           <legend className="sr-only">Pick where to start</legend>
-          <p aria-hidden="true" className="label mb-3"><span className="text-alert">01</span> // Pick where to start</p>
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <p aria-hidden="true" className="label"><span className="text-alert">01</span> // Pick where to start</p>
+            <PayToggle />
+          </div>
           <div className="grid gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-1 xl:grid-cols-3">
             {builds.map((id) => {
-              const t = tier(id); const on = s.build === id;
+              const t = tier(id); const on = s.build === id; const shown = tierPrice(t, usePayMode);
               return (
                 <label key={id} className={`flex cursor-pointer gap-2.5 border-theme p-3 transition-colors rounded-theme sm:flex-col sm:gap-2 sm:p-4 lg:flex-row lg:gap-3 xl:flex-col xl:gap-2 ${on ? 'border-signal bg-signal/10' : 'border-line hover:border-ink-3'} focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-signal`}>
                   <input type="radio" name="loadout-build" value={id} checked={on} onChange={() => set({ build: id })} className="mt-1.5 h-4 w-4 shrink-0 accent-[rgb(var(--c-signal))] sm:mt-0 lg:mt-1.5 xl:mt-0" />
@@ -105,8 +111,8 @@ export const Loadout: React.FC = () => {
                       and the name sizes to the tile (13.5cqi fits FOUNDATION in the widest face). At lg the summary
                       column squeezes the tiles too far, so they stack one per row there and go back to three at xl. */}
                   <span className="min-w-0 flex-1 [container-type:inline-size]">
-                    <span className="flex flex-wrap items-baseline gap-x-2"><span className="display whitespace-nowrap text-2xl sm:text-[length:clamp(1.125rem,13.5cqi,1.875rem)]">{t.name}</span><span className="font-mono text-sm font-semibold text-ink-2">{t.price}</span></span>
-                    <span className="block text-sm text-ink-3">{id === 'recon' ? `${t.sub} · ${audit.inPerson} in person` : `${t.sub} · ${t.per}`}</span>
+                    <span className="flex flex-wrap items-baseline gap-x-2"><span className="display whitespace-nowrap text-2xl sm:text-[length:clamp(1.125rem,13.5cqi,1.875rem)]">{t.name}</span><span className="font-mono text-sm font-semibold text-ink-2">{shown.price}{shown.short}</span></span>
+                    <span className="block text-sm text-ink-3">{id === 'recon' ? `${t.sub} · ${audit.inPerson} in person` : `${t.sub} · ${shown.short ? `${t.price} total` : t.per}`}</span>
                     <span className="mt-2 hidden text-sm text-ink-2 sm:block">{blurb(id)}</span>
                   </span>
                 </label>
@@ -163,7 +169,7 @@ export const Loadout: React.FC = () => {
         {/* phones: the totals ride along at the bottom while the controls are on screen */}
         <div className="sticky bottom-0 z-10 -mx-1 border-theme border-line bg-ground-3 px-4 py-3 rounded-theme lg:hidden" aria-hidden="true">
           <div className="flex items-baseline justify-between gap-3 font-mono text-sm">
-            <span className="text-ink-3">ONE TIME <b className="text-base text-ink">{p.from ? 'from ' : ''}{money(p.oneTime)}</b></span>
+            <span className="text-ink-3">{split ? `${MONTHS} PAYMENTS` : 'ONE TIME'} <b className="text-base text-ink">{p.from ? 'from ' : ''}{split ? payment(p.oneTime) : money(p.oneTime)}</b></span>
             <span className="text-ink-3">MONTHLY <b className="text-base text-ink">{money(p.monthly)}</b></span>
           </div>
         </div>
@@ -206,6 +212,8 @@ export const Loadout: React.FC = () => {
             {recon
               ? <>{audit.inPerson} in person in San Diego. The fee comes off a build booked within 30 days.</>
               : <>
+                  {split && <>{MONTHS} monthly payments, <b className="text-ink">{p.from ? 'from ' : ''}{money(p.oneTime)}</b> in all: the same total as paying once. </>}
+                  {split && p.monthly ? <>For those {MONTHS} months that’s <b className="text-ink">{p.from ? 'from ' : ''}{payment(p.oneTime + p.monthly * MONTHS)}</b> a month together. </> : null}
                   {p.monthly ? <>Year one: <b className="text-ink">{p.from ? 'from ' : ''}{money(p.oneTime + p.monthly * 12)}</b>. </> : null}
                   {p.hardware && <>Plus the machine, at cost. </>}
                   {s.monthly === 'hosted' && <>Hosted on my servers: no machine needed. </>}
@@ -226,7 +234,7 @@ export const Loadout: React.FC = () => {
               </>
             ) : (
               <>
-                <Link to={`/contact/?topic=${s.monthly === 'hosted' ? 'command' : s.build}`} state={{ loadout: describeLoadout(s) }} className="btn btn-primary w-full">Send me this loadout</Link>
+                <Link to={`/contact/?topic=${s.monthly === 'hosted' ? 'command' : s.build}`} state={{ loadout: describeLoadout(s, split) }} className="btn btn-primary w-full">Send me this loadout</Link>
                 <button type="button" onClick={() => set({ build: 'recon' })} className="btn btn-outline w-full">Start with the {audit.remote} audit</button>
               </>
             )}

@@ -57,6 +57,11 @@ export const TIERS: Tier[] = [
   },
 ];
 
+// 2026-11-30 (Bruce): a build can be paid in monthly installments over a year instead of one payment. /pricing/ has a
+// "Pay once / 12 payments" switch that shows it. Equal payments, same total, nothing added (terms as built; Bruce to
+// confirm before it goes live). Not for the audit, the monthly options or the websites, which have their own terms.
+export const INSTALLMENTS = { months: 12, tiers: ['foundation', 'operator'] as const };
+
 /** "Every tier, every time": the promises on the /pricing/ intro, also in the agent price list (/pricing.md). */
 export const EVERY_TIER = ['Done for you, start to finish', 'On a machine you own, or hosted by me', 'Your files and accounts stay yours', 'Scope and price in writing before work starts', 'Training on your real work, not a demo'];
 

@@ -4,6 +4,17 @@ Every release of [bruceworks.net](https://bruceworks.net). The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/)
 for the site as a whole (see "Releases" in the README).
 
+## [2.17.0] - 2026-11-30
+
+### Added
+- **A "Pay once / 12 payments" switch on /pricing/**: above the tier cards and at the top of the estimator. On
+  12 payments, Foundation and Operator show as 12 equal monthly payments (from $162.50 and from $412.50 a month) with
+  the total next to them, on the tier cards, the comparison table and the estimator, where add-ons are spread the same
+  way. Same total as paying once, nothing added. The audit, Command, monthly care and the websites don't change. The
+  page opens on Pay once, so /pricing.md, the offers JSON-LD and the search descriptions are unchanged. A loadout sent
+  from the estimator says when the visitor asked for the 12 payments. The terms are `INSTALLMENTS` in
+  `content/pricing.ts`; the math is in `components/offers/billing.tsx`.
+
 ## [2.16.0] - 2026-11-29
 
 ### Added
