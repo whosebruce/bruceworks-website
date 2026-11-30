@@ -1,4 +1,4 @@
-import { ADD_ONS, AUDIT_BUILD_NOTE, AUDIT_DELIVERABLES, AUDIT_HELP, AUDIT_PROMISE, BOOKING_PRIVACY, CARE, DOORS, EVERY_TIER, FIT_CALL, HOSTING, HOSTING_LITE, PRESENCE, TIERS, WEBSITES } from './pricing';
+import { ADD_ONS, AUDIT_BUILD_NOTE, AUDIT_DELIVERABLES, AUDIT_HELP, AUDIT_PROMISE, BOOKING_PRIVACY, CARE, DOORS, EVERY_TIER, FIT_CALL, HOSTING_LITE, INSTALLMENTS, PRESENCE, TIERS, WEBSITES } from './pricing';
 import { FAQ_GROUPS, faqGroup } from './faq';
 import { MODULES } from './modules';
 import { MODULE_DETAILS } from './module-details';
@@ -22,7 +22,7 @@ const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 const qa = (items: { q: string; a: string; link?: { label: string; href: string } }[]) =>
   items.map((x) => `**${x.q}**\n${x.a}${x.link ? ` [${x.link.label}](${abs(x.link.href)})` : ''}`).join('\n\n');
 
-const ABOUT = 'Bruce Works LLC builds one private command center for your work, your files and your AI agents, set up to the way you run your day, on hardware you own or hosted by Bruce. San Diego based, California service, remote nationwide. Service-disabled veteran-owned (SDVOSB and VOSB, SBA VetCert).';
+const ABOUT = 'Bruce Works LLC builds one private command center for your work, your files and your AI agents, set up to the way you run your day, on hardware you own. San Diego based, California service, remote nationwide. Service-disabled veteran-owned (SDVOSB and VOSB, SBA VetCert).';
 
 const header = (title: string, page: string, generated: string, extra = '') => `# ${title}
 
@@ -40,21 +40,22 @@ const BOOK = () => {
 - Book the ${recon.price} remote audit: ${ORIGIN}/book/
 - Book the in-person audit (San Diego): ${ORIGIN}/book/?event=in-person
 - Pre-pick the audit deliverable: add \`?deliverable=\` with ${AUDIT_DELIVERABLES.map((d) => `\`${d.id}\``).join(', ')} or \`help\` to the booking link
-- Ask about a website, a build or monthly: ${ORIGIN}/contact/?topic= with \`website\`, \`foundation\`, \`operator\`, \`command\`, \`care\`, \`workflow\` or \`government\`
+- Ask about a website, a build or monthly: ${ORIGIN}/contact/?topic= with \`website\`, \`foundation\`, \`operator\`, \`care\`, \`workflow\` or \`government\`
 - Toll-free intake: (866) 829-6757 · info@bruceworks.net
 - ${BOOKING_PRIVACY}`;
 };
 
 // ── /pricing.md ──────────────────────────────────────────────────────────────────────────────────────────────────────
 const pricingMarkdown = (generated: string): string => {
-  const command = tier('command');
+  const app = tier('app');
   return `${header('Bruce Works pricing', '/pricing/', generated, ' Prices are in US dollars.')}
 
 ## Where to start
 
-Three ways in, each starting with the free 30-minute call (${ORIGIN}${FIT_CALL}):
+Four ways in, each starting with the free 30-minute call (${ORIGIN}${FIT_CALL}):
 
 ${DOORS.map((d) => `- **${d.name}: ${priceText(d)}${d.per ? ` ${d.per}` : ''}.** ${d.line} More: ${abs(d.more)}`).join('\n')}
+- **${app.name}: ${priceText(app)}.** ${app.forWho} More: ${abs('/pricing/#custom-app')}
 
 "From" means the price starts there; your exact price is set in writing before work starts.
 
@@ -84,6 +85,12 @@ ${bullets(t.includes)}
 
 Next step: [${t.cta.label}](${abs(t.cta.href)})`).join('\n\n')}
 
+## Pay once or in ${INSTALLMENTS.months} payments
+
+${TIERS.filter((t) => (INSTALLMENTS.tiers as readonly string[]).includes(t.id)).map((t) => t.name).join(', ')} can be paid once, or in ${INSTALLMENTS.months} equal monthly payments. Same total, nothing added. The audit, ${CARE.name} and the websites are not split.
+
+${TIERS.filter((t) => (INSTALLMENTS.tiers as readonly string[]).includes(t.id)).map((t) => `- **${t.name}:** ${priceText(t)} once, or ${t.from ? 'from ' : ''}$${(dollars(t.price) / INSTALLMENTS.months).toFixed(2)} a month for ${INSTALLMENTS.months} months.`).join('\n')}
+
 ## What the audit leaves you with
 
 ${AUDIT_PROMISE}
@@ -92,16 +99,11 @@ ${AUDIT_DELIVERABLES.map((d) => `- **${d.name}.** ${d.what} Example: ${d.example
 
 ## Monthly, after a build
 
-Both are optional and only follow a Foundation or Operator build. Cancel either anytime.
+Optional, and only after a Foundation or Operator build. Cancel anytime.
 
-- **${command.name} (${command.op}), ${command.price} ${command.per}.** I host your Command Center on my servers, limited to ${HOSTING.slots} slots, fit confirmed before you pay.
 - **${CARE.name}, ${CARE.price} ${CARE.per}.** ${CARE.where}: ${CARE.includes.map(lower).join('; ')}.
 
-Self-hosted services that come with ${command.name}, tied into your business:
-
-${HOSTING.services.map(([like, app]) => `- ${like}: ${app}`).join('\n')}
-
-${HOSTING_LITE}
+Bruce Works does not host your system. ${HOSTING_LITE}
 
 ## Add-ons
 
@@ -116,8 +118,8 @@ For local businesses.
 ### No website yet
 
 - **${WEBSITES.preview.name}: ${WEBSITES.preview.price}.** ${WEBSITES.preview.note}
-- **${WEBSITES.quick.name}, ${WEBSITES.quick.price} (${WEBSITES.quick.per}).** ${WEBSITES.quick.note} It includes: ${WEBSITES.quick.includes.map(lower).join('; ')}. ${WEBSITES.quick.terms}
-- **${WEBSITES.full.name}, ${WEBSITES.full.price} (${WEBSITES.full.per}).** ${WEBSITES.full.note} It includes: ${WEBSITES.full.includes.map(lower).join('; ')}. ${WEBSITES.full.terms}
+- **${WEBSITES.quick.name}, ${WEBSITES.quick.price} (${WEBSITES.quick.per}).** ${WEBSITES.quick.note} It includes: ${WEBSITES.quick.includes.map(lower).join('; ')}. ${WEBSITES.quick.value} ${WEBSITES.quick.terms}
+- **${WEBSITES.full.name}, ${WEBSITES.full.price} (${WEBSITES.full.per}).** ${WEBSITES.full.note} It includes: ${WEBSITES.full.includes.map(lower).join('; ')}. ${WEBSITES.full.value} ${WEBSITES.full.terms}
 - ${WEBSITES.address} ${WEBSITES.bigger}
 
 ### Already have a website

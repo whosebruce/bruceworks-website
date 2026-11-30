@@ -11,7 +11,8 @@ import { FREE_PREVIEW_CALL, FREE_REPORT_CALL, WEBSITES } from '../content/pricin
 // /websites/: the page just for the local website offer (winner research, 2026-11-01: the offer only lived on /pricing/,
 // and the edge is seeing the homepage before paying, not the price). One job: a local owner sees the two prices and takes
 // the one free step that fits them. So no audit or Command Center here, and no three-doors band at the bottom. Every price
-// and term comes from content/pricing.ts. Never say "custom" for the $500 site, and no comparison prices.
+// and term comes from content/pricing.ts. Never say "custom" for the $500 site, and no other company's prices or
+// "worth $X" figures: the value lines on the cards only point at Bruce's own prices.
 
 const PROOF = ['kitsap-mobile-brakes', 'island-delicacy'].map((slug) => caseBySlug(slug)!);
 
@@ -30,13 +31,13 @@ const STEPS = [
   ['You pay when you’re happy', 'Nothing goes live until then. Live within a week of getting your photos and info.'],
 ];
 
-// The hosting and web address lines are the one-page website's terms, word for word. The "AI" answer is the one Bruce
+// The hosting and web address lines are the starter website's terms, word for word. The "AI" answer is the one Bruce
 // approved for the Call desk (docs/LOCAL-OFFER.md).
 const QUESTIONS: QA[] = [
   { q: 'What if I don’t like the preview?', a: 'Then you don’t pay anything. The preview is free, and nothing goes live until you’re happy with it.' },
   { q: `What else do I pay for on the ${WEBSITES.quick.price} site?`, a: `Hosting is included. ${WEBSITES.address}` },
   { q: 'I can just make one with AI.', a: `You could. Honestly, AI is how I make them too. That’s how it’s only ${WEBSITES.quick.price}. The hard part isn’t the page. It’s getting it live on your own web address, hooked up to your phone and your Google reviews, and fixed when something breaks.` },
-  { q: `Can I get more pages for ${WEBSITES.quick.price}?`, a: 'That one stays one page, with everything a small site has. Separate pages are the custom website: a page for each service, so Google can show you for each one.' },
+  { q: `Can I get more pages for ${WEBSITES.quick.price}?`, a: 'That one is up to 3 pages: Home, Services and Contact. More pages are the custom website: up to 8, with a page for each service, so Google can show you for each one.' },
   { q: 'Do I have to be in San Diego?', a: 'No. I’m based in San Diego, and the call is on Zoom, so it works wherever your business is.' },
 ];
 
@@ -135,7 +136,7 @@ export const Websites: React.FC = () => {
         <div className="py-12 md:py-24">
           <SectionHeader num="02" label="Samples" />
           <Display className="reveal mt-8 max-w-4xl text-5xl md:text-6xl">What the {WEBSITES.quick.price} site <span className="sig">looks like.</span></Display>
-          <p className="reveal mt-5 max-w-2xl text-lg text-ink-2">These three businesses are made up. I built them to show you the one-page website. Yours starts from a template made for your trade, with your business on it.</p>
+          <p className="reveal mt-5 max-w-2xl text-lg text-ink-2">These three businesses are made up. I built them to show you the look of the starter website. Yours starts from a template made for your trade, with your business on it.</p>
           <Swipe label="Sample sites" desktop="md:grid md:grid-cols-3 md:gap-4" item="basis-[72%] sm:basis-[45%]" className="reveal mt-8 md:mt-10">
             {SAMPLES.map((s) => (
               <article key={s.slug} data-sample className="panel flex h-full flex-col p-4">
@@ -191,7 +192,7 @@ export const Websites: React.FC = () => {
         <div className="py-12 md:py-24">
           <SectionHeader num="05" label="Real sites" right={<Link to="/case-studies/" className="label hover:!text-ink">Case studies →</Link>} />
           <Display className="reveal mt-8 max-w-4xl text-5xl md:text-6xl">Two sites <span className="sig">you can go check.</span></Display>
-          <p className="reveal mt-5 max-w-2xl text-lg text-ink-2">Real clients, live right now. Both were bigger jobs than the one-page website, so they’re not what {WEBSITES.quick.price} buys. The {WEBSITES.quick.price} site starts from a template made for your trade, and you’ll see yours before you pay.</p>
+          <p className="reveal mt-5 max-w-2xl text-lg text-ink-2">Real clients, live right now. Both were bigger jobs than the starter website, so they’re not what {WEBSITES.quick.price} buys. The {WEBSITES.quick.price} site starts from a template made for your trade, and you’ll see yours before you pay.</p>
           <div className="reveal mt-8 grid gap-4 md:mt-10 lg:grid-cols-2">
             {PROOF.map((cs) => <ProofCard key={cs.slug} cs={cs} />)}
           </div>

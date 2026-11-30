@@ -106,3 +106,28 @@ If they still want to do it themselves: "Fair enough. Keep the preview link as a
 - Call desk (OS): the price script, the follow-up script, card C-03, the phone-side lines in three list scripts.
 - Mira's report and preview emails: same words.
 - The report PDF (rig, presence_report.py): lead with what's costing calls. Later, separately.
+
+
+## 2026-11-30: more in both prices (Bruce)
+
+Bruce, 2026-11-30: same prices, more value, "something where they have no other choice but to be like damn that's a
+really good deal", and yes to a value line and a standard privacy policy. This replaces the one-page and five-page
+limits above. Live wording is `WEBSITES` in `content/pricing.ts`.
+
+- **$500 Starter website, up to 3 pages** (Home, Services, Contact). Adds: a contact form that emails the owner, a
+  standard privacy policy page, a share picture, a free Local Presence Report once it's live. Still from the trade
+  templates, still 3 rounds of changes to words, photos and colors, still paid when happy, still never called "custom".
+- **$1,500 Custom website, up to 8 pages.** Adds: online booking or a quote-request form, standard privacy and terms
+  pages, Google Business Profile set up or cleaned up, the site submitted to Google, a plain SEO audit after launch, a
+  visit counter, 30 days of small changes. Still 3 rounds with layout included, half to start.
+- **Why the page limit moved:** building pages is fast now (Jordon's nine-page Crowngate site, 2026-11-29). What costs
+  time is chasing content and redoing layouts, so the $500 keeps its template and its 3-page cap.
+- **The value lines** only point at Bruce's own prices: the $450 Fix Sprint and the $500 starter. Checked 2026-11-30:
+  public price guides give ranges too wide to quote as "what others charge" (one 2026 guide lists a professionally
+  designed small-business site at "$500 to $5,000+" and agency design at "$3,000 to $30,000+" on the same page). So no
+  "worth $X" and no other company's price.
+- **Before the first sale:** the standard privacy policy and terms pages need to exist as templates and be checked by
+  Jade ("Verified by Jade, AI review, not a lawyer"). Booking is set up on the client's own account, not on Bruce's
+  scheduler, so it doesn't become hosting he owes them.
+- **Callers:** the only prices a caller says are now: free preview or free check · $500 starter site, up to 3 pages ·
+  $450 Fix Sprint · $1,500 custom site, up to 8 pages with booking · $197 / $297 audit.

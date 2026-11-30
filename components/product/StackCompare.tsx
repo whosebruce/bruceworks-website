@@ -5,7 +5,7 @@ import { Swipe } from '../Swipe';
 // OS does today; what it doesn't replace is said underneath.
 const ROWS: [string, string, string][] = [
   ['Logins', 'One per app, each with its own password reset.', 'One login, on your own network.'],
-  ['Bills', 'A subscription per app, every month, each with its own price hike.', 'An install, done once. Monthly care only if you want it.'],
+  ['Bills', 'A subscription per app, every month, each with its own price hike.', 'An install, done once. Monthly support only if you want it.'],
   ['Your files', 'A copy in every app, and the newest one is somewhere.', 'One copy, in one folder structure, on storage you own.'],
   ['Your AI', 'Knows what you paste into it, then forgets.', 'Works next to your files, projects and calendar.'],
   ['Risky actions', 'Whatever the bot decides to do.', 'Wait for your OK. Agents can’t approve themselves.'],

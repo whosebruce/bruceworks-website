@@ -29,7 +29,7 @@ export const HERO = {
 
 /** The sample punch list under the hero: what owners call about, and which job fixes it. */
 export const PUNCH: { what: string; fix: string; cost: Cost; done: boolean }[] = [
-  { what: 'No website', fix: 'A one-page site built for phones. You see it before you pay.', cost: { door: 'websites' }, done: true },
+  { what: 'No website', fix: 'A starter site built for phones. You see it before you pay.', cost: { door: 'websites' }, done: true },
   { what: 'An app that doesn’t exist yet', fix: 'Custom software, built around how you work.', cost: { text: 'Scoped' }, done: true },
   { what: 'A spare computer collecting dust', fix: 'Set up to run your files, docs and one AI agent, privately.', cost: { door: 'command-center' }, done: true },
   { what: 'Too many monthly apps', fix: 'Moved onto one dashboard, on a machine you own.', cost: { text: 'In the build' }, done: true },

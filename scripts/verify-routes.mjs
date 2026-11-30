@@ -597,7 +597,7 @@ async function main() {
         'both prices and terms in the first screen': `(() => { const list = document.querySelector('main ul.panel'); const t = list.innerText; return list.getBoundingClientRect().bottom <= innerHeight && ['$500', '$1,500', ...${JSON.stringify(terms)}].every((x) => t.includes(x)); })()`,
         'both free steps in the first screen': `['/book/?event=fit&for=preview', '/book/?event=fit&for=report'].every((h) => { const a = document.querySelector('main a[href="' + h + '"]'); return a && a.getBoundingClientRect().bottom <= innerHeight; })`,
         'no horizontal overflow': 'document.documentElement.scrollWidth <= document.documentElement.clientWidth',
-        'the $500 card never says custom': "!/custom/i.test([...document.querySelectorAll('main h3')].find((h) => /one-page website/i.test(h.innerText)).closest('div.p-5').innerText)",
+        'the $500 card never says custom': "!/custom/i.test([...document.querySelectorAll('main h3')].find((h) => /starter website/i.test(h.innerText)).closest('div.p-5').innerText)",
         'no comparison prices': '!/\\$3,000|not \\$|was \\$/i.test(document.querySelector("main").innerText)',
         'no audit or Command Center on the page': "!/ai leverage audit|command center/i.test(document.querySelector('main').innerText)",
         'three samples, each labelled as made up and linked': "(() => { const c = [...document.querySelectorAll('main [data-sample]')]; return c.length === 3 && c.every((x) => /sample of a made-up business/i.test(x.innerText) && x.querySelector('a[href^=\"/samples/\"]')); })()",

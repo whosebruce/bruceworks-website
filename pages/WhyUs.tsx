@@ -17,7 +17,7 @@ const VERSUS: { row: string; cells: [string, string, string] }[] = [
   { row: 'What the AI knows', cells: ['Whatever you paste in', 'Depends on the build', 'Your documents, projects and calendar'] },
   { row: 'Agent actions', cells: ['Each app’s bot does its own thing', 'Hard to see from the outside', 'Anything risky waits for your OK'] },
   { row: 'When it’s done', cells: ['It’s never done. The bills keep coming', 'Often a retainer to keep it running', 'Documentation, training and a handoff guide'] },
-  { row: 'What you pay', cells: ['A subscription per app, every month', 'Billed by the hour or the month', 'Scoped up front. Monthly care is optional'] },
+  { row: 'What you pay', cells: ['A subscription per app, every month', 'Billed by the hour or the month', 'Scoped up front. Monthly support is optional'] },
 ];
 
 const RULES = [

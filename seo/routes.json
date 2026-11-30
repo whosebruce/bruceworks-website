@@ -45,7 +45,7 @@
     {
       "path": "/websites/",
       "title": "Local Business Websites in San Diego | See It First | Bruce Works",
-      "description": "Local business? See your homepage free before you pay. One-page website $500, custom website $1,500. Have a site already? Start with a free report.",
+      "description": "Local business? See your homepage free before you pay. Starter website $500, up to 3 pages. Custom website $1,500. Have a site already? Start with a free report.",
       "robots": "index,follow,max-image-preview:large",
       "sitemap": { "changefreq": "monthly", "priority": "0.9", "lastmod": "2026-11-01" },
       "jsonld": {
@@ -300,22 +300,27 @@
           {
             "@type": "Question",
             "name": "How much is a website?",
-            "acceptedAnswer": { "@type": "Answer", "text": "A one-page website is $500: I build it first, so you see it before you pay, with up to 3 rounds of changes, hosting included, live within a week of getting your photos and info. You pay when you’re happy with it. A custom website, up to five pages designed around your business, is $1,500, half to start and half when you’re happy. A store, booking or more than five pages is quoted in writing. The web address is in your name. You pay the registrar for it directly, usually $10 to $20 a year. Already have a site? It starts with the free Local Presence Report, gone over with you on a free call." }
+            "acceptedAnswer": { "@type": "Answer", "text": "A starter website, up to three pages, is $500: I build it first, so you see it before you pay, with up to 3 rounds of changes, hosting included, live within a week of getting your photos and info. You pay when you’re happy with it. A custom website, up to eight pages designed around your business, with booking or a quote form, is $1,500, half to start and half when you’re happy. A store or more than eight pages is quoted in writing. The web address is in your name. You pay the registrar for it directly, usually $10 to $20 a year. Already have a site? It starts with the free Local Presence Report, gone over with you on a free call." }
           },
           {
             "@type": "Question",
             "name": "Is there a monthly fee?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Only if you want one. Foundation and Operator are paid once. After either one, Command (I host it and keep it current) is $295 a month, or monthly care on your own machine is $295 a month. Cancel either anytime." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Only if you want one. Foundation, Operator and a custom app are paid once. After a build, Support on your own machine is $295 a month: I keep it current and fix what breaks. Cancel anytime." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I pay for a build over time?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Foundation, Operator and a custom app can be paid in 12 equal monthly payments instead of once. It’s the same total, with nothing added. The audit, Support and the websites aren’t split." }
           },
           {
             "@type": "Question",
             "name": "Can you host it for me?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes, in a few slots. That’s Command: $295 a month after a Foundation or Operator build, on my servers, kept separate from other clients, with everything monthly care includes. We confirm it’s a fit before you pay. No local AI models on hosted slots for now; your agents use the AI plan you already have. Rather not pay monthly for hosting? I can install it on a cloud server in your name instead, as part of a Foundation or Operator build. You pay the cloud provider directly, for a lot less than Command." }
+            "acceptedAnswer": { "@type": "Answer", "text": "No. It runs on a machine you own, and that’s the point: it’s local and it’s yours. No spare machine? I can install it on a cloud server in your name, as part of a Foundation or Operator build. You pay the cloud provider directly, and it stays yours." }
           },
           {
             "@type": "Question",
             "name": "What happens if I stop paying monthly?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Support stops: no new features, no health checks, no monthly workflow, and if something breaks, fixing it is on you. On your own machine it keeps running, and it’s still yours: your data and your files. If I host it, the hosting stops too, and you get a copy of your data to take with you." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Support stops: no new features, no health checks, no monthly workflow, and if something breaks, fixing it is on you. It keeps running on your machine, and it’s still yours: your data and your files." }
           },
           {
             "@type": "Question",
@@ -461,7 +466,7 @@
     {
       "path": "/contact/",
       "title": "Contact Bruce Works | Audits, Builds and Government",
-      "description": "Contact Bruce Works LLC in San Diego about an AI Leverage Audit, a Command Center build, hosting, monthly care or government teaming. Toll-free (866) 829-6757.",
+      "description": "Contact Bruce Works LLC in San Diego about an AI Leverage Audit, a Command Center build, a custom app, support or government teaming. Toll-free (866) 829-6757.",
       "robots": "index,follow,max-image-preview:large",
       "sitemap": { "changefreq": "monthly", "priority": "0.8", "lastmod": "2026-10-01" }
     },

@@ -7,11 +7,12 @@ import { DoorPrice, DoorsBand } from '../components/Doors';
 import { Swipe } from '../components/Swipe';
 import { Accordion } from '../components/offers/Accordion';
 import { AgentBrief } from '../components/offers/AgentBrief';
+import { MONTHS, PayProvider, PayToggle, tierPrice, usePay, type PayMode } from '../components/offers/billing';
 import { Loadout } from '../components/offers/Loadout';
 import { PresenceCards, WebsiteCards } from '../components/offers/WebsiteCards';
 import { useHashScroll } from '../components/offers/useHashScroll';
 import { COMPARE_ROWS, COMPARE_TIERS, auditPrices, tier } from '../components/offers/tiers';
-import { ADD_ONS, DOORS, EVERY_TIER, FIT_CALL, TIERS, type Tier, HOSTING, HOSTING_LITE, PRESENCE, WEBSITES } from '../content/pricing';
+import { ADD_ONS, CARE, DOORS, EVERY_TIER, FIT_CALL, TIERS, type Tier, HOSTING_LITE, PRESENCE, WEBSITES } from '../content/pricing';
 import { faqGroup } from '../content/faq';
 import { LOOPS } from '../content/media';
 
@@ -25,23 +26,25 @@ const DOOR_ANCHOR: Record<(typeof DOORS)[number]['id'], string> = { websites: '#
 export const Pricing: React.FC = () => {
   useReveal();
   useHashScroll({ compare: 'tiers', 'add-ons': 'loadout' });
+  const [mode, setMode] = React.useState<PayMode>('once');
   const audit = auditPrices();
-  const gov = tier('gov'), command = tier('command');
+  const gov = tier('gov'), app = tier('app');
   const ladder = TIERS.filter((t) => t.id !== 'gov');
   const brief = LOOPS.missionBrief;
   const steps = [
     ['01', 'Recon', `The ${audit.remote} audit maps how you work and names the first things worth fixing.`],
-    ['02', 'Build', 'Your Command Center goes on a machine you own, with only the modules you use.'],
+    ['02', 'Build', 'I come out, check the gear you own and install your Command Center, with only the modules you use.'],
     ['03', 'Train', 'You and your people learn it on your real work, not a demo.'],
-    ['04', 'Command', 'I host it and keep it current, or care for it on your machine. New features roll in; your theme stays yours.'],
+    ['04', 'Support', 'Optional: I keep it current on your machine. New features roll in; your theme stays yours.'],
   ];
 
   return (
+    <PayProvider value={{ mode, setMode }}>
     <main>
       <PageIntro
         op="OP-05" tag="Pricing"
         title={<>Pay once. <span className="sig">Own the system.</span></>}
-        sub={<p>Start with a clear plan. Add a build when it makes sense. The audit is a plan and one thing you keep. Foundation and Operator are builds: I install the software on a machine you own, paid once. After that, monthly is optional: Command, where I host it for you, or care on your own machine. Stop either anytime.</p>}
+        sub={<p>Start with a clear plan. Add a build when it makes sense. The audit is a plan and one thing you keep. Foundation and Operator are house calls: I check the gear you already own, install your Command Center on it, connect your accounts and write your business down so the AI you already pay for knows it. Paid once. A custom app is its own job, with no Command Center needed. After a build, monthly Support is optional: I keep it current on your machine. Stop anytime.</p>}
         actions={<>
           <a href="#loadout" className="btn btn-primary">Build your loadout <ArrowRight size={18} /></a>
           <Link to={FIT_CALL} className="btn btn-outline">Book a free call</Link>
@@ -56,9 +59,9 @@ export const Pricing: React.FC = () => {
         }
       />
 
-      {/* ── the three doors, pointing down the page ── */}
-      <nav aria-label="Three ways in" className="border-b border-line bg-ground-2">
-        <ol className="container-x grid divide-y divide-line md:grid-cols-3 md:divide-x md:divide-y-0">
+      {/* ── four lines, pointing down the page: the three doors and the custom app (2026-11-30 draft) ── */}
+      <nav aria-label="Four ways in" className="border-b border-line bg-ground-2">
+        <ol className="container-x grid divide-y divide-line md:grid-cols-4 md:divide-x md:divide-y-0">
           {DOORS.map((d) => (
             <li key={d.id}>
               <a href={DOOR_ANCHOR[d.id]} className="group flex items-baseline justify-between gap-4 py-4 md:flex-col md:items-start md:gap-1 md:px-6 md:py-5">
@@ -67,6 +70,12 @@ export const Pricing: React.FC = () => {
               </a>
             </li>
           ))}
+          <li>
+            <a href="#custom-app" className="group flex items-baseline justify-between gap-4 py-4 md:flex-col md:items-start md:gap-1 md:px-6 md:py-5">
+              <span className="font-semibold text-ink">{app.name} <span aria-hidden="true" className="text-ink-3 group-hover:text-ink">↓</span></span>
+              <span className="display text-2xl md:text-3xl group-hover:text-signal-text"><span className="label mr-1.5 align-middle">from </span><span className="tabular-nums">{app.price}</span></span>
+            </a>
+          </li>
         </ol>
       </nav>
 
@@ -101,11 +110,37 @@ export const Pricing: React.FC = () => {
           <SectionHeader num="02" label="Tiers" />
           <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
             <Display className="reveal text-5xl md:text-6xl">Pick a tier. <span className="sig">Same standard.</span></Display>
-            <p className="reveal hidden text-lg text-ink-2 md:block">The audit tells you what’s worth building. Foundation gets you one dashboard and an agent. Operator is the whole system in your brand. Command: I host it and keep it current.</p>
+            <p className="reveal hidden text-lg text-ink-2 md:block">The audit tells you what’s worth building. Foundation is the house call: your gear checked, one dashboard installed and your AI taught your business. Operator is the whole system in your brand. A custom app is software built just for you.</p>
           </div>
-          <Swipe label="Tiers" desktop="md:grid md:grid-cols-2 md:gap-4 xl:grid-cols-4" className="mt-8 md:mt-10">
+          <div className="reveal mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 md:mt-10">
+            <PayToggle />
+            <p className="max-w-xl text-sm text-ink-2" aria-live="polite">
+              {mode === 'monthly'
+                ? <>Foundation, Operator and a custom app spread over {MONTHS} monthly payments. <b className="text-ink">Same total as paying once</b>, nothing added. The audit and {CARE.name} don’t change.</>
+                : <>A build is paid once. Rather spread it out? Switch to see it in {MONTHS} monthly payments.</>}
+            </p>
+          </div>
+          <Swipe label="Tiers" desktop="md:grid md:grid-cols-2 md:gap-4 xl:grid-cols-4" className="mt-6">
             {ladder.map((t) => <TierCard key={t.id} t={t} />)}
           </Swipe>
+          <div id="support" className="reveal mt-6 grid scroll-mt-24 gap-4 border-theme border-signal bg-ground p-5 rounded-theme-lg md:mt-4 md:gap-6 md:p-6 lg:grid-cols-[0.9fr_1.6fr_auto] lg:items-center">
+            <div>
+              <span id="hosted" aria-hidden="true" />
+              <p className="label">Optional · after a build</p>
+              <p className="display mt-2 text-3xl">{CARE.name}</p>
+              <p className="mt-1 text-sm text-ink-3">{CARE.where}</p>
+              <p className="display mt-2 text-3xl md:mt-3">{CARE.price} <span className="label align-middle">{CARE.per}</span></p>
+            </div>
+            <div>
+              <p className="text-ink-2">{CARE.forWho}</p>
+              <ul className="mt-4 grid gap-2 text-[15px] text-ink sm:grid-cols-2">
+                {CARE.includes.map((x) => <Check key={x}>{x}</Check>)}
+              </ul>
+            </div>
+            <div className="flex flex-col gap-3">
+              <Link to={CARE.cta.href} className="btn btn-outline">{CARE.cta.label}</Link>
+            </div>
+          </div>
           <div className="reveal panel mt-6 grid gap-4 p-5 md:mt-4 md:gap-6 md:p-6 lg:grid-cols-[0.9fr_1.6fr_auto] lg:items-center">
             <div>
               <p className="label">{gov.op}</p>
@@ -177,7 +212,7 @@ export const Pricing: React.FC = () => {
             <ul className="reveal mt-6 space-y-2.5 text-ink md:space-y-3">
               <Check>Hardware is at cost. You pay what the machine costs, and I set it up.</Check>
               <Check>Reachable from your devices on your network, and remotely if you want it that way.</Check>
-              <Check>With Command, I run the health checks and verify your backups.</Check>
+              <Check>With Support, I run the health checks and verify your backups.</Check>
               <Check>Local AI models are an option when the machine and the job allow it.</Check>
             </ul>
           </div>
@@ -191,28 +226,12 @@ export const Pricing: React.FC = () => {
             ))}
           </Swipe>
         </div>
-        <div id="hosted" className="reveal scroll-mt-24 pb-12 md:pb-24">
-          <div className="border-theme border-dashed border-line p-6 md:p-8" style={{ borderRadius: 'var(--radius-lg)' }}>
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="chip border-theme border-signal bg-signal px-2.5 py-1 text-sm text-signal-ink" style={{ borderRadius: 'var(--radius)' }}>{command.name} · {command.price}/mo</span>
-              <span className="label">Limited to {HOSTING.slots} slots · we confirm it fits before you pay</span>
-            </div>
-            <Display className="mt-5 text-4xl md:text-5xl">No machine at home? <span className="sig">I'll host it.</span></Display>
-            <p className="mt-4 max-w-3xl text-lg text-ink-2">Your own private Command Center on my servers, kept separate from other clients, with backups, health checks and new features rolled in. That’s Command: {command.price} a month after a Foundation or Operator build. You can take your data and move it onto your own machine whenever you want.</p>
-            <p className="label mt-6">Self-hosted services that come with it, tied into your business</p>
-            <ul className="mt-3 grid auto-rows-fr grid-cols-2 gap-2 lg:grid-cols-4">
-              {HOSTING.services.map(([what, app]) => (
-                <li key={app} className="panel px-3 py-2.5"><b className="block text-sm font-semibold text-ink">{what}</b><span className="text-xs text-ink-3">{app}</span></li>
-              ))}
-            </ul>
-            <p className="mt-4 text-sm text-ink-3">No local AI models on hosted slots for now; your agents use the AI plan you already have.</p>
-            <Link to={command.cta.href} className="btn btn-outline mt-6">{command.cta.label}</Link>
-            <p className="mt-6 border-t border-line pt-4 text-ink-2">{HOSTING_LITE} <Link to="/book/?event=fit" className="font-semibold text-ink underline underline-offset-2">Ask on a free fit call</Link></p>
-          </div>
+        <div className="reveal pb-12 md:pb-24">
+          <p className="border-theme border-dashed border-line p-5 text-ink-2 md:p-6" style={{ borderRadius: 'var(--radius-lg)' }}>{HOSTING_LITE} <Link to="/book/?event=fit" className="font-semibold text-ink underline underline-offset-2">Ask on a free fit call</Link></p>
         </div>
       </GridBand>
 
-      {/* ── 05 websites: no website yet (the free preview, $500 one page, $1,500 custom); a website already (the free
+      {/* ── 05 websites: no website yet (the free preview, the $500 starter, $1,500 custom); a website already (the free
           report, the Fix Sprint) ── */}
       <GridBand id="websites" className="scroll-mt-24">
         <div id="presence" className="scroll-mt-24" />
@@ -255,16 +274,19 @@ export const Pricing: React.FC = () => {
       <HazardStrip />
       <DoorsBand />
     </main>
+    </PayProvider>
   );
 };
 
-const TierCard: React.FC<{ t: Tier }> = ({ t }) => (
-  <div className={`flex h-full flex-col p-5 md:p-6 ${t.featured ? 'border-theme border-signal bg-ground rounded-theme-lg' : 'panel'}`}>
+const TierCard: React.FC<{ t: Tier }> = ({ t }) => {
+  const shown = tierPrice(t, usePay().mode);
+  return (
+  <div id={t.id === 'app' ? 'custom-app' : undefined} className={`flex h-full scroll-mt-24 flex-col p-5 md:p-6 ${t.featured ? 'border-theme border-signal bg-ground rounded-theme-lg' : 'panel'}`}>
     <p className="label">{t.op}{t.featured && <span className="sig"> · Recommended</span>}</p>
     <h3 className="display mt-3 text-4xl">{t.name}</h3>
     <p className="text-sm text-ink-3">{t.sub}</p>
-    <p className="display mt-5 text-5xl tabular-nums">{t.from && <span className="label mr-1.5 align-middle">from</span>}<span className={t.featured ? 'sig' : ''}>{t.price}</span></p>
-    <p className="label">{t.per}</p>
+    <p className="display mt-5 text-5xl tabular-nums">{t.from && <span className="label mr-1.5 align-middle">from</span>}<span className={t.featured ? 'sig' : ''}>{shown.price}</span></p>
+    <p className="label">{shown.per}</p>
     <p className="mt-3 text-[15px] text-ink-2 md:mt-4 md:text-base">{t.forWho}</p>
     <ul className="mt-4 space-y-1.5 border-t border-line pt-4 text-[14px] leading-snug text-ink md:mt-5 md:space-y-2 md:pt-5 md:text-[15px]">
       {t.includes.map((x) => <Check key={x}>{x}</Check>)}
@@ -273,12 +295,15 @@ const TierCard: React.FC<{ t: Tier }> = ({ t }) => (
       <Link to={t.cta.href} className={`btn w-full ${t.featured ? 'btn-primary' : 'btn-outline'}`}>{t.cta.label}</Link>
     </div>
   </div>
-);
+  );
+};
 
 const Cell: React.FC<{ v: string | null }> = ({ v }) => v ? <>{v}</> : <><span aria-hidden="true" className="text-ink-3">—</span><span className="sr-only">Not part of this tier</span></>;
 
 /** Desktop: one table, tiers across the top. */
-const CompareTable: React.FC = () => (
+const CompareTable: React.FC = () => {
+  const { mode } = usePay();
+  return (
   <div className="reveal mt-10 hidden border-theme border-line bg-ground-2 rounded-theme-lg lg:block" style={{ overflow: 'hidden' }}>
     <table className="w-full table-fixed border-collapse text-left">
       <caption className="sr-only">What each tier includes</caption>
@@ -286,12 +311,12 @@ const CompareTable: React.FC = () => (
       <thead>
         <tr className="border-b border-line">
           <th scope="col" className="p-4 align-bottom xl:p-5"><span className="label">Tier</span></th>
-          {COMPARE_TIERS.map((id) => { const t = tier(id); return (
+          {COMPARE_TIERS.map((id) => { const t = tier(id); const shown = tierPrice(t, mode); return (
             <th key={id} scope="col" className={`p-4 align-top xl:p-5 ${t.featured ? 'bg-signal/10' : ''}`}>
               <span className="label block">{t.op}{t.featured && <span className="sig"> · Recommended</span>}</span>
               <span className="display mt-2 block text-2xl xl:text-3xl">{t.name}</span>
-              <span className="mt-1 block font-mono text-base font-semibold text-ink">{t.from && <span className="font-normal text-ink-3">from </span>}{t.price}</span>
-              <span className="block font-mono text-xs font-normal text-ink-3">{t.per}</span>
+              <span className="mt-1 block font-mono text-base font-semibold text-ink">{t.from && <span className="font-normal text-ink-3">from </span>}{shown.price}</span>
+              <span className="block font-mono text-xs font-normal text-ink-3">{shown.per}</span>
             </th>
           ); })}
         </tr>
@@ -312,17 +337,19 @@ const CompareTable: React.FC = () => (
       </tbody>
     </table>
   </div>
-);
+  );
+};
 
 /** Phones and tablets: the same rows, one card per tier (a swipe row on phones). */
 const CompareCard: React.FC<{ id: (typeof COMPARE_TIERS)[number] }> = ({ id }) => {
   const t = tier(id);
+  const shown = tierPrice(t, usePay().mode);
   return (
     <div className={`flex h-full flex-col p-5 ${t.featured ? 'border-theme border-signal bg-ground rounded-theme-lg' : 'panel'}`}>
       <p className="label">{t.op}{t.featured && <span className="sig"> · Recommended</span>}</p>
       <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4">
         <h3 className="display text-3xl">{t.name}</h3>
-        <p className="font-mono text-sm font-semibold text-ink">{t.from && <span className="font-normal text-ink-3">from </span>}{t.price} <span className="font-normal text-ink-3">{t.per}</span></p>
+        <p className="font-mono text-sm font-semibold text-ink">{t.from && <span className="font-normal text-ink-3">from </span>}{shown.price} <span className="font-normal text-ink-3">{shown.per}</span></p>
       </div>
       <dl className="mt-4 flex-1 divide-y divide-line-2 border-t border-line">
         {COMPARE_ROWS.filter((r) => r.cells[id]).map((r) => (

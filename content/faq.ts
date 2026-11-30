@@ -1,7 +1,7 @@
 import { LIVE_MODULES, MODULES } from './modules';
 import { addOn, auditPrices, BUILD_SPEC, priceText, tier } from '../components/offers/tiers';
 import type { QA } from '../components/offers/Accordion';
-import { CARE, FIT_CALL, HOSTING_LITE, PRESENCE, WEBSITES } from './pricing';
+import { CARE, FIT_CALL, HOSTING_LITE, INSTALLMENTS, PRESENCE, WEBSITES } from './pricing';
 
 // The FAQ, grouped. /faq/ shows every group; /pricing/ shows the "pricing" group. Prices come from content/pricing.ts.
 // seo/routes.json carries the same questions and answers as FAQPage JSON-LD for /faq/, and the build's route verifier
@@ -11,7 +11,6 @@ export type FAQGroup = { id: string; label: string; items: QA[] };
 
 const audit = auditPrices();
 const foundation = tier('foundation');
-const command = tier('command');
 const agentAddOn = addOn('agent');
 const themeAddOn = addOn('theme');
 const workflowAddOn = addOn('workflow');
@@ -130,20 +129,24 @@ export const FAQ_GROUPS: FAQGroup[] = [
       },
       {
         q: 'How much is a website?',
-        a: `A one-page website is ${WEBSITES.quick.price}: I build it first, so you see it before you pay, with up to 3 rounds of changes, hosting included, live within a week of getting your photos and info. You pay when you’re happy with it. A custom website, up to five pages designed around your business, is ${WEBSITES.full.price}, half to start and half when you’re happy. ${WEBSITES.bigger} ${WEBSITES.address} Already have a site? It starts with the free ${PRESENCE.name}, gone over with you on a free call.`,
+        a: `A starter website, up to three pages, is ${WEBSITES.quick.price}: I build it first, so you see it before you pay, with up to 3 rounds of changes, hosting included, live within a week of getting your photos and info. You pay when you’re happy with it. A custom website, up to eight pages designed around your business, with booking or a quote form, is ${WEBSITES.full.price}, half to start and half when you’re happy. ${WEBSITES.bigger} ${WEBSITES.address} Already have a site? It starts with the free ${PRESENCE.name}, gone over with you on a free call.`,
         link: { label: 'Book a free call', href: FIT_CALL },
       },
       {
         q: 'Is there a monthly fee?',
-        a: `Only if you want one. Foundation and Operator are paid once. After either one, Command (I host it and keep it current) is ${command.price} a month, or monthly care on your own machine is ${CARE.price} a month. Cancel either anytime.`,
+        a: `Only if you want one. Foundation, Operator and a custom app are paid once. After a build, ${CARE.name} on your own machine is ${CARE.price} a month: I keep it current and fix what breaks. Cancel anytime.`,
+      },
+      {
+        q: 'Can I pay for a build over time?',
+        a: `Yes. Foundation, Operator and a custom app can be paid in ${INSTALLMENTS.months} equal monthly payments instead of once. It’s the same total, with nothing added. The audit, ${CARE.name} and the websites aren’t split.`,
       },
       {
         q: 'Can you host it for me?',
-        a: `Yes, in a few slots. That’s Command: ${command.price} a month after a Foundation or Operator build, on my servers, kept separate from other clients, with everything monthly care includes. We confirm it’s a fit before you pay. No local AI models on hosted slots for now; your agents use the AI plan you already have. ${HOSTING_LITE}`,
+        a: `No. It runs on a machine you own, and that’s the point: it’s local and it’s yours. ${HOSTING_LITE}`,
       },
       {
         q: 'What happens if I stop paying monthly?',
-        a: 'Support stops: no new features, no health checks, no monthly workflow, and if something breaks, fixing it is on you. On your own machine it keeps running, and it’s still yours: your data and your files. If I host it, the hosting stops too, and you get a copy of your data to take with you.',
+        a: 'Support stops: no new features, no health checks, no monthly workflow, and if something breaks, fixing it is on you. It keeps running on your machine, and it’s still yours: your data and your files.',
       },
       {
         q: 'Is the audit fee credited?',

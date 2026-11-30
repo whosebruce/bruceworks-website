@@ -4,7 +4,7 @@ import { PRESENCE, WEBSITES } from '../../content/pricing';
 
 // The local offer's price cards, shared by /pricing/#websites and /websites/, so both say the same thing word for word.
 
-/** No website yet: the one-page website and the custom website, then the web address and "anything bigger" lines. */
+/** No website yet: the starter website and the custom website, then the web address and "anything bigger" lines. */
 export const WebsiteCards: React.FC = () => (
   <>
     {[WEBSITES.quick, WEBSITES.full].map((w, i) => (
@@ -17,6 +17,7 @@ export const WebsiteCards: React.FC = () => (
         <ul className="mt-4 space-y-1.5 border-t border-line pt-4 text-[15px] leading-snug text-ink">
           {w.includes.map((x) => <Check key={x}>{x}</Check>)}
         </ul>
+        <p className="mt-4 border-l-2 border-signal pl-3 text-[15px] leading-snug text-ink-2">{w.value}</p>
         <p className="mt-4 font-semibold text-ink">{w.terms}</p>
       </div>
     ))}
