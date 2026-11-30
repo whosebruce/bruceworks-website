@@ -95,8 +95,8 @@ export const Services: React.FC = () => {
             <p className="label">What you can get</p>
             <ul className="mt-5 space-y-3 text-ink">
               <Check>No website yet: a free preview of your homepage</Check>
-              <Check>A one-page website, built for your trade, paid when you’re happy with it</Check>
-              <Check>A custom website, up to five pages, designed around your business</Check>
+              <Check>A starter website, up to three pages, built for your trade, paid when you’re happy with it</Check>
+              <Check>A custom website, up to eight pages, designed around your business, with booking</Check>
               <Check>Have a site: your free report, then the Fix Sprint</Check>
               <Check>Anything bigger, quoted in writing</Check>
             </ul>

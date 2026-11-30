@@ -45,7 +45,7 @@
     {
       "path": "/websites/",
       "title": "Local Business Websites in San Diego | See It First | Bruce Works",
-      "description": "Local business? See your homepage free before you pay. One-page website $500, custom website $1,500. Have a site already? Start with a free report.",
+      "description": "Local business? See your homepage free before you pay. Starter website $500, up to 3 pages. Custom website $1,500. Have a site already? Start with a free report.",
       "robots": "index,follow,max-image-preview:large",
       "sitemap": { "changefreq": "monthly", "priority": "0.9", "lastmod": "2026-11-01" },
       "jsonld": {
@@ -300,7 +300,7 @@
           {
             "@type": "Question",
             "name": "How much is a website?",
-            "acceptedAnswer": { "@type": "Answer", "text": "A one-page website is $500: I build it first, so you see it before you pay, with up to 3 rounds of changes, hosting included, live within a week of getting your photos and info. You pay when you’re happy with it. A custom website, up to five pages designed around your business, is $1,500, half to start and half when you’re happy. A store, booking or more than five pages is quoted in writing. The web address is in your name. You pay the registrar for it directly, usually $10 to $20 a year. Already have a site? It starts with the free Local Presence Report, gone over with you on a free call." }
+            "acceptedAnswer": { "@type": "Answer", "text": "A starter website, up to three pages, is $500: I build it first, so you see it before you pay, with up to 3 rounds of changes, hosting included, live within a week of getting your photos and info. You pay when you’re happy with it. A custom website, up to eight pages designed around your business, with booking or a quote form, is $1,500, half to start and half when you’re happy. A store or more than eight pages is quoted in writing. The web address is in your name. You pay the registrar for it directly, usually $10 to $20 a year. Already have a site? It starts with the free Local Presence Report, gone over with you on a free call." }
           },
           {
             "@type": "Question",

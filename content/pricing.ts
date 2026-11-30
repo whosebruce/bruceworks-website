@@ -141,22 +141,33 @@ export const PRESENCE = {
 // their photos and info, and pays only when happy. It stays one page with every section a small site has. The $1,500 is
 // the custom one: designed around the business, up to 5 pages, 3 rounds of changes, half to start. Say "built for your
 // business" for the $500, never "custom": custom invites open-ended redesigns.
+// 2026-11-30 (Bruce): same two prices, more in each, so the offer reads as a clear deal. The $500 goes from one page to
+// a starter website of up to 3 pages (Home, Services, Contact) and gains a contact form, a standard privacy policy page,
+// a share picture and a free Local Presence Report once it's live. The $1,500 goes from 5 pages to 8 and gains booking
+// or a quote form, standard privacy and terms pages, the Google Business Profile and Google work, a plain SEO audit, a
+// visit counter and 30 days of small changes. The $500 still starts from the trade templates and still never says
+// "custom". Each card has a value line, and it only points at Bruce's own prices on this page (the $450 Fix Sprint, the
+// $500 starter): no "worth $X" figure and no other company's price, since the public price guides are too loose to
+// stand behind. The policy pages are standard ones (checked by Jade, an AI review), and the page says they are not
+// written by a lawyer.
 export const WEBSITES = {
   preview: { name: 'Free preview', price: 'Free', note: 'No website yet? I build your homepage first, with your business on it, and send you the link. You see it before you pay anything.' },
   quick: {
-    name: 'One-page website', price: '$500', per: 'one page',
-    note: 'Built from a template made for your trade. Everything a small site has, on one page built for phones.',
-    includes: ['Your services, about, reviews, hours and map, and contact', 'Tap-to-call and a link to your Google reviews', 'Up to 3 rounds of changes to the words, photos and colors', 'On your own web address, hosting included', 'Live within a week of getting your photos and info'],
+    name: 'Starter website', price: '$500', per: 'up to 3 pages',
+    note: 'Built from a template made for your trade: Home, Services and Contact, built for phones.',
+    includes: ['Up to 3 pages: Home, Services and Contact, with your about, reviews, hours and map', 'Tap-to-call, a contact form that emails you, and a link to your Google reviews', 'A privacy policy page: a standard one, not written by a lawyer', 'A share picture, so your link looks right in a text or on Facebook', 'Up to 3 rounds of changes to the words, photos and colors', 'On your own web address, hosting included', 'Live within a week of getting your photos and info', `A free ${PRESENCE.name} once it’s live, so you see your score`],
+    value: `The fixes I sell on their own as the ${PRESENCE.sprint.price} ${PRESENCE.sprint.name} (tap-to-call, the contact form, the reviews link) come built in.`,
     terms: 'You pay when you’re happy with it. Nothing goes live until then.',
   },
   full: {
-    name: 'Custom website', price: '$1,500', per: 'up to 5 pages',
+    name: 'Custom website', price: '$1,500', per: 'up to 8 pages',
     note: 'Designed around your business: your logo, colors and look, not a template.',
-    includes: ['Up to 5 pages, each written for you', 'A page for each service, so Google can show you for each one', 'Up to 3 rounds of changes, layout included', 'On your own web address, hosting set up'],
+    includes: ['Up to 8 pages, each written for you', 'A page for each service, so Google can show you for each one', 'Online booking or a quote-request form, set up and tested', 'Privacy policy and terms pages: standard ones, not written by a lawyer', 'Your Google Business Profile set up or cleaned up, and your site submitted to Google', 'A plain SEO audit after launch: how Google sees your site and what to fix first', 'A visit counter you can check', '30 days of small changes after it goes live', 'Up to 3 rounds of changes, layout included', 'On your own web address, hosting set up'],
+    value: `What’s in the $500 starter and the ${PRESENCE.sprint.price} ${PRESENCE.sprint.name} is all inside it, before the custom design, the extra pages and the booking.`,
     terms: 'Half to start, half when you’re happy.',
   },
   address: 'The web address is in your name. You pay the registrar for it directly, usually $10 to $20 a year.',
-  bigger: 'A store, booking or more than five pages is quoted in writing.',
+  bigger: 'A store or more than eight pages is quoted in writing.',
 };
 
 /** Under the audit's "choose what you leave with" summary: the next step up from a document, then what needs a scoped build. */

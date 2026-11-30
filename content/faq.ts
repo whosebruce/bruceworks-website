@@ -130,7 +130,7 @@ export const FAQ_GROUPS: FAQGroup[] = [
       },
       {
         q: 'How much is a website?',
-        a: `A one-page website is ${WEBSITES.quick.price}: I build it first, so you see it before you pay, with up to 3 rounds of changes, hosting included, live within a week of getting your photos and info. You pay when you’re happy with it. A custom website, up to five pages designed around your business, is ${WEBSITES.full.price}, half to start and half when you’re happy. ${WEBSITES.bigger} ${WEBSITES.address} Already have a site? It starts with the free ${PRESENCE.name}, gone over with you on a free call.`,
+        a: `A starter website, up to three pages, is ${WEBSITES.quick.price}: I build it first, so you see it before you pay, with up to 3 rounds of changes, hosting included, live within a week of getting your photos and info. You pay when you’re happy with it. A custom website, up to eight pages designed around your business, with booking or a quote form, is ${WEBSITES.full.price}, half to start and half when you’re happy. ${WEBSITES.bigger} ${WEBSITES.address} Already have a site? It starts with the free ${PRESENCE.name}, gone over with you on a free call.`,
         link: { label: 'Book a free call', href: FIT_CALL },
       },
       {

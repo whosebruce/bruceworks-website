@@ -212,7 +212,7 @@ export const Pricing: React.FC = () => {
         </div>
       </GridBand>
 
-      {/* ── 05 websites: no website yet (the free preview, $500 one page, $1,500 custom); a website already (the free
+      {/* ── 05 websites: no website yet (the free preview, the $500 starter, $1,500 custom); a website already (the free
           report, the Fix Sprint) ── */}
       <GridBand id="websites" className="scroll-mt-24">
         <div id="presence" className="scroll-mt-24" />

@@ -4,6 +4,22 @@ Every release of [bruceworks.net](https://bruceworks.net). The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/)
 for the site as a whole (see "Releases" in the README).
 
+## [2.18.0] - 2026-11-30
+
+### Changed
+- **More in both website prices, same prices** (Bruce, 2026-11-30). The $500 one-page website is now the **Starter
+  website, up to 3 pages** (Home, Services, Contact), and adds a contact form that emails the owner, a standard privacy
+  policy page, a share picture and a free Local Presence Report once it's live. The $1,500 **Custom website goes from 5
+  pages to 8** and adds online booking or a quote-request form, standard privacy and terms pages, the Google Business
+  Profile set up or cleaned up, the site submitted to Google, a plain SEO audit after launch, a visit counter and 30
+  days of small changes. Terms are unchanged: the $500 is seen before paying and paid when happy; the $1,500 is half to
+  start. On /pricing/, /websites/, /services/, the home punch list, the FAQ (and its JSON-LD), /pricing.md and the
+  offers JSON-LD.
+- **A value line on each website card.** It points only at Bruce's own prices on the same page (the $450 Fix Sprint,
+  the $500 starter). No "worth $X" figure and no other company's price: the public price guides were too loose to
+  stand behind (docs/LOCAL-OFFER.md).
+- The policy pages are standard ones and the cards say they are not written by a lawyer.
+
 ## [2.16.0] - 2026-11-29
 
 ### Added

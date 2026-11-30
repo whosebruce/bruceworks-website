@@ -116,8 +116,8 @@ For local businesses.
 ### No website yet
 
 - **${WEBSITES.preview.name}: ${WEBSITES.preview.price}.** ${WEBSITES.preview.note}
-- **${WEBSITES.quick.name}, ${WEBSITES.quick.price} (${WEBSITES.quick.per}).** ${WEBSITES.quick.note} It includes: ${WEBSITES.quick.includes.map(lower).join('; ')}. ${WEBSITES.quick.terms}
-- **${WEBSITES.full.name}, ${WEBSITES.full.price} (${WEBSITES.full.per}).** ${WEBSITES.full.note} It includes: ${WEBSITES.full.includes.map(lower).join('; ')}. ${WEBSITES.full.terms}
+- **${WEBSITES.quick.name}, ${WEBSITES.quick.price} (${WEBSITES.quick.per}).** ${WEBSITES.quick.note} It includes: ${WEBSITES.quick.includes.map(lower).join('; ')}. ${WEBSITES.quick.value} ${WEBSITES.quick.terms}
+- **${WEBSITES.full.name}, ${WEBSITES.full.price} (${WEBSITES.full.per}).** ${WEBSITES.full.note} It includes: ${WEBSITES.full.includes.map(lower).join('; ')}. ${WEBSITES.full.value} ${WEBSITES.full.terms}
 - ${WEBSITES.address} ${WEBSITES.bigger}
 
 ### Already have a website

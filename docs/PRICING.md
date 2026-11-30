@@ -23,7 +23,7 @@ writing before work starts."
 ## Where other prices may show
 
 - **/pricing/**: the full ladder, with "from" (`from: true` on a tier) where the business sets the rest: the free
-  report, the Fix Sprint, the free preview, the one-page and custom websites (terms since 2026-10-29 in
+  report, the Fix Sprint, the free preview, the starter and custom websites (terms since 2026-10-29, what's in them since 2026-11-30, in
   [LOCAL-OFFER.md](LOCAL-OFFER.md)), the audit, Foundation and Operator, the workflow buildout,
   monthly hosting and care, the add-ons and the government quote. /pricing.md and the offers JSON-LD are written from
   the same file, and the build fails if either misses a price.
