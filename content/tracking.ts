@@ -19,6 +19,11 @@ export const TAGGED_LINKS = [
   { path: '/g', where: 'Google Business Profile website link', shows: 'home' },
   { path: '/card', where: 'Business cards, flyers and printed codes', shows: 'home' },
   { path: '/mail', where: 'Email signature', shows: 'home' },
+  { path: '/fb', where: 'Facebook page', shows: 'home' },
+  { path: '/yt', where: 'YouTube channel links and video descriptions', shows: 'home' },
+  { path: '/in', where: 'LinkedIn profile', shows: 'home' },
+  { path: '/gh', where: 'GitHub profile', shows: 'home' },
+  { path: '/x', where: 'X profile', shows: 'home' },
 ] as const;
 
 /** Meta Events Manager → the pixel's number (digits only), e.g. '123456789012345'. Empty = off. */

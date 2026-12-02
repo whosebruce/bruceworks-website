@@ -4,6 +4,14 @@ Every release of [bruceworks.net](https://bruceworks.net). The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/)
 for the site as a whole (see "Releases" in the README).
 
+## [2.20.0] - 2026-12-02
+
+### Added
+- **Five more short addresses that say where a visitor came from**: `bruceworks.net/fb` (Facebook page), `/yt` (YouTube
+  channel and video descriptions), `/in` (LinkedIn), `/gh` (GitHub) and `/x` (X). Each shows the home page, is counted
+  under its own name in Cloudflare Web Analytics, and stays out of search and off the sitemap, like `/ig`, `/g`, `/card`
+  and `/mail`.
+
 ## [2.19.0] - 2026-11-30
 
 ### Changed
