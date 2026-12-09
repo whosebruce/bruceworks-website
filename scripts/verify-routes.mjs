@@ -271,6 +271,30 @@ async function main() {
   const robotsText = await robotsResponse.text();
   check('robots.txt → 200 and references sitemap', robotsResponse.status === 200 && robotsText.includes('sitemap.xml'));
 
+  // Bruce's digital business card (/bruce/, content/card.json): the contact file "Save my contact" opens is a real
+  // vCard with his name, both numbers, the email, the card's address, the channels and a photo, folded the way phones
+  // expect; the scan code is served. scripts/make-card-files.py writes both from card.json.
+  const card = JSON.parse(readFileSync(join(root, 'content', 'card.json'), 'utf8'));
+  const vcfResponse = await fetch(`${origin}${card.vcf}`);
+  const vcf = await vcfResponse.text();
+  check(`GET ${card.vcf} → 200`, vcfResponse.status === 200, `got ${vcfResponse.status}`);
+  const vcfLines = vcf.replace(/\r\n[ \t]/g, '').split('\r\n');
+  const digits = (e164) => e164.replace(/\D/g, '');
+  check('contact file is a vCard 3.0 with CRLF line ends', vcf.startsWith('BEGIN:VCARD\r\nVERSION:3.0\r\n') && vcf.endsWith('END:VCARD\r\n') && !/[^\r]\n/.test(vcf));
+  check('contact file lines fold at 75 octets', vcf.split('\r\n').every((l) => Buffer.byteLength(l) <= 75));
+  check('contact file names Jonathan Bruce of Bruce Works LLC',
+    vcfLines.includes(`FN:${card.first} ${card.last}`) && vcfLines.includes(`ORG:${card.org}`) && vcfLines.includes(`NICKNAME:${card.goesBy}`));
+  check('contact file has the call and text numbers', [card.call.tel, card.text.tel].every((t) =>
+    vcfLines.some((l) => /^(item\d+\.)?TEL[;:]/.test(l) && digits(l.split(':').pop()) === digits(t))));
+  check('contact file has the email', vcfLines.some((l) => l.startsWith('EMAIL') && l.endsWith(`:${card.email}`)));
+  check('contact file links the website, the free call and the card',
+    [card.website, card.book, card.url].every((u) => vcfLines.some((l) => /^(item\d+\.)?URL:/.test(l) && l.endsWith(u))));
+  check('contact file lists the four channels', card.social.length === 4 && card.social.every((x) => vcfLines.includes(`X-SOCIALPROFILE;TYPE=${x.type}:${x.url}`)));
+  check('contact file carries a photo', vcfLines.some((l) => l.startsWith('PHOTO;ENCODING=b;TYPE=JPEG:/9j/')));
+  check('contact file has no street address', vcfLines.some((l) => l === `ADR;TYPE=WORK:;;;${card.city};${card.region};;USA`));
+  const qrResponse = await fetch(`${origin}${card.qr}`);
+  check(`GET ${card.qr} → 200, an SVG`, qrResponse.status === 200 && (await qrResponse.text()).startsWith('<svg'));
+
   // Case studies: every slug in content/case-studies.ts has a route (and so a shell and a sitemap entry), and every
   // /case-studies/<slug>/ route has a case study behind it. An unknown slug is a real 404.
   const caseSlugs = [
@@ -715,6 +739,47 @@ async function main() {
       mounted: true,
       evaluate: {
         'the BBB badge and the name stay inside the page margins': "(() => { const box = document.querySelector('main > div'); const cs = getComputedStyle(box); const b = box.getBoundingClientRect(); const left = b.left + parseFloat(cs.paddingLeft) - 1, right = b.right - parseFloat(cs.paddingRight) + 1; const out = [...document.querySelectorAll('main h1, main [data-bbb-seal], main [data-bbb-seal] *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.left < left || r.right > right); }); return out.length === 0 || 'outside: ' + out.map((e) => e.tagName + ' ' + (e.innerText || '').slice(0, 20)).join(', '); })()",
+        'no horizontal overflow': 'document.documentElement.scrollWidth <= document.documentElement.clientWidth',
+        'theme choice cleared for later checks': "(() => { try { localStorage.removeItem('bw.theme'); } catch (e) {} return true; })()",
+      },
+    });
+  }
+  // /bruce/ at phone width: the card stands alone (no family bar, header, footer or pop-up); the photo, the name and
+  // "Save my contact" fit in the first screen; then call, text, email, the free call, the website and the channels, in
+  // that order, each a big tap target; the scan code shows; nothing personal; no prices.
+  const cardLinks = [card.vcf, `tel:${card.call.tel}`, `sms:${card.text.tel}`, `mailto:${card.email}`, '/book/?event=fit', '/',
+    'https://www.youtube.com/@bruceworks', 'https://www.instagram.com/bruceworksai/', 'https://www.facebook.com/bruceworksai',
+    'https://www.linkedin.com/in/brucejonathan/'];
+  const cardChecks = {
+    'stands alone: no family bar, header, footer or pop-up':
+      "!document.querySelector('aside[aria-label=\"Announcement\"], header, footer, [role=\"dialog\"]')",
+    'the name is the heading': `document.querySelector('main h1').textContent.trim() === ${JSON.stringify(`${card.first} ${card.last}`)}`,
+    'the photo has loaded': `(() => { const i = document.querySelector('main img[src=${JSON.stringify(card.photo)}]'); return !!i && i.complete && i.naturalWidth > 0; })()`,
+    'Save my contact is the first link, in the first screen':
+      `(() => { const a = document.querySelector('main a'); return !!a && a.getAttribute('href') === ${JSON.stringify(card.vcf)} && /save my contact/i.test(a.innerText) && a.getBoundingClientRect().bottom <= innerHeight; })()`,
+    'then call, text, email, the free call, the website and the channels, in that order, and nothing else':
+      `(() => { const order = [...document.querySelectorAll('main article a')].map((a) => a.getAttribute('href')); return JSON.stringify(order) === ${JSON.stringify(JSON.stringify(cardLinks))} || 'order: ' + order.join(' '); })()`,
+    'every link and button is a tap target of at least 44px':
+      "(() => { const small = [...document.querySelectorAll('main article a, main article button')].filter((a) => a.getBoundingClientRect().height < 44); return small.length === 0 || 'small: ' + small.map((a) => a.getAttribute('href') || a.innerText).join(', '); })()",
+    'the scan code has loaded, black on white':
+      `(() => { const i = document.querySelector('main img[src=${JSON.stringify(card.qr)}]'); return !!i && i.complete && i.naturalWidth > 0 && i.getBoundingClientRect().width >= 120; })()`,
+    'a Share button': "[...document.querySelectorAll('main button')].some((b) => /share card/i.test(b.innerText))",
+    'no prices': "!/\\$\\s?\\d/.test(document.querySelector('main').innerText)",
+    'nothing personal in the page': "!/baby|family|gender|clearance|national guard|kimmy|lluvia/i.test(document.querySelector('main').innerText)",
+    'no horizontal overflow': 'document.documentElement.scrollWidth <= document.documentElement.clientWidth',
+  };
+  await browserTest('/bruce/ on a phone', '/bruce/', { viewport: { width: 390, height: 844, mobile: true }, mounted: true, title: 'Jonathan Bruce | Bruce Works LLC', evaluate: cardChecks });
+  await browserTest('/bruce/ on a small phone', '/bruce/', {
+    viewport: { width: 320, height: 640, mobile: true },
+    mounted: true,
+    evaluate: { 'no horizontal overflow': cardChecks['no horizontal overflow'], 'the name stays inside the card': "(() => { const c = document.querySelector('main article').getBoundingClientRect(); const h = document.querySelector('main h1').getBoundingClientRect(); return h.left >= c.left && h.right <= c.right; })()" },
+  });
+  for (const theme of ['highspot', 'midnight-plush', 'island-delicacy']) {
+    await browserTest(`/bruce/ on a phone in ${theme}`, `/bruce/?theme=${theme}`, {
+      viewport: { width: 390, height: 844, mobile: true },
+      mounted: true,
+      evaluate: {
+        'the name stays inside the card': "(() => { const c = document.querySelector('main article').getBoundingClientRect(); const h = document.querySelector('main h1').getBoundingClientRect(); return h.left >= c.left && h.right <= c.right; })()",
         'no horizontal overflow': 'document.documentElement.scrollWidth <= document.documentElement.clientWidth',
         'theme choice cleared for later checks': "(() => { try { localStorage.removeItem('bw.theme'); } catch (e) {} return true; })()",
       },

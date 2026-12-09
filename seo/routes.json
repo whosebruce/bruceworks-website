@@ -520,6 +520,14 @@
       "sitemap": { "changefreq": "monthly", "priority": "0.5", "lastmod": "2026-11-17" }
     },
     {
+      "path": "/bruce/",
+      "title": "Jonathan Bruce | Bruce Works LLC",
+      "description": "Jonathan Bruce, founder of Bruce Works LLC in San Diego. Save his contact, call, text or email, or book a free 30-minute call.",
+      "ogDescription": "Bruce's digital business card: save the contact, call, text, email or book a free call. Websites, custom apps and AI agents for small businesses.",
+      "robots": "noindex,follow",
+      "sitemap": null
+    },
+    {
       "path": "/review/",
       "title": "Share Your Experience | Bruce Works LLC",
       "description": "Rate your experience with Bruce Works and share feedback directly with Bruce.",

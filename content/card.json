@@ -1,0 +1,29 @@
+{
+  "_about": "Bruce's digital business card at bruceworks.net/bruce/ (Bruce, 2026-12-08). The page (pages/Card.tsx) and the contact file it saves (public/bruce.vcf, made by scripts/make-card-files.py) both read this file. Change a fact here, rerun the script, and both change together. Contact facts match the site's footer and /contact/: the toll-free intake line for calls, Bruce direct for texts, info@ for email. No street address: the site doesn't publish one.",
+  "path": "/bruce/",
+  "url": "https://bruceworks.net/bruce/",
+  "shortUrl": "bruceworks.net/bruce",
+  "first": "Jonathan",
+  "last": "Bruce",
+  "goesBy": "Bruce",
+  "title": "Founder",
+  "org": "Bruce Works LLC",
+  "credentials": ["Marine Corps veteran", "SBA-certified SDVOSB", "California DVBE"],
+  "city": "San Diego",
+  "region": "CA",
+  "call": { "label": "(866) 829-6757", "tel": "+18668296757", "what": "Toll-free" },
+  "text": { "label": "619-537-9720", "tel": "+16195379720", "what": "Bruce direct" },
+  "email": "info@bruceworks.net",
+  "website": "https://bruceworks.net/",
+  "book": "https://bruceworks.net/book/?event=fit",
+  "note": "The handyman for the digital side of your business: websites, custom apps and AI agents that do real work. Service-disabled veteran-owned (SBA-certified SDVOSB). San Diego, CA.",
+  "social": [
+    { "type": "youtube", "url": "https://www.youtube.com/@bruceworks" },
+    { "type": "instagram", "url": "https://www.instagram.com/bruceworksai/" },
+    { "type": "facebook", "url": "https://www.facebook.com/bruceworksai" },
+    { "type": "linkedin", "url": "https://www.linkedin.com/in/brucejonathan/" }
+  ],
+  "vcf": "/bruce.vcf",
+  "photo": "/media/card/bruce-headshot.webp",
+  "qr": "/media/card/bruce-card-qr.svg"
+}

@@ -37,6 +37,12 @@ const FieldNote = page(() => import('./pages/FieldNote'), 'FieldNote');
 const CaseStudies = page(() => import('./pages/CaseStudies'), 'CaseStudies');
 const CaseStudy = page(() => import('./pages/CaseStudy'), 'CaseStudy');
 const Links = page(() => import('./pages/Links'), 'Links');
+const Card = page(() => import('./pages/Card'), 'Card');
+
+// Pages that stand alone, with no family bar, header, footer or pop-up around them: Bruce's digital business card
+// (2026-12-08), so a scan lands on the card and nothing else.
+const BARE_PATHS = ['/bruce'];
+const isBare = (pathname: string) => BARE_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 
 // Scroll to top component
 const ScrollToTop = () => {
@@ -47,16 +53,12 @@ const ScrollToTop = () => {
   return null;
 };
 
-function App() {
+function Shell() {
+  const bare = isBare(useLocation().pathname);
   return (
-    <ThemeProvider>
-    <Router>
-      <ScrollToTop />
-      <RouteMetadata />
-      <AdPixels />
       <div className="flex min-h-screen flex-col bg-ground text-ink-2">
-        <AnnouncementBar />
-        <Header />
+        {!bare && <AnnouncementBar />}
+        {!bare && <Header />}
         <div className="flex-grow">
           <React.Suspense fallback={<main className="min-h-[70vh]" aria-busy="true" />}>
           <Routes>
@@ -83,15 +85,27 @@ function App() {
             <Route path="/case-studies" element={<CaseStudies />} />
             <Route path="/case-studies/:slug" element={<CaseStudy />} />
             <Route path="/links" element={<Links />} />
+            <Route path="/bruce" element={<Card />} />
             {/* the short addresses Bruce hands out, each counted under its own name (content/tracking.ts) */}
             {TAGGED_LINKS.map((t) => <Route key={t.path} path={t.path} element={t.shows === 'links' ? <Links /> : <Home />} />)}
             <Route path="*" element={<NotFound />} />
           </Routes>
           </React.Suspense>
         </div>
-        <Footer />
-        <FieldBriefPrompt />
+        {!bare && <Footer />}
+        {!bare && <FieldBriefPrompt />}
       </div>
+  );
+}
+
+function App() {
+  return (
+    <ThemeProvider>
+    <Router>
+      <ScrollToTop />
+      <RouteMetadata />
+      <AdPixels />
+      <Shell />
     </Router>
     </ThemeProvider>
   );

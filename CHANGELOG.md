@@ -4,6 +4,17 @@ Every release of [bruceworks.net](https://bruceworks.net). The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/)
 for the site as a whole (see "Releases" in the README).
 
+## [2.21.0] - 2026-12-08
+
+### Added
+- **Bruce's digital business card at `bruceworks.net/bruce/`** (Bruce, 2026-12-08). One card, phone first: his photo,
+  name and the homepage line, then **Save my contact** (`/bruce.vcf`, a contact file with both numbers, the email, the
+  website, the free call, the four channels and his photo), call the toll-free line, text Bruce direct, email, book the
+  free call, the website and the channels. At the bottom, the card's own scan code and a Share button, so Bruce can
+  open it on his phone and let someone scan it. It stands alone, with no family bar, header, footer or pop-up, and
+  stays out of search and off the sitemap. The facts live in `content/card.json`; `scripts/make-card-files.py` writes
+  the contact file, the photo and the scan code from it. `/card` (printed codes) still shows the home page.
+
 ## [2.20.0] - 2026-12-02
 
 ### Added
