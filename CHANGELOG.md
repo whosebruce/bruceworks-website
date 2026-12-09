@@ -4,7 +4,7 @@ Every release of [bruceworks.net](https://bruceworks.net). The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/)
 for the site as a whole (see "Releases" in the README).
 
-## [2.21.0] - 2026-12-08
+## [2.21.0] - 2026-12-09
 
 ### Added
 - **Bruce's digital business card at `bruceworks.net/bruce/`** (Bruce, 2026-12-08). One card, phone first: his photo,
