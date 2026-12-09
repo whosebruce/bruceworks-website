@@ -1,5 +1,5 @@
 {
-  "_about": "Bruce's digital business card at bruceworks.net/bruce/ (Bruce, 2026-12-08). The page (pages/Card.tsx) and the contact file it saves (public/bruce.vcf, made by scripts/make-card-files.py) both read this file. Change a fact here, rerun the script, and both change together. Contact facts match the site's footer and /contact/: the toll-free intake line for calls, Bruce direct for texts, info@ for email. No street address: the site doesn't publish one.",
+  "_about": "Bruce's digital business card at bruceworks.net/bruce/ (Bruce, 2026-12-08). The page (pages/Card.tsx) and the contact file it saves (public/bruce.vcf, made by scripts/make-card-files.py) both read this file. Change a fact here, rerun the script, and both change together. Calls go to the toll-free intake line, as on the site. Texts and the contact's second number go to Bruce's cell, 928-955-3600, until his 619-537-9720 line is ported over; then switch back (Bruce, 2026-12-09). Email is bruce@bruceworks.net (Bruce, 2026-12-09). No street address: the site doesn't publish one.",
   "path": "/bruce/",
   "url": "https://bruceworks.net/bruce/",
   "shortUrl": "bruceworks.net/bruce",
@@ -12,8 +12,8 @@
   "city": "San Diego",
   "region": "CA",
   "call": { "label": "(866) 829-6757", "tel": "+18668296757", "what": "Toll-free" },
-  "text": { "label": "619-537-9720", "tel": "+16195379720", "what": "Bruce direct" },
-  "email": "info@bruceworks.net",
+  "text": { "label": "928-955-3600", "tel": "+19289553600", "what": "Bruce direct" },
+  "email": "bruce@bruceworks.net",
   "website": "https://bruceworks.net/",
   "book": "https://bruceworks.net/book/?event=fit",
   "note": "The handyman for the digital side of your business: websites, custom apps and AI agents that do real work. Service-disabled veteran-owned (SBA-certified SDVOSB). San Diego, CA.",
