@@ -364,13 +364,13 @@
   }
   & button.border-dashed { border-color: rgb(var(--c-line) / .85); }
   & .label, & .font-mono { text-transform: none; letter-spacing: 0; }
-  /* a picked or featured card swaps .panel for a plain ground color; it's still glass here */
+  /* a picked or featured card swaps .panel for a plain ground color; it's still glass here, with a blue rim */
   & .panel, & .chamfer > .chamfer-in, & :is(article, div).border-theme:is(.bg-ground, .bg-ground-2):not(header.sticky *):not(.panel *) {
     background: rgb(255 255 255 / .5); border: 1px solid rgb(255 255 255 / .6); border-radius: var(--radius-lg); clip-path: none;
     -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7);
     box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .9), inset 1.5px 0 0 rgb(255 255 255 / .35), inset 0 -1px 0 rgb(11 18 38 / .07), 0 22px 50px -22px rgb(10 30 110 / .32);
   }
-  & :is(.panel, article, div).border-theme.border-signal:not(header.sticky *) { border-color: rgb(var(--c-signal) / .7); }
+  & .panel.border-signal, & :is(article, div).border-theme.border-signal:is(.bg-ground, .bg-ground-2):not(header.sticky *):not(.panel *) { border-color: rgb(var(--c-signal) / .7); }
   /* a box of choices inside a form is part of the form's glass, not a second sheet on top of it */
   & .panel fieldset.panel { background: rgb(255 255 255 / .45); border-color: rgb(var(--c-line) / .6); border-radius: var(--radius); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
   & .panel fieldset.panel > legend:not(.sr-only) { float: left; width: 100%; padding: 0; margin-bottom: .35rem; }
@@ -388,11 +388,13 @@
     & nav[aria-label='FAQ topics'] a.border-theme { background-color: transparent !important; border-color: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
     & nav[aria-label='FAQ topics'] a.border-theme:hover { background-color: rgb(255 255 255 / .65) !important; }
   }
-  & header.sticky > div { background: rgb(240 245 255 / .78); -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7); }
-  /* drop-downs sit inside the header's own glass, where a second blur does nothing: nearly solid, so no text shows behind text */
-  & header.sticky .panel, & header.sticky [role='listbox'] { background: rgb(248 250 255 / .98); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 24px 60px -20px rgb(10 30 110 / .45); }
-  /* a box that floats over the page has text behind it: nearly solid */
-  & [role='dialog']:is(.bg-ground, .panel) { background: rgb(248 250 255 / .98) !important; border: 1px solid #fff; box-shadow: 0 24px 60px -20px rgb(10 30 110 / .5); }
+  & header.sticky > #mobile-menu { background: rgb(248 250 255); }
+  & header.sticky > div:not(#mobile-menu) { background: rgb(240 245 255 / .78); -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7); }
+  /* drop-downs sit inside the header's own glass, where a second blur does nothing: solid, so no text shows behind text */
+  & header.sticky .panel, & header.sticky [role='listbox'] { background: rgb(248 250 255); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 24px 60px -20px rgb(10 30 110 / .45); }
+  /* a box that floats over the page has text behind it: solid */
+  & [role='dialog'] > .h-1.bg-signal { display: none; }
+  & [role='dialog']:is(.bg-ground, .panel) { background: rgb(248 250 255) !important; border: 1px solid #fff; overflow: hidden; box-shadow: 0 24px 60px -20px rgb(10 30 110 / .5); }
   & .btn { border-radius: 99px; font-weight: 600; font-size: 16px; }
   & .btn-primary { box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .45), 0 14px 30px -14px rgb(7 63 240 / .7); }
   & .btn-outline { background: rgb(255 255 255 / .55); border-color: rgb(255 255 255 / .7); box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .9), 0 10px 24px -16px rgb(10 30 110 / .4); }
