@@ -16,7 +16,7 @@ export const FieldNotes: React.FC = () => {
     <main>
       <PageIntro op="OP-04" tag="Field notes"
         title={<>Field notes. <span className="sig">Plain talk.</span></>}
-        sub={<p>What I’ve learned running my own company and my content from one Command Center. Outcome first, then the steps, and the honest part about what it doesn’t do.</p>}
+        sub={<p>What I’ve learned running my own company and my content from Baselyn. Outcome first, then the steps, and the honest part about what it doesn’t do.</p>}
       />
 
       <GridBand>

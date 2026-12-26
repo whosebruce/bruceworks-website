@@ -2,6 +2,7 @@ import { DOORS, FIT_CALL, type Door } from './pricing';
 import { FIELD_BRIEF } from './field-brief';
 import { LIVE_MODULES } from './modules';
 import { revealed } from './announcement';
+import { SEE_BASELYN } from './baselyn';
 
 // The services-first home page (Bruce, 2026-11-14): what Bruce Works does, named by the job, before the product.
 // He liked the draft built that day (~/Projects/site/bw-site-home-services-draft) and asked for three things on top of
@@ -31,7 +32,7 @@ export const HERO = {
 export const PUNCH: { what: string; fix: string; cost: Cost; done: boolean }[] = [
   { what: 'No website', fix: 'A starter site built for phones. You see it before you pay.', cost: { door: 'websites' }, done: true },
   { what: 'An app that doesn’t exist yet', fix: 'Custom software, built around how you work.', cost: { text: 'Scoped' }, done: true },
-  { what: 'A spare computer collecting dust', fix: 'Set up to run your files, docs and one AI agent, privately.', cost: { door: 'command-center' }, done: true },
+  { what: 'A spare computer collecting dust', fix: 'Set up to run your files, docs and one AI agent, privately.', cost: { door: 'baselyn' }, done: true },
   { what: 'Too many monthly apps', fix: 'Moved onto one dashboard, on a machine you own.', cost: { text: 'In the build' }, done: true },
   { what: 'Follow-ups done by hand', fix: 'An AI agent drafts them. Nothing goes out until you approve.', cost: { text: 'Agent included' }, done: true },
   { what: 'Not sure where to start', fix: 'The audit: your workflow mapped, and a 30-day plan.', cost: { door: 'audit' }, done: false },
@@ -64,9 +65,9 @@ export const JOBS: Job[] = [
     more: { label: 'See what’s already built', href: '#built' } },
   // Bruce, 2026-11-15: "think of it like your own mini app that you can customize how you want, that you can add any
   // feature you want and have it simply just work". Worded "ask for any feature": a new feature gets built in for you.
-  { icon: 'computer', title: 'Your own command center', door: 'command-center',
-    body: 'Think of it as your own app. Customize it how you want, ask for any feature you need, and it just works. It runs on a computer you already own, privately.',
-    more: { label: 'The Command Center', href: '/command-center/' } },
+  { icon: 'computer', title: 'Baselyn, set up for you', door: 'baselyn',
+    body: 'Say it “base line.” Think of it as your own app. Customize it how you want, ask for any feature you need, and it just works. It runs on a computer you already own, privately.',
+    more: { label: 'What it does', href: '/baselyn/' } },
   { icon: 'agent', title: 'AI agents with a job', note: 'One in every build',
     body: 'Each agent gets one job and a briefing. It asks before it does anything risky. You approve from your phone.',
     more: { label: 'Extra agents', href: '/pricing/#add-ons' } },
@@ -108,9 +109,9 @@ export const babyForecastLine = (now: number = Date.now()) => revealed(now)
   : 'A gender-reveal guessing game, built for my family. Family and friends make their call before the big reveal.';
 
 export const BUILT: Product[] = [
-  { logo: '/media/products/bruce-works-os.png', name: 'Bruce Works OS', chip: 'Live demo', live: true,
-    body: `The Command Center: your own app for your files, docs, tasks and AI agents, ${LIVE_MODULES.length} tools to start. Customize it how you want, ask for any feature you need, and it just works.`,
-    links: [{ label: 'Try the live demo', href: '/live-demo/' }, { label: 'What it does', href: '/command-center/' }] },
+  { logo: '/media/products/baselyn.svg', name: 'Baselyn', chip: 'Live demo', live: true,
+    body: `Your files, docs, tasks and AI agents in one place, on a computer you own, with ${LIVE_MODULES.length} tools to start. There’s a phone app too. In private beta, set up for you by Bruce.`,
+    links: [{ label: 'Try the live demo', href: '/live-demo/' }, SEE_BASELYN] },
   { logo: '/media/products/redlyn.png', name: 'Redlyn', chip: 'iOS',  // iOS only for now; an Android plan exists, nothing built (2026-11-15)
     body: 'The mileage and car app. It catches drives on its own, asks one tap about the rest, and keeps your garage in order.',
     links: [{ label: 'redlyn.app', href: 'https://redlyn.app/', external: true }] },

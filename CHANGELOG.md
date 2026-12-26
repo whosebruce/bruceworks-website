@@ -4,6 +4,37 @@ Every release of [bruceworks.net](https://bruceworks.net). The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/)
 for the site as a whole (see "Releases" in the README).
 
+## [2.22.0] - 2026-12-25 (draft, not live)
+
+### Changed
+- **The product is called Baselyn everywhere** (Bruce, 2026-12-25), said "base line". "Command Center" and "Bruce Works
+  OS" are gone from the pages, menus, search titles, link previews, the `.md` copies, the offers list and the live demo.
+  It has two parts: Baselyn OS, on a computer you own, and the Baselyn app for iPhone, iPad and Android. Both are in
+  private beta, and the page says the app isn't in the App Store yet. The site keeps its own look.
+- **The product page moved from `/command-center/` to `/baselyn/`.** The old address sends visitors on at once and keeps
+  their `?query` and `#section`. `/command-center.md` still serves the text and names its new address. The renamed
+  sections on /services/ and /faq/ still answer to their old `#` names.
+- The product page opens with the name, how to say it and a real screen on made-up data, then what the two parts are,
+  three screens of the app (made-up data) and who sets it up. The sections under it are the same.
+- "Command Center from $1,950" is now "Baselyn setup from $1,950". Same price, same contents. Foundation, Operator and
+  Support keep their names. The last mentions of the old Command tier now say Support, its name since v2.19.0.
+- The questions and the spec sheet no longer say the code stays private. They say private beta.
+
+### Added
+- `content/baselyn.ts`: Baselyn's own website address behind one switch, off until that site opens. Off, "See Baselyn"
+  stays on /baselyn/ and nothing links to the new address. The route check reads the switch and checks either way.
+- `redirects` in `seo/routes.json`, for pages that move.
+- Route checks: the old addresses, old names left in the build, links that go through a redirect, the product page.
+
+### Fixed
+- In the Wakandaboy theme, the black box behind highlighted words no longer covers the bottoms of the letters on the
+  line above it.
+- In the Island Delicacy theme on a phone, the Field Brief pop-up's "No thanks" button no longer runs off its edge.
+
+### Removed
+- Three motion loops with the old name drawn into them (the op intro, the theme morph and the mission brief). /themes/
+  shows its live sample, /pricing/ its four steps, and /why-us/ a picture in their place, until new ones are made.
+
 ## [2.21.0] - 2026-12-09
 
 ### Added

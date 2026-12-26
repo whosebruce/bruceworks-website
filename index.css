@@ -315,9 +315,9 @@
 }
 /* monochrome emphasis: the words in Ink Black on a Paper White block would vanish, so they reverse instead */
 :root[data-theme='wakandaboy'] .sig {
-  /* monochrome emphasis: the words reverse out of a solid Ink Black box (the line spacing above leaves room so a
-     wrapped headline's boxes never clip the lines next to them) */
-  background: rgb(var(--c-ink)); color: rgb(var(--c-ground-2)); padding: 0 0.08em;
+  /* monochrome emphasis: the words reverse out of a solid Ink Black box (1.1em tall, just under the line spacing
+     above: Anton's own box is 1.5em and would cover the bottoms of the letters on the line before it) */
+  background: linear-gradient(rgb(var(--c-ink)) 0 0) 0 50% / 100% 1.1em no-repeat; color: rgb(var(--c-ground-2)); padding: 0 0.08em;
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 

@@ -47,7 +47,7 @@ export type CompareTierId = 'recon' | 'foundation' | 'operator';
 export const COMPARE_TIERS: CompareTierId[] = ['recon', 'foundation', 'operator'];
 
 export const COMPARE_ROWS: { label: string; cells: Record<CompareTierId, string | null> }[] = [
-  { label: 'What you get', cells: { recon: 'Your workflow mapped and a 30-day plan you can run without me', foundation: 'A house call: your gear checked, your Command Center installed, your AI taught your business', operator: 'The house call and the full build, in your brand' } },
+  { label: 'What you get', cells: { recon: 'Your workflow mapped and a 30-day plan you can run without me', foundation: 'A house call: your gear checked, Baselyn installed, your AI taught your business', operator: 'The house call and the full build, in your brand' } },
   { label: 'Where it runs', cells: { recon: 'Remote, or in person in San Diego', foundation: 'A machine you own. I come to you in San Diego, or by video call anywhere', operator: 'A machine you own. I come to you in San Diego, or by video call anywhere' } },
   { label: 'What your AI knows', cells: { recon: null, foundation: 'Your services, prices, policies and common questions, written down and connected to the AI you already pay for', operator: 'The same, plus your old notes, docs and files added to it' } },
   { label: 'Modules', cells: { recon: null, foundation: 'Up to 6, switched on for how you work', operator: 'Every module, on or off as you like' } },

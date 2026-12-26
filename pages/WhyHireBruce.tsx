@@ -10,7 +10,7 @@ import { StoryNav } from '../components/story/StoryNav';
 
 const BRIEF = [
   ['Situation', 'Your knowledge is scattered across apps, inboxes, folders and your own head. Every AI tool starts from zero.'],
-  ['The brief', 'Understand the mess first. Organize it. Build the Command Center around what you really need.'],
+  ['The brief', 'Understand the mess first. Organize it. Build Baselyn around what you really need.'],
   ['Outcome', 'A system that knows your work: memory, workflows, agent instructions, templates and real support.'],
 ];
 

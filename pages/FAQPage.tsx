@@ -11,13 +11,13 @@ import { FAQ_GROUPS } from '../content/faq';
 
 // /faq/: every question, grouped, with a jump list. The answers come from content/faq.ts.
 export const FAQPage: React.FC = () => {
-  useHashScroll();
+  useHashScroll({ 'command-center': 'baselyn' }); // the group's old address
   return (
     <main>
       <PageIntro
         op="OP-07" tag="FAQ"
         title={<>What it is. What it isn’t. <span className="sig">What it costs.</span></>}
-        sub={<p>The Command Center, who it’s for, what it replaces and what it doesn’t, hardware, privacy, agents, themes, pricing, government work and the audit. Plain answers, limits included.</p>}
+        sub={<p>Baselyn, who it’s for, what it replaces and what it doesn’t, hardware, privacy, agents, themes, pricing, government work and the audit. Plain answers, limits included.</p>}
         actions={<>
           <Link to={FIT_CALL} className="btn btn-primary">Book a free call <ArrowRight size={18} /></Link>
           <a href="tel:+18668296757" className="btn btn-outline"><Phone size={16} /> (866) 829-6757</a>

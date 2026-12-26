@@ -9,7 +9,7 @@ export const BTile: React.FC<{ size?: number; className?: string }> = ({ size = 
     style={{ width: size, height: size, fontSize: size * 0.72, lineHeight: 1, fontWeight: 800, borderRadius: 'var(--radius)' }}>B</span>
 );
 
-/** "OP-01 // PRIVATE AI COMMAND CENTER" */
+/** "OP-01 // BASELYN" */
 export const OpTag: React.FC<{ op?: string; children: React.ReactNode; className?: string }> = ({ op, children, className = '' }) => (
   <span className={`inline-flex items-center gap-2 border border-signal/40 bg-signal/5 px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-signal-text ${className}`}
     style={{ borderRadius: 'var(--radius)' }}>

@@ -10,7 +10,7 @@ import { Swipe } from '../components/Swipe';
 import { MODULE_ICON } from '../components/ModuleGrid';
 import { useTheme } from '../theme/ThemeProvider';
 
-// /live-demo/: the real Command Center in demo mode (built separately into /demo/; DemoFrame shows a placeholder until
+// /live-demo/: the real Baselyn OS in demo mode (built separately into /demo/; DemoFrame shows a placeholder until
 // it's there), big, with the theme row above it, a short "try this" checklist, what's real and what's sample, and
 // what to do next. On phones the frame is a button that opens the demo full screen.
 
@@ -27,13 +27,13 @@ const MISSIONS: Mission[] = [
 const KEY = 'bw.demo.missions';
 
 const NEXT = [
-  ['OP-01', 'What’s inside', 'Every module in depth, the agents and their brakes, updates, hardware and privacy.', '/command-center/', 'The Command Center'],
+  ['OP-01', 'What’s inside', 'Every module in depth, the agents and their brakes, updates, hardware and privacy.', '/baselyn/', 'See Baselyn'],
   ['OP-03', 'Your look', 'Every theme side by side, and how one gets built from your brand.', '/themes/', 'The themes'],
   ['Tiers', 'Pricing', 'From the audit to the full build, then optional support. Done for you, on hardware you own.', '/pricing/', 'See the tiers'],
 ];
 
 const REAL = [
-  'The same Command Center code I run my company on, in demo mode.',
+  'The same Baselyn OS I run my company on, in demo mode.',
   'Every editor works on screen: documents, spreadsheets, slide decks and PDFs.',
   'The theme engine and every feature switch.',
 ];
@@ -65,7 +65,7 @@ export const LiveDemo: React.FC = () => {
               <OpTag op="OP-02">Live demo</OpTag>
               <Display as="h1" className="mt-5 text-[clamp(2.75rem,6.5vw,5.5rem)]">Click around. <span className="sig">Break nothing.</span></Display>
             </div>
-            <p className="text-lg leading-relaxed text-ink-2">This is the real Command Center, running on sample data. Open anything, flip any switch, try any theme. Nothing you do here touches real files or reaches anyone.</p>
+            <p className="text-lg leading-relaxed text-ink-2">This is the real Baselyn OS, running on sample data. Open anything, flip any switch, try any theme. Nothing you do here touches real files or reaches anyone.</p>
           </div>
           <div className="mt-8 flex flex-col gap-3 md:flex-row md:items-center">
             <p className="label shrink-0">Wear a theme <span className="opacity-60">→</span></p>

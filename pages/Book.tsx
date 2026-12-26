@@ -11,7 +11,7 @@ import { bookingNote, isPick, pickName, type Pick } from '../components/offers/D
 import { SWAPS } from '../content/replaced';
 
 // /book/: where every "Book the audit" button lands. Bruce's own Cal.com (self-hosted at schedule.bruceworks.net) sits in
-// the middle, and the apps the Command Center replaces fall around it as blocks you can grab, throw and flip. Booking is
+// the middle, and the apps Baselyn replaces fall around it as blocks you can grab, throw and flip. Booking is
 // free; the audit is invoiced after intake (Bruce, 2026-10-01). Each choice loads its own event (set up by Mira); the
 // selected event's direct link is always on the card, and the request form below still works if the calendar doesn't.
 // `?event=in-person` or `?event=fit` opens on that choice; the remote audit is the default. `?event=fit&for=preview` or
@@ -141,7 +141,7 @@ export const Book: React.FC = () => {
                   : ask
                     ? <p><b className="text-ink">Truly free: 30 minutes on Zoom.</b> {ask.note} No pressure.</p>
                   : where === 'fit'
-                    ? <p><b className="text-ink">Truly free: 30 minutes on Zoom.</b> Put your website in the booking notes and I’ll go over your free Local Presence Report with you. No website yet? Put your business name and trade, and I’ll bring a free preview of your homepage. Then we see which fits: a website, the audit or a Command Center. No pressure.</p>
+                    ? <p><b className="text-ink">Truly free: 30 minutes on Zoom.</b> Put your website in the booking notes and I’ll go over your free Local Presence Report with you. No website yet? Put your business name and trade, and I’ll bring a free preview of your homepage. Then we see which fits: a website, the audit or a Baselyn setup. No pressure.</p>
                     : <>
                         <p><b className="text-ink">Free to book. The audit itself is {where === 'person' ? `${audit.inPerson} in person in San Diego County (90 minutes at your address)` : `${audit.remote} remote (60 minutes on Zoom)`},</b> invoiced after intake.</p>
                         <p>{AUDIT_PROMISE}</p>
@@ -165,9 +165,9 @@ export const Book: React.FC = () => {
         {/* on phones the grid's rules sit right at the content's edge, and this two-sided list ran into them */}
         <div className="px-4 py-12 md:px-0 md:py-20">
           <SectionHeader num="01" label="What falls, and what takes its place" />
-          <Display className="reveal mt-6 max-w-3xl text-4xl md:text-5xl">{SWAPS.length} apps. <span className="sig">One Command Center.</span></Display>
+          <Display className="reveal mt-6 max-w-3xl text-4xl md:text-5xl">{SWAPS.length} apps. <span className="sig">One Baselyn.</span></Display>
           <div className="mt-8 grid gap-8 md:grid-cols-2">
-            {([['module', 'Command Center modules', 'Built in, on a machine you own.'], ['open', 'Open-source apps', 'Bruce self-hosts them and ties them into your business.']] as const).map(([k, title, sub]) => (
+            {([['module', 'Baselyn modules', 'Built in, on a machine you own.'], ['open', 'Open-source apps', 'Bruce self-hosts them and ties them into your business.']] as const).map(([k, title, sub]) => (
               <div key={k}>
                 <p className="label">{title}</p>
                 <p className="mt-1 text-sm text-ink-3">{sub}</p>

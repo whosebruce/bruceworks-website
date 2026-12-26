@@ -1,8 +1,8 @@
 import type { ModuleId } from './modules';
 
-// The deeper story for each module on /command-center/ (the explorer). content/modules.ts says what each one is and
+// The deeper story for each module on /baselyn/ (the explorer). content/modules.ts says what each one is and
 // whether it's live; this says what it really does, in the field. Every line here is something the OS does today
-// (Bruce Works OS AGENTS.md and its feature registry); "coming" modules say so.
+// (Baselyn OS's AGENTS.md and its feature registry); "coming" modules say so.
 
 export type ModuleDetail = {
   /** What you'd notice using it, one line each. */

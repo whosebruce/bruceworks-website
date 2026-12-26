@@ -12,35 +12,57 @@
       "description": "The handyman for the digital side of your business: websites built for phones, custom apps, and AI agents that do real work. Local business? See your homepage before you pay.",
       "ogDescription": "Websites, custom apps and AI agents for small businesses, done for you by a service-disabled veteran-owned company. Run a local business? See your homepage before you pay.",
       "robots": "index,follow,max-image-preview:large",
-      "sitemap": { "changefreq": "weekly", "priority": "1.0", "lastmod": "2026-11-14" }
+      "sitemap": { "changefreq": "weekly", "priority": "1.0", "lastmod": "2026-12-25" }
     },
     {
-      "path": "/command-center/",
-      "title": "Private AI Command Center | One Super App | Bruce Works",
-      "description": "One private dashboard for your files, documents, tasks, school, content and AI agents, on hardware you own. Seventeen modules, each a switch. Done for you.",
+      "path": "/baselyn/",
+      "title": "Baselyn | Your Files, Work and AI on Your Machine | Bruce Works",
+      "description": "Baselyn (say “base line”): one private place for your files, tasks and AI agents, on a computer you own. In private beta, set up and supported by Bruce Works.",
       "robots": "index,follow,max-image-preview:large",
-      "sitemap": { "changefreq": "weekly", "priority": "0.9", "lastmod": "2026-10-01" }
+      "sitemap": { "changefreq": "weekly", "priority": "0.9", "lastmod": "2026-12-25" },
+      "jsonld": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://bruceworks.net/baselyn/#webpage",
+            "url": "https://bruceworks.net/baselyn/",
+            "name": "Baselyn | Your Files, Work and AI on Your Machine | Bruce Works",
+            "about": { "@id": "https://bruceworks.net/baselyn/#software" },
+            "publisher": { "@id": "https://bruceworks.net/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://bruceworks.net/baselyn/#software",
+            "name": "Baselyn",
+            "alternateName": ["Baselyn OS", "Baselyn app"],
+            "description": "One private place for your files, notes, projects and AI agents, on a computer you own. In private beta.",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "macOS, Linux, iOS, iPadOS, Android"
+          }
+        ]
+      }
     },
     {
       "path": "/live-demo/",
-      "title": "Live Demo | Try the Bruce Works Command Center",
-      "description": "Click around the real Bruce Works Command Center on sample data, in any theme. No sign-up, and nothing you do touches real files.",
+      "title": "Live Demo | Try Baselyn OS on Sample Data",
+      "description": "Click around the real Baselyn OS on sample data, in any theme. No sign-up, and nothing you do touches real files.",
       "robots": "index,follow,max-image-preview:large",
-      "sitemap": { "changefreq": "monthly", "priority": "0.8", "lastmod": "2026-10-01" }
+      "sitemap": { "changefreq": "monthly", "priority": "0.8", "lastmod": "2026-12-25" }
     },
     {
       "path": "/themes/",
-      "title": "Themes | Your Command Center in Your Brand | Bruce Works",
-      "description": "Every Command Center theme side by side with live previews, themes built from real client brands, and how yours gets made. Updates keep your look.",
+      "title": "Themes | Baselyn in Your Brand | Bruce Works",
+      "description": "Every Baselyn theme side by side with live previews, themes built from real client brands, and how yours gets made. Updates keep your look.",
       "robots": "index,follow,max-image-preview:large",
-      "sitemap": { "changefreq": "monthly", "priority": "0.7", "lastmod": "2026-10-01" }
+      "sitemap": { "changefreq": "monthly", "priority": "0.7", "lastmod": "2026-12-25" }
     },
     {
       "path": "/pricing/",
-      "title": "Pricing | Websites, AI Audit and Command Center | Bruce Works",
-      "description": "Websites from $500, the $197 AI Leverage Audit and Command Center builds from $1,950. Every price, add-on and monthly option. Scope and price in writing first.",
+      "title": "Pricing | Websites, AI Audit and Baselyn Setup | Bruce Works",
+      "description": "Websites from $500, the $197 AI Leverage Audit and a Baselyn setup from $1,950. Every price, add-on and monthly option. Scope and price in writing first.",
       "robots": "index,follow,max-image-preview:large",
-      "sitemap": { "changefreq": "monthly", "priority": "0.9", "lastmod": "2026-10-22" }
+      "sitemap": { "changefreq": "monthly", "priority": "0.9", "lastmod": "2026-12-25" }
     },
     {
       "path": "/websites/",
@@ -71,17 +93,17 @@
     },
     {
       "path": "/field-notes/",
-      "title": "Field Notes | Plain Talk on One Command Center | Bruce Works",
-      "description": "Plain-talk notes from Bruce on folding a stack of apps into one Command Center, agent-native AI, and school in one dashboard.",
+      "title": "Field Notes | One System, Not Twelve Apps | Bruce Works",
+      "description": "Plain-talk notes from Bruce on folding a stack of apps into Baselyn, agent-native AI, and school in one dashboard.",
       "robots": "index,follow,max-image-preview:large",
-      "sitemap": { "changefreq": "weekly", "priority": "0.6", "lastmod": "2026-10-01" }
+      "sitemap": { "changefreq": "weekly", "priority": "0.6", "lastmod": "2026-12-25" }
     },
     {
       "path": "/field-notes/stop-paying-for-twelve-apps/",
       "title": "Stop Paying for Twelve Apps | Field Notes | Bruce Works",
-      "description": "How I fold a stack of subscriptions into one Command Center: what it really replaces, what it doesn’t, and how to make the move without breaking your week.",
+      "description": "How I fold a stack of subscriptions into Baselyn, one place on a machine you own: what it really replaces, what it doesn’t, and how to make the move without breaking your week.",
       "robots": "index,follow,max-image-preview:large",
-      "sitemap": { "changefreq": "monthly", "priority": "0.5", "lastmod": "2026-10-01" },
+      "sitemap": { "changefreq": "monthly", "priority": "0.5", "lastmod": "2026-12-25" },
       "jsonld": {
         "@context": "https://schema.org",
         "@graph": [
@@ -89,7 +111,7 @@
             "@type": "Article",
             "@id": "https://bruceworks.net/field-notes/stop-paying-for-twelve-apps/#article",
             "headline": "Stop paying for twelve apps",
-            "description": "How I fold a stack of subscriptions into one Command Center: what it really replaces, what it doesn’t, and how to make the move without breaking your week.",
+            "description": "How I fold a stack of subscriptions into Baselyn, one place on a machine you own: what it really replaces, what it doesn’t, and how to make the move without breaking your week.",
             "datePublished": "2026-10-01",
             "dateModified": "2026-10-01",
             "author": { "@type": "Person", "name": "Jonathan Bruce", "url": "https://bruceworks.net/about-bruce/" },
@@ -113,7 +135,7 @@
       "title": "Agent-Native AI: Put It Where Your Files Are | Bruce Works",
       "description": "An AI that works inside your dashboard sees the real project, the real file and the real assignment. What that changes, and the locks that keep it in line.",
       "robots": "index,follow,max-image-preview:large",
-      "sitemap": { "changefreq": "monthly", "priority": "0.5", "lastmod": "2026-10-01" },
+      "sitemap": { "changefreq": "monthly", "priority": "0.5", "lastmod": "2026-12-25" },
       "jsonld": {
         "@context": "https://schema.org",
         "@graph": [
@@ -143,9 +165,9 @@
     {
       "path": "/field-notes/one-dashboard-for-school/",
       "title": "One Dashboard for School | Field Notes | Bruce Works",
-      "description": "Canvas sync, a folder for every assignment, a real document editor and handing work in, all from one screen. Here’s how School works in the Command Center.",
+      "description": "Canvas sync, a folder for every assignment, a real document editor and handing work in, all from one screen. Here’s how School works in Baselyn.",
       "robots": "index,follow,max-image-preview:large",
-      "sitemap": { "changefreq": "monthly", "priority": "0.5", "lastmod": "2026-10-01" },
+      "sitemap": { "changefreq": "monthly", "priority": "0.5", "lastmod": "2026-12-25" },
       "jsonld": {
         "@context": "https://schema.org",
         "@graph": [
@@ -153,7 +175,7 @@
             "@type": "Article",
             "@id": "https://bruceworks.net/field-notes/one-dashboard-for-school/#article",
             "headline": "One dashboard for school",
-            "description": "Canvas sync, a folder for every assignment, a real document editor and handing work in, all from one screen. Here’s how School works in the Command Center.",
+            "description": "Canvas sync, a folder for every assignment, a real document editor and handing work in, all from one screen. Here’s how School works in Baselyn.",
             "datePublished": "2026-10-01",
             "dateModified": "2026-10-01",
             "author": { "@type": "Person", "name": "Jonathan Bruce", "url": "https://bruceworks.net/about-bruce/" },
@@ -174,48 +196,48 @@
     },
     {
       "path": "/services/",
-      "title": "Services | AI Audits and Command Center Builds | Bruce Works",
-      "description": "Done-for-you AI systems for owner-led businesses: the AI Leverage Audit, a private Command Center on hardware you own, workflow buildouts, training and care.",
+      "title": "Services | Websites, AI Audits and Baselyn Setup | Bruce Works",
+      "description": "Done-for-you AI systems for owner-led businesses: the AI Leverage Audit, Baselyn set up on hardware you own, workflow buildouts, training and care.",
       "robots": "index,follow,max-image-preview:large",
-      "sitemap": { "changefreq": "monthly", "priority": "0.8", "lastmod": "2026-10-22" }
+      "sitemap": { "changefreq": "monthly", "priority": "0.8", "lastmod": "2026-12-25" }
     },
     {
       "path": "/why-us/",
       "title": "Why Bruce Works | One System, Not a Stack of Apps",
       "description": "One system instead of a stack of apps: client-owned, on hardware you own, with defined deliverables, documentation, training, handoff and agent approvals.",
       "robots": "index,follow,max-image-preview:large",
-      "sitemap": { "changefreq": "monthly", "priority": "0.6", "lastmod": "2026-10-01" }
+      "sitemap": { "changefreq": "monthly", "priority": "0.6", "lastmod": "2026-12-25" }
     },
     {
       "path": "/our-work/",
       "title": "Systems in Use | What Bruce Works Runs On | Bruce Works",
-      "description": "The systems Bruce Works runs on itself: its own Command Center, a content studio, and document and procurement operations, shown privacy-sanitized.",
+      "description": "The systems Bruce Works runs on itself: its own Baselyn, a content studio, and document and procurement operations, shown privacy-sanitized.",
       "robots": "index,follow,max-image-preview:large",
-      "sitemap": { "changefreq": "monthly", "priority": "0.6", "lastmod": "2026-10-01" }
+      "sitemap": { "changefreq": "monthly", "priority": "0.6", "lastmod": "2026-12-25" }
     },
     {
       "path": "/faq/",
-      "title": "FAQ | Private AI Command Center and Audit | Bruce Works",
-      "description": "What the Command Center is, who it’s for, what it replaces and what it doesn’t, hardware, privacy, agents, themes, pricing, government work and the audit.",
+      "title": "FAQ | Baselyn, the Audit and Pricing | Bruce Works",
+      "description": "What Baselyn is, who it’s for, what it replaces and what it doesn’t, hardware, privacy, agents, themes, pricing, government work and the audit.",
       "robots": "index,follow,max-image-preview:large",
-      "sitemap": { "changefreq": "monthly", "priority": "0.7", "lastmod": "2026-10-22" },
+      "sitemap": { "changefreq": "monthly", "priority": "0.7", "lastmod": "2026-12-25" },
       "jsonld": {
         "@context": "https://schema.org",
         "@type": "FAQPage",
         "@id": "https://bruceworks.net/faq/#webpage",
         "url": "https://bruceworks.net/faq/",
-        "name": "FAQ | Private AI Command Center and Audit | Bruce Works",
+        "name": "FAQ | Baselyn, the Audit and Pricing | Bruce Works",
         "about": { "@id": "https://bruceworks.net/#organization" },
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What is the Command Center?",
-            "acceptedAnswer": { "@type": "Answer", "text": "One private dashboard on a machine you own. Your files, notes, documents, tasks, content and AI agents live in one place instead of a stack of separate apps. I install it, build it to how you work, and train you on it." }
+            "name": "What is Baselyn?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Say it “base line.” It’s one private place for your files, notes, documents, tasks, content and AI agents, on a machine you own, instead of a stack of separate apps. It has two parts: Baselyn OS on your computer, and the Baselyn app on your phone or tablet. I install it, build it to how you work, and train you on it. It’s in private beta today." }
           },
           {
             "@type": "Question",
             "name": "Is it an app I download?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. It’s done for you. I install it on your hardware, switch on the modules you use and move your work in. The code stays private; the machine, your files and your data are yours." }
+            "acceptedAnswer": { "@type": "Answer", "text": "No. It’s done for you. I install Baselyn OS on your hardware, switch on the modules you use and move your work in. The Baselyn app for iPhone, iPad and Android is in private beta too, and it isn’t in the App Store yet. The machine, your files and your data are yours." }
           },
           {
             "@type": "Question",
@@ -230,7 +252,7 @@
           {
             "@type": "Question",
             "name": "Is this ChatGPT with a new skin?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. ChatGPT or another AI plan powers the agents, but the Command Center is where your files, tasks and approvals live, so the agents work with real context instead of whatever you paste into a chat." }
+            "acceptedAnswer": { "@type": "Answer", "text": "No. ChatGPT or another AI plan powers the agents, but Baselyn is where your files, tasks and approvals live, so the agents work with real context instead of whatever you paste into a chat." }
           },
           {
             "@type": "Question",
@@ -265,7 +287,7 @@
           {
             "@type": "Question",
             "name": "What does “agent-native” mean?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Your AI agents live inside the Command Center, next to your documents, calendar and files, so they work with real context. Each one has its own job, its own briefing and its own approvals." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Your AI agents live inside Baselyn, next to your documents, calendar and files, so they work with real context. Each one has its own job, its own briefing and its own approvals." }
           },
           {
             "@type": "Question",
@@ -285,7 +307,7 @@
           {
             "@type": "Question",
             "name": "How do updates work?",
-            "acceptedAnswer": { "@type": "Answer", "text": "New features roll in without touching your look. With Command, I roll them in for you, run health checks, verify your backups and fix what breaks. Without Command, your system keeps running the way it was installed." }
+            "acceptedAnswer": { "@type": "Answer", "text": "New features roll in without touching your look. With Support, I roll them in for you, run health checks, verify your backups and fix what breaks. Without Support, your system keeps running the way it was installed." }
           },
           {
             "@type": "Question",
@@ -295,7 +317,7 @@
           {
             "@type": "Question",
             "name": "What does it cost?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Every business is different, so there are three ways in: websites from $500, the AI Leverage Audit at $197 remote, and a Command Center from $1,950, paid once. Every price is on the pricing page, and your exact price is set in writing before work starts." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Every business is different, so there are three ways in: websites from $500, the AI Leverage Audit at $197 remote, and a Baselyn setup from $1,950, paid once. Every price is on the pricing page, and your exact price is set in writing before work starts." }
           },
           {
             "@type": "Question",
@@ -340,7 +362,7 @@
           {
             "@type": "Question",
             "name": "Can I get just one workflow built?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. A workflow buildout (from $950) can be booked on its own after the audit; you don’t need the Command Center for it. I build it in the tools you already use, write it down, train whoever runs it and hand it over. Book it within 30 days of the audit and the audit fee comes off. Anything bigger than one job is a scoped build." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. A workflow buildout (from $950) can be booked on its own after the audit; you don’t need Baselyn for it. I build it in the tools you already use, write it down, train whoever runs it and hand it over. Book it within 30 days of the audit and the audit fee comes off. Anything bigger than one job is a scoped build." }
           },
           {
             "@type": "Question",
@@ -393,9 +415,9 @@
     {
       "path": "/about-bruce/",
       "title": "About Bruce | Veteran-Owned AI Systems | Bruce Works",
-      "description": "Bruce is a Marine Corps veteran in San Diego who builds private AI command centers: one place for your files, work and AI agents, on hardware you own.",
+      "description": "Bruce is a Marine Corps veteran in San Diego who sets up Baselyn: one private place for your files, work and AI agents, on hardware you own.",
       "robots": "index,follow,max-image-preview:large",
-      "sitemap": { "changefreq": "monthly", "priority": "0.6", "lastmod": "2026-11-01" }
+      "sitemap": { "changefreq": "monthly", "priority": "0.6", "lastmod": "2026-12-25" }
     },
     {
       "path": "/experience/",
@@ -414,7 +436,7 @@
     {
       "path": "/book/",
       "title": "Book a Free Call or the AI Leverage Audit | Bruce Works",
-      "description": "Pick a time for a free 30-minute call, or the AI Leverage Audit ($197 remote, $297 in person in San Diego, one deliverable included). See the apps one Command Center replaces.",
+      "description": "Pick a time for a free 30-minute call, or the AI Leverage Audit ($197 remote, $297 in person in San Diego, one deliverable included). See the apps Baselyn replaces.",
       "robots": "index,follow,max-image-preview:large",
       "sitemap": { "changefreq": "monthly", "priority": "0.8", "lastmod": "2026-11-01" }
     },
@@ -466,7 +488,7 @@
     {
       "path": "/contact/",
       "title": "Contact Bruce Works | Audits, Builds and Government",
-      "description": "Contact Bruce Works LLC in San Diego about an AI Leverage Audit, a Command Center build, a custom app, support or government teaming. Toll-free (866) 829-6757.",
+      "description": "Contact Bruce Works LLC in San Diego about an AI Leverage Audit, a Baselyn setup, a custom app, support or government teaming. Toll-free (866) 829-6757.",
       "robots": "index,follow,max-image-preview:large",
       "sitemap": { "changefreq": "monthly", "priority": "0.8", "lastmod": "2026-10-01" }
     },
@@ -515,7 +537,7 @@
     {
       "path": "/links/",
       "title": "Links | Bruce Works LLC",
-      "description": "Bruce Works in one place: book a free call, the website, the BBB Accredited Business profile, Bruce Works OS, Redlyn, Chalklyn and the Bruce Works channels.",
+      "description": "Bruce Works in one place: book a free call, the website, the BBB Accredited Business profile, Baselyn, Redlyn, Chalklyn and the Bruce Works channels.",
       "robots": "index,follow,max-image-preview:large",
       "sitemap": { "changefreq": "monthly", "priority": "0.5", "lastmod": "2026-11-17" }
     },
@@ -537,7 +559,7 @@
     {
       "path": "/ig/",
       "title": "Links | Bruce Works LLC",
-      "description": "Bruce Works in one place: book a free call, the website, the BBB Accredited Business profile, Bruce Works OS, Redlyn, Chalklyn and the Bruce Works channels.",
+      "description": "Bruce Works in one place: book a free call, the website, the BBB Accredited Business profile, Baselyn, Redlyn, Chalklyn and the Bruce Works channels.",
       "robots": "noindex,follow",
       "sitemap": null
     },
@@ -606,6 +628,9 @@
       "sitemap": null
     }
   ],
+  "redirects": [
+    { "from": "/command-center/", "to": "/baselyn/", "since": "2026-12-25" }
+  ],
   "staticPages": [
     {
       "path": "/privacy-policy/",
@@ -618,7 +643,7 @@
   ],
   "notFound": {
     "title": "Page Not Found | Bruce Works LLC",
-    "description": "Wrong grid square. Head back to the Bruce Works home page, try the live demo of the Command Center, or contact Bruce.",
+    "description": "Wrong grid square. Head back to the Bruce Works home page, try the live demo of Baselyn, or contact Bruce.",
     "robots": "noindex,nofollow"
   }
 }

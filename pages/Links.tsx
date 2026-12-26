@@ -16,7 +16,7 @@ import { BUILT, HERO } from '../content/home';
 // 2026-11-15); the Field Brief pop-up doesn't (content/field-brief.ts).
 // scripts/verify-routes.mjs holds the order, the seal, the tap sizes and the no-prices rule.
 
-const PRODUCTS = BUILT.filter((p) => ['Bruce Works OS', 'Redlyn', 'Chalklyn'].includes(p.name));
+const PRODUCTS = BUILT.filter((p) => ['Baselyn', 'Redlyn', 'Chalklyn'].includes(p.name));
 
 const radius = { borderRadius: 'var(--radius)' } as React.CSSProperties;
 const row = 'flex min-h-[64px] w-full items-center gap-3 border-theme border-line bg-ground-2 px-4 py-3 text-left hover:border-ink-3';

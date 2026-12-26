@@ -9,7 +9,7 @@ import { ArtLoop, ScreenProof } from '../components/story/Art';
 import { StoryNav } from '../components/story/StoryNav';
 
 // The systems Bruce Works runs on itself, as proof. Privacy rules for this page: no client names, no internal hostnames
-// or addresses, no real numbers, no credentials. Screens come from STILLS slots (content/media.ts): screenCommandCenter,
+// or addresses, no real numbers, no credentials. Screens come from STILLS slots (content/media.ts): screenBaselyn,
 // screenContentStudio, screenDocOps. Until a sanitized capture is added there, each shows a plain wireframe placeholder.
 type System = {
   id: string; num: string; label: string; title: React.ReactNode; what: string; body: string; more: string; proof: string[];
@@ -18,12 +18,12 @@ type System = {
 
 const SYSTEMS: System[] = [
   {
-    id: 'command', num: '01', label: 'Command Center', title: <>My own <span className="sig">Command Center.</span></>, what: 'Owner and operator surface',
+    id: 'command', num: '01', label: 'Baselyn', title: <>My own <span className="sig">Baselyn.</span></>, what: 'Owner and operator surface',
     body: 'The screen I run Bruce Works from: the priority queue, owner approvals, agent work, finance visibility and day-to-day operations in one place.',
-    more: 'It’s the same Command Center the live demo runs on sample data. My agents work from it, and anything risky they want to do waits in my approvals.',
+    more: 'It’s the same Baselyn OS the live demo runs on sample data. My agents work from it, and anything risky they want to do waits in my approvals.',
     proof: ['Priority queue', 'Owner approvals', 'Evidence-linked work', 'Operations visibility'],
-    slot: 'screenCommandCenter', loop: 'approvals', kind: 'dashboard', shot: 'Today view',
-    links: [{ to: '/live-demo/', label: 'Try the live demo' }, { to: '/command-center/', label: 'What’s in it' }],
+    slot: 'screenBaselyn', loop: 'approvals', kind: 'dashboard', shot: 'Today view',
+    links: [{ to: '/live-demo/', label: 'Try the live demo' }, { to: '/baselyn/', label: 'What’s in it' }],
   },
   {
     id: 'content', num: '02', label: 'Content studio', title: <>The content <span className="sig">studio.</span></>, what: 'Idea-to-production workflow',
@@ -87,7 +87,7 @@ export const OurWork: React.FC = () => {
         sub="The same operating logic Bruce Works sells runs inside Bruce Works. These are the systems I use every day, shown with the private details scrubbed."
         actions={<>
           <Link to="/live-demo/" className="btn btn-primary">Try the live demo <ArrowRight size={18} /></Link>
-          <Link to="/command-center/" className="btn btn-outline">What's in the Command Center</Link>
+          <Link to="/baselyn/" className="btn btn-outline">What's in Baselyn</Link>
         </>}
         aside={<ArtLoop slot="heroSquadLoop" still="heroSquad" name="The squad" label="HQ" tilt={-1} className="aspect-video w-full" />}
       />

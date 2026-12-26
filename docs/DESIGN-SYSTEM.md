@@ -2,7 +2,7 @@
 
 The site wears the Bruce Works **Field Manual** brand (brand kit: Night Ops ground, Signal Yellow, Big Shoulders
 Display, Barlow, IBM Plex Mono, square corners, hazard stripes) and can be re-skinned by the visitor with the theme
-picker, the same way a client's Command Center wears the client's brand. So every page is built from **theme tokens**,
+picker, the same way a client's Baselyn wears the client's brand. So every page is built from **theme tokens**,
 never from fixed colors or fonts.
 
 ## Tokens (index.css)
@@ -34,12 +34,12 @@ The old names `primary`, `secondary`, `dark`, `lightgrey` are legacy; don't use 
 - `components/PageIntro.tsx`: the top of every inner page.
 - CSS classes: `.display`, `.label` (mono caps), `.chip` (condensed label), `.panel`, `.btn .btn-primary`,
   `.btn .btn-outline`, `.field` (inputs), `.container-x`, `.texture`, `.hazard`.
-- `components/DemoFrame.tsx`: the live Command Center demo (iframe on desktop, a button on phones).
+- `components/DemoFrame.tsx`: the live Baselyn OS demo (iframe on desktop, a button on phones).
 - `components/ThemePicker.tsx`: `ThemeMenu`, `ThemeRow`. `theme/ThemeProvider.tsx`: `useTheme()`.
 
 ## Content is data (content/)
 
-`modules.ts` (what's in the Command Center; only `live` ones may be claimed as available), `pricing.ts` (tiers and
+`modules.ts` (what's in Baselyn; only `live` ones may be claimed as available), `pricing.ts` (tiers and
 add-ons, **proposed, not approved** until `PRICES_APPROVED` is true), `stack.ts`, `usecases.ts`, `media.ts` (every
 image and motion loop; a `null` slot renders a placeholder). Pages read from these instead of repeating facts.
 

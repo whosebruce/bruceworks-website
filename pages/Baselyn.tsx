@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { FIT_CALL } from '../content/pricing';
-import { ArrowRight, ClipboardCheck, Database, HardDrive, Lock, MonitorPlay, Router, Server, ShieldCheck, Wifi } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ClipboardCheck, Database, HardDrive, Lock, Monitor, MonitorPlay, Router, Server, ShieldCheck, Smartphone, Wifi, Wrench } from 'lucide-react';
 import { Chamfer, Check, Display, GridBand, HazardStrip, Loop, PhotoPanel, SectionHeader, useReveal } from '../components/brand';
 import { PageIntro } from '../components/PageIntro';
 import { ThemeRow } from '../components/ThemePicker';
@@ -15,17 +15,20 @@ import { StackCompare } from '../components/product/StackCompare';
 import { useHashScroll } from '../components/product/useHashScroll';
 import { LIVE_MODULES, MODULES } from '../content/modules';
 import { LOOPS, STILLS } from '../content/media';
+import { APP_SHOTS, BASELYN_SITE, OS_SHOT } from '../content/baselyn';
 import { useTheme } from '../theme/ThemeProvider';
 
-// /command-center/: the product. The pitch, every module in depth, agent native (the squad, a sample approval and the
-// rules), your look and how updates keep it, privacy and hardware, the stack next to one Command Center, then the way in.
+// /baselyn/: the product. How to say it, its two parts and who sets it up, the pitch, every module in depth, agent native
+// (the squad, a sample approval and the rules), your look and how updates keep it, privacy and hardware, the stack next to
+// Baselyn, then the way in. It was /command-center/ until 2026-12-25; that address and its # sections redirect here
+// (`redirects` in seo/routes.json), so keep the section ids.
 // Phones get the same substance in less height: card groups are swipe rows, and the deepest detail (each module's field
 // notes, the full stack calculator, which Home also carries) sits behind a tap.
 
 const COMING = MODULES.filter((m) => m.status === 'coming').length;
 
 const JUMP = [
-  ['pitch', 'The pitch'], ['modules', 'Modules'], ['agents', 'Agents'], ['look', 'Look & updates'],
+  ['parts', 'Two parts'], ['pitch', 'The pitch'], ['modules', 'Modules'], ['agents', 'Agents'], ['look', 'Look & updates'],
   ['privacy', 'Privacy'], ['stack', 'The stack'],
 ] as const;
 
@@ -33,11 +36,18 @@ const SPEC: [string, string][] = [
   ['Modules', `${LIVE_MODULES.length} live${COMING ? ` · ${COMING} coming` : ''}`],
   ['Agents', 'Next to your files'],
   ['Brakes', 'Your OK before anything risky'],
-  ['Runs on', 'A machine you own'],
+  ['Runs on', 'A Mac or Linux machine you own'],
   ['Look', 'Your theme, your logo'],
   ['Updates', 'Roll in. Your look stays.'],
-  ['Code', 'Private. Done for you.'],
+  ['Status', 'Private beta. Set up for you.'],
 ];
+
+// The two parts, and Bruce's job. Private beta: say so, and don't say when the app reaches the App Store.
+const PARTS = [
+  [Monitor, 'Baselyn OS', 'On your computer', 'It runs on a Mac or Linux machine you own. Your files, projects, chats and history live there, and it opens in the browser on your other computers.', ''],
+  [Smartphone, 'Baselyn app', 'On your phone and tablet', 'For iPhone, iPad and Android. See what needs you, talk to your agents and answer what they ask. It connects to your own machine.', 'Private beta. Not in the App Store yet.'],
+  [Wrench, 'Bruce Works', 'Sets it up and supports it', 'I check the gear you own, install Baselyn OS, connect the AI you already pay for and train you on your real work.', ''],
+] as const;
 
 const TRIAD = [
   ['Situation', 'Notes in one app, PDFs in another, the AI in a third. Every one has its own login, its own bill and its own copy of your files, and you’re the glue between them.'],
@@ -94,7 +104,7 @@ const UPDATE_STEPS = [
 const PAD = 'py-10 md:py-24';
 const H2 = 'text-4xl sm:text-5xl md:text-6xl';
 
-export const CommandCenter: React.FC = () => {
+export const Baselyn: React.FC = () => {
   useReveal();
   useHashScroll();
   const { theme } = useTheme();
@@ -104,14 +114,15 @@ export const CommandCenter: React.FC = () => {
 
   return (
     <main>
-      <PageIntro op="OP-01" tag="Private AI Command Center"
-        title={<>One super app. <span className="sig">Built to your life.</span></>}
-        sub={<p>Stop paying for a stack of apps that add friction. Want this feature from one app and that one from another? It’s all in one dashboard: files organized, agents right next to them, and the business, the homework, the skit and the content done from one place. Done for you, on a machine you own, in your brand.</p>}
+      <PageIntro op="OP-01" tag="Private beta"
+        title={<>Baselyn. <span className="sig">Your work. Your machine.</span></>}
+        sub={<p>Say it <b className="font-semibold text-ink">“base line.”</b> One place for your files, notes, projects and AI agents, on a computer you own. Your agents work right next to your files, and anything risky waits for your OK. I set it up for you, in your brand, and I support it.</p>}
         actions={<>
           <Link to="/live-demo/" className="btn btn-primary">Try the live demo <ArrowRight size={18} /></Link>
           <Link to={FIT_CALL} className="btn btn-outline">Book a free call</Link>
+          {BASELYN_SITE.live && <a href={BASELYN_SITE.url} target="_blank" rel="noopener noreferrer" className="btn btn-outline">See Baselyn <ArrowUpRight size={18} /></a>}
         </>}
-        aside={<OpIntro />}
+        aside={<OsShot />}
       />
 
       {/* jump list: one sideways row on phones */}
@@ -129,14 +140,35 @@ export const CommandCenter: React.FC = () => {
         </ul>
       </nav>
 
-      {/* ── 01 the pitch ── */}
-      <GridBand id="pitch" className="scroll-mt-28">
+      {/* ── 01 the two parts, and who sets it up ── */}
+      <GridBand id="parts" className="scroll-mt-28">
         <div className={PAD}>
-          <SectionHeader num="01" label="The pitch" />
+          <SectionHeader num="01" label="Two parts" />
+          <Display className={`reveal mt-6 md:mt-8 ${H2}`}>One on your desk. <span className="sig">One in your pocket.</span></Display>
+          <div className={`mt-8 md:mt-10 ${APP_SHOTS.length ? 'grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-12' : ''}`}>
+            <ul className={`reveal grid gap-3 md:gap-4 ${APP_SHOTS.length ? '' : 'md:grid-cols-3'}`}>
+              {PARTS.map(([Icon, name, where, line, note]) => (
+                <li key={name} className="panel p-5 md:p-6">
+                  <div className="flex items-center justify-between gap-3"><p className="label">{where}</p><Icon size={22} aria-hidden="true" className="shrink-0 text-signal-text" /></div>
+                  <h3 className="display mt-3 text-3xl md:text-4xl">{name}</h3>
+                  <p className="mt-2 text-ink-2">{line}</p>
+                  {note && <p className="mt-3 font-semibold text-ink">{note}</p>}
+                </li>
+              ))}
+            </ul>
+            {APP_SHOTS.length > 0 && <AppShots />}
+          </div>
+        </div>
+      </GridBand>
+
+      {/* ── 02 the pitch ── */}
+      <GridBand id="pitch" tone="raised" className="scroll-mt-28">
+        <div className={PAD}>
+          <SectionHeader num="02" label="The pitch" />
           <div className="mt-6 grid gap-6 md:mt-8 lg:grid-cols-[1.1fr_1fr] lg:items-start lg:gap-10">
             <div>
               <Display className={`reveal ${H2}`}>Twelve apps. Twelve logins. <span className="sig">One of you.</span></Display>
-              <p className="reveal mt-6 hidden text-lg text-ink-2 md:block">Every app showed up to fix one problem, and now you spend the day moving files between them and re-explaining yourself to every AI. A Command Center turns that around: one place that holds the files, the tools and the agents, so the work comes to you.</p>
+              <p className="reveal mt-6 hidden text-lg text-ink-2 md:block">Every app showed up to fix one problem, and now you spend the day moving files between them and re-explaining yourself to every AI. Baselyn turns that around: one place that holds the files, the tools and the agents, so the work comes to you.</p>
             </div>
             <div className="reveal hidden sm:block"><SpecSheet /></div>
           </div>
@@ -150,30 +182,30 @@ export const CommandCenter: React.FC = () => {
             ))}
           </Swipe>
           <p className="reveal mt-6 font-mono text-[11px] uppercase leading-relaxed tracking-[0.14em] text-ink-3">
-            Not an app you download <span className="opacity-60">//</span> not somebody else’s cloud <span className="opacity-60">//</span> not a chatbot in a tab <span className="opacity-60">//</span> <span className="text-ink">done for you, start to finish</span>
+            Not somebody else’s cloud <span className="opacity-60">//</span> not a chatbot in a tab <span className="opacity-60">//</span> <span className="text-ink">done for you, start to finish</span>
           </p>
         </div>
       </GridBand>
 
-      {/* ── 02 modules ── */}
-      <GridBand id="modules" tone="raised" className="scroll-mt-28">
+      {/* ── 03 modules ── */}
+      <GridBand id="modules" className="scroll-mt-28">
         <div className={PAD}>
-          <SectionHeader num="02" label="The modules" right={<span className="label hidden sm:inline">{LIVE_MODULES.length} live{COMING ? ` · ${COMING} coming` : ''}</span>} />
+          <SectionHeader num="03" label="The modules" right={<span className="label hidden sm:inline">{LIVE_MODULES.length} live{COMING ? ` · ${COMING} coming` : ''}</span>} />
           <div className="mt-6 grid gap-5 md:mt-8 lg:grid-cols-2 lg:items-end lg:gap-6">
             <Display className={`reveal ${H2}`}>Pick a module. <span className="sig">See what it replaces.</span></Display>
-            <p className="reveal text-lg text-ink-2">Grouped the way the Command Center groups them. Every one is a switch: off means gone from the sidebar and not running, and its data stays put for the day you flip it back.</p>
+            <p className="reveal text-lg text-ink-2">Grouped the way Baselyn OS groups them. Every one is a switch: off means gone from the sidebar and not running, and its data stays put for the day you flip it back.</p>
           </div>
           <div className="reveal mt-8 md:mt-10"><ModuleExplorer /></div>
         </div>
       </GridBand>
 
-      {/* ── 03 agent native (the squad moved here from Home) ── */}
-      <GridBand id="agents" className="scroll-mt-28">
+      {/* ── 04 agent native (the squad moved here from Home) ── */}
+      <GridBand id="agents" tone="raised" className="scroll-mt-28">
         <div className={PAD}>
-          <SectionHeader num="03" label="Agent native" />
+          <SectionHeader num="04" label="Agent native" />
           <div className="mt-6 grid gap-5 md:mt-8 lg:grid-cols-2 lg:items-end lg:gap-6">
             <Display className={`reveal ${H2}`}>A squad that works <span className="sig">where your files are.</span></Display>
-            <p className="reveal text-lg text-ink-2">Your agents live inside the Command Center, next to your documents and your calendar, so they work with real context instead of whatever you paste in. Anything risky waits for your OK.</p>
+            <p className="reveal text-lg text-ink-2">Your agents live inside Baselyn, next to your documents and your calendar, so they work with real context instead of whatever you paste in. Anything risky waits for your OK.</p>
           </div>
           <Swipe label="The squad" desktop="md:grid md:grid-cols-3 md:gap-5 lg:grid-cols-5" item="basis-[56%] sm:basis-[42%]" className="reveal mt-8 md:mt-10">
             {SQUAD.map((b, i) => { const art = STILLS[b.id]; const loop = LOOPS[`${b.id}Loop`]; return (
@@ -222,10 +254,10 @@ export const CommandCenter: React.FC = () => {
         </div>
       </GridBand>
 
-      {/* ── 04 your look, and how updates keep it ── */}
-      <GridBand id="look" tone="raised" className="scroll-mt-28">
+      {/* ── 05 your look, and how updates keep it ── */}
+      <GridBand id="look" className="scroll-mt-28">
         <div className={PAD}>
-          <SectionHeader num="04" label="Look & updates" right={<Link to="/themes/" className="label hover:!text-ink">All themes →</Link>} />
+          <SectionHeader num="05" label="Look & updates" right={<Link to="/themes/" className="label hover:!text-ink">All themes →</Link>} />
           <div className="mt-6 grid gap-6 md:mt-8 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-8">
             <div>
               <Display className={`reveal ${H2}`}>Your look. <span className="sig">Kept through every update.</span></Display>
@@ -266,18 +298,18 @@ export const CommandCenter: React.FC = () => {
               </ol>
             </div>
           </Swipe>
-          <p className="reveal mt-6 text-ink-2">Want me to handle it? Keeping it current is what the <Link to="/pricing/" className="font-semibold text-ink underline decoration-signal decoration-2 underline-offset-4">Command tier</Link> is for.</p>
+          <p className="reveal mt-6 text-ink-2">Want me to handle it? Keeping it current is what monthly <Link to="/pricing/#tiers" className="font-semibold text-ink underline decoration-signal decoration-2 underline-offset-4">Support</Link> is for.</p>
         </div>
       </GridBand>
 
-      {/* ── 05 your data stays home (moved here from Home) ── */}
-      <GridBand id="privacy" className="scroll-mt-28">
+      {/* ── 06 your data stays home (moved here from Home) ── */}
+      <GridBand id="privacy" tone="raised" className="scroll-mt-28">
         <div className={PAD}>
           <div className="grid gap-10 lg:grid-cols-2">
             <div>
-              <SectionHeader num="05" label="Privacy" />
+              <SectionHeader num="06" label="Privacy" />
               <Display className={`reveal mt-6 md:mt-8 ${H2}`}>Your data <span className="sig">stays home.</span></Display>
-              <p className="reveal mt-5 text-lg text-ink-2 md:mt-6">The Command Center runs on hardware you own: a Mac mini, a mini PC or a server in the closet. Your files never sit in somebody else’s app.</p>
+              <p className="reveal mt-5 text-lg text-ink-2 md:mt-6">Baselyn OS runs on hardware you own: a Mac mini, a mini PC or a server in the closet. Your files never sit in somebody else’s app.</p>
             </div>
             <ul className="reveal hidden content-start gap-3 text-lg text-ink md:grid">
               {PRIVACY.map(([Icon, t, d]) => (
@@ -314,12 +346,12 @@ export const CommandCenter: React.FC = () => {
         </div>
       </GridBand>
 
-      {/* ── 06 the stack ── */}
-      <GridBand id="stack" tone="raised" className="scroll-mt-28">
+      {/* ── 07 the stack ── */}
+      <GridBand id="stack" className="scroll-mt-28">
         <div className={PAD}>
-          <SectionHeader num="06" label="The stack" right={<Link to="/field-notes/stop-paying-for-twelve-apps/" className="label hidden hover:!text-ink sm:inline">Field note 01 →</Link>} />
+          <SectionHeader num="07" label="The stack" right={<Link to="/field-notes/stop-paying-for-twelve-apps/" className="label hidden hover:!text-ink sm:inline">Field note 01 →</Link>} />
           <div className="mt-6 grid gap-5 md:mt-8 lg:grid-cols-2 lg:items-end lg:gap-6">
-            <Display className={`reveal ${H2}`}>The stack vs. <span className="sig">one Command Center.</span></Display>
+            <Display className={`reveal ${H2}`}>The stack vs. <span className="sig">Baselyn.</span></Display>
             <p className="reveal text-lg text-ink-2">Line by line, what changes. What stays put: your email, your bank, the social apps you post from, Canvas and your AI plan. It works next to them.</p>
           </div>
           <div className="reveal mt-8 md:mt-10"><StackCompare /></div>
@@ -335,7 +367,7 @@ export const CommandCenter: React.FC = () => {
               <MonitorPlay size={30} className="mt-1 hidden shrink-0 text-signal-text sm:block" />
               <div>
                 <p className="display text-3xl md:text-4xl">See it run.</p>
-                <p className="mt-2 hidden text-ink-2 md:block">Click around the real Command Center on sample data, in any theme. Nothing you do there touches anything real.</p>
+                <p className="mt-2 hidden text-ink-2 md:block">Click around the real Baselyn OS on sample data, in any theme. Nothing you do there touches anything real.</p>
               </div>
             </div>
             <Link to="/live-demo/" className="btn btn-primary shrink-0">Open the live demo <ArrowRight size={18} /></Link>
@@ -349,16 +381,27 @@ export const CommandCenter: React.FC = () => {
   );
 };
 
-/** The OP-01 intro sting beside the headline (the spec sheet stands in until it exists). */
-const OpIntro: React.FC = () => {
-  const loop = LOOPS.opIntro;
-  if (!loop) return <SpecSheet />;
-  return (
-    <Chamfer>
-      <Loop src={loop.mp4} webm={loop.webm} poster={loop.poster} label={loop.label} className="block aspect-video w-full object-cover" />
+/** The computer screen beside the headline. */
+const OsShot: React.FC = () => (
+  <figure>
+    <Chamfer innerClassName="overflow-hidden">
+      <img src={OS_SHOT.src} alt={OS_SHOT.alt} width={OS_SHOT.w} height={OS_SHOT.h} className="block h-auto w-full" />
     </Chamfer>
-  );
-};
+    <figcaption className="label mt-3">Baselyn OS // sample data</figcaption>
+  </figure>
+);
+
+/** The app's screens (content/baselyn.ts): side by side, or a swipe row on phones. */
+const AppShots: React.FC = () => (
+  <Swipe label="The Baselyn app" desktop="md:grid md:grid-cols-3 md:gap-5" item="basis-[62%] sm:basis-[40%]" className="reveal">
+    {APP_SHOTS.map((x) => (
+      <figure key={x.src}>
+        <img src={x.src} alt={x.alt} width={x.w} height={x.h} loading="lazy" className="block h-auto w-full rounded-[2rem] border-2 border-line" />
+        <figcaption className="label mt-3">{x.label}</figcaption>
+      </figure>
+    ))}
+  </Swipe>
+);
 
 /** Two columns of facts on phones, label-beside-value rows from sm up. */
 const SpecSheet: React.FC = () => (

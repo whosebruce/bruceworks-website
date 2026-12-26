@@ -6,7 +6,7 @@ import { PageIntro } from '../components/PageIntro';
 import { DoorsBand } from '../components/Doors';
 import { Swipe } from '../components/Swipe';
 import { StoryNav } from '../components/story/StoryNav';
-import { LoopPanel } from '../components/story/Art';
+import { ArtPanel } from '../components/story/Art';
 import { FIT_CALL, TIERS } from '../content/pricing';
 
 // Three ways to get it done. Kinds of options, not named companies; the agency column says "often" because it varies.
@@ -44,7 +44,7 @@ export const WhyUs: React.FC = () => {
   const recon = TIERS.find((t) => t.id === 'recon')!;
   const route = [
     ['01', 'Start with the audit', `The ${recon.price} remote audit maps how you work, names the first things worth fixing, and hands you a 30-day plan you can run without me.`],
-    ['02', 'Build what you’ll use', 'One Command Center with only the modules you need, and the first workflows built end to end.'],
+    ['02', 'Build what you’ll use', 'Baselyn with only the modules you need, and the first workflows built end to end.'],
     ['03', 'Train and hand off', 'Training on your real work, a handoff guide, and a system that’s yours to run.'],
     ['04', 'Improve over time', 'It gets more useful as your workflows, documents and support mature. Only if you want it.'],
   ];
@@ -60,7 +60,7 @@ export const WhyUs: React.FC = () => {
           <Link to="/live-demo/" className="btn btn-primary">Try the live demo <ArrowRight size={18} /></Link>
           <Link to={FIT_CALL} className="btn btn-outline">Book a free call</Link>
         </>}
-        aside={<LoopPanel slot="missionBrief" />}
+        aside={<ArtPanel slot="bruceWhiteboard" name="Bruce" label="Bruce // the brief" tilt={2} eager className="mx-auto aspect-[4/3] w-full max-w-[560px]" />}
       />
 
       {/* ── 01 versus: a table from md up, one swipe card per row on phones ── */}

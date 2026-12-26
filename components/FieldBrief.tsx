@@ -351,7 +351,7 @@ const SlideIn: React.FC<{ onClose: (remember: boolean) => void }> = ({ onClose }
         {form
           ? <FieldBriefForm surface="scroll" idPrefix="fb-scroll" focusOnMount />
           : (
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <button type="button" onClick={() => setForm(true)} className="btn btn-primary flex-1">Send it to me</button>
               <button type="button" onClick={() => onClose(true)} className="btn btn-outline">No thanks</button>
             </div>

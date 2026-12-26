@@ -3,7 +3,7 @@ import { ExternalLink, MonitorPlay } from 'lucide-react';
 import { tellDemo, useTheme } from '../theme/ThemeProvider';
 import { STILLS } from '../content/media';
 
-// The real Command Center, running in demo mode on sample data (built separately into /demo/). It wears whatever theme
+// The real Baselyn OS, running in demo mode on sample data (built separately into /demo/). It wears whatever theme
 // the site wears: the iframe starts in it, and ThemeProvider tells it when the visitor picks another.
 // The demo is a whole app (about 2 MB on first load), so it never loads on its own where it isn't the point of the page:
 // pages show a still of it with a Launch button, and only the Live Demo page (`autoLoad`) starts it right away. Phones
@@ -24,7 +24,7 @@ const useWide = () => {
 };
 
 export const DemoFrame: React.FC<{ className?: string; height?: string; title?: string; autoLoad?: boolean }> = ({
-  className = '', height = 'h-[420px] md:h-[min(78vh,760px)]', title = 'Bruce Works Command Center, live demo', autoLoad = false,
+  className = '', height = 'h-[420px] md:h-[min(78vh,760px)]', title = 'Baselyn OS, live demo', autoLoad = false,
 }) => {
   const { theme } = useTheme();
   const wide = useWide();
@@ -83,7 +83,7 @@ export const DemoFrame: React.FC<{ className?: string; height?: string; title?: 
                 <MonitorPlay size={30} aria-hidden="true" className="hidden shrink-0 text-signal-text md:block" />
                 <div className="min-w-0 flex-1">
                   <p className="display text-2xl">The real thing, on sample data</p>
-                  <p className="text-ink-2">{state === 'missing' ? 'The live demo is being set up. Book a walkthrough and Bruce will show you his own.' : 'Click around the same Command Center Bruce runs his company on. Nothing you do here touches real data.'}</p>
+                  <p className="text-ink-2">{state === 'missing' ? 'The live demo is being set up. Book a walkthrough and Bruce will show you his own.' : 'Click around the same Baselyn OS Bruce runs his company on. Nothing you do here touches real data.'}</p>
                 </div>
                 {state !== 'missing' && (wide
                   ? (!launched && <button type="button" onClick={() => setLaunched(true)} className="btn btn-primary shrink-0">Launch the live demo</button>)

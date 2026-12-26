@@ -16,7 +16,7 @@ export const MODULE_ICON: Record<ModuleId, LucideIcon> = {
 
 const START: ModuleId[] = ['crew', 'approvals', 'jot', 'office', 'files', 'library', 'studio', 'content', 'notifications'];
 
-/** Every module is a switch: flip them and watch the sidebar of "your" command center change. */
+/** Every module is a switch: flip them and watch the sidebar of "your" Baselyn change. */
 export const ModuleGrid: React.FC<{ interactive?: boolean; ids?: ModuleId[] }> = ({ interactive = true, ids }) => {
   const [on, setOn] = React.useState<Set<ModuleId>>(() => new Set(START));
   const live = MODULES.filter((m) => m.status === 'live');
@@ -29,7 +29,7 @@ export const ModuleGrid: React.FC<{ interactive?: boolean; ids?: ModuleId[] }> =
         {(ids ? ids.map((id) => MODULES.find((m) => m.id === id)!) : MODULES).map((m) => <ModuleCard key={m.id} m={m} on={on.has(m.id)} onFlip={interactive && m.status === 'live' ? () => flip(m.id) : undefined} />)}
       </Swipe>
       {interactive && (
-        <aside className="hidden lg:sticky lg:top-28 lg:block lg:self-start" aria-label="Your command center's sidebar">
+        <aside className="hidden lg:sticky lg:top-28 lg:block lg:self-start" aria-label="Your Baselyn sidebar">
           <div className="chamfer"><div className="chamfer-in">
             <div className="flex items-center gap-2 border-b border-line bg-ground-3 px-4 py-3"><span className="label">Your sidebar · {shown.length} on</span></div>
             <ul className="p-2">

@@ -15,13 +15,14 @@ export const STILLS: Record<string, Still> = {
   jade: { src: '/media/art/bot-jade-research.webp', alt: 'Jade, the research bot, reading a file through a magnifying glass beside a board of linked sources', w: 1600, h: 1600 },
   vulcan: { src: '/media/art/bot-vulcan-builder.webp', alt: 'Vulcan, the builder bot, at a workbench with a screwdriver, a circuit board and a laptop of code', w: 1600, h: 1600 },
   otto: { src: '/media/art/bot-otto-checklist.webp', alt: 'Otto, the ops bot, ticking off a checklist', w: 1600, h: 1600 },
-  demoPoster: { src: '/media/art/demo-command-1440.webp', alt: 'The Bruce Works Command Center on sample data, Command view', w: 1440, h: 900 },
+  demoPoster: { src: '/media/art/demo-command-1440.webp', alt: 'Baselyn OS on sample data, Command view', w: 1440, h: 900 },
 };
 
 export const LOOPS: Record<string, LoopMedia> = {
-  opIntro: { mp4: '/media/motion/op-intro.mp4', poster: '/media/motion/op-intro.webp', label: 'Motion graphic: OP-01 // Private AI Command Center, then the headline One command center. Your whole operation.' },
-  themeMorph: { mp4: '/media/motion/theme-morph.mp4', poster: '/media/motion/theme-morph.webp', label: 'Motion graphic: one command center window, with its five-agent crew panel, changing through five themes' },
-  missionBrief: { mp4: '/media/motion/mission-brief.mp4', poster: '/media/motion/mission-brief.webp', label: 'Motion graphic: the four steps, Recon, Build, Train, Command' },
+  // off since 2026-12-25: both were rendered with the product's old name in the picture. /themes/ shows its own live
+  // sample instead, and /pricing/ shows the four steps as cards. Put a loop back once it's rendered again as Baselyn.
+  themeMorph: null,
+  missionBrief: null,
   credentials: { mp4: '/media/motion/credentials.mp4', poster: '/media/motion/credentials.webp', label: 'Motion graphic: SDVOSB, VOSB, DVBE and SAM.gov credential cards, then UEI and CAGE' },
   squad: { mp4: '/media/motion/squad.mp4', poster: '/media/motion/squad.webp', label: 'Motion graphic: Mira, Apollo, Jade, Otto and Vulcan line up with their jobs, then Bruce, founder' },
   ctaClose: { mp4: '/media/motion/cta-close.mp4', poster: '/media/motion/cta-close.webp', label: "Motion graphic: Here's the mission. Here's the gear. Execute. Book the audit, $197" },

@@ -25,7 +25,7 @@ const MAKE = [
   ['01', 'Brand pull', 'Send me your logo and your colors, or a site or a flyer you like. I pull the palette, the type and the corners from it.'],
   ['02', 'Tokens, not code', 'Your theme is a short sheet of decisions: grounds, ink, one signal color, fonts, corners, line weight. It lives in its own folder, outside the code.'],
   ['03', 'The details', 'Your logo in the title bar and on the login page, your icon on the phone’s home screen, your browser-bar color, dark and light versions, and portraits for your agents if you want them.'],
-  ['04', 'Updates keep it', 'When the Command Center updates, your theme folder isn’t touched. New features show up already wearing your look.'],
+  ['04', 'Updates keep it', 'When Baselyn updates, your theme folder isn’t touched. New features show up already wearing your look.'],
 ];
 
 export const Themes: React.FC = () => {
@@ -84,7 +84,7 @@ export const Themes: React.FC = () => {
           <div>
             <SectionHeader num="03" label="What a theme decides" />
             <Display className="reveal mt-8 text-5xl md:text-6xl">A sheet of decisions. <span className="sig">Not a rebuild.</span></Display>
-            <p className="reveal mt-6 text-lg text-ink-2">Every color, corner and typeface on this site comes from a short list of tokens, and so does every screen in the Command Center. Here’s the sheet this page is wearing right now. Pick another theme and watch it rewrite.</p>
+            <p className="reveal mt-6 text-lg text-ink-2">Every color, corner and typeface on this site comes from a short list of tokens, and so does every screen in Baselyn. Here’s the sheet this page is wearing right now. Pick another theme and watch it rewrite.</p>
             <div className="reveal mt-6"><ThemeRow compact /></div>
           </div>
           <div className="reveal"><TokenSheet /></div>
@@ -97,7 +97,7 @@ export const Themes: React.FC = () => {
           <SectionHeader num="04" label="Your own theme" right={<Link to="/pricing/" className="label hover:!text-ink">Pricing →</Link>} />
           <div className="mt-8 grid gap-6 lg:grid-cols-2 lg:items-end">
             <Display className="reveal text-5xl md:text-6xl">Your colors. Your type. <span className="sig">No code changes.</span></Display>
-            <p className="reveal text-lg text-ink-2">A custom theme is how your Command Center stops looking like mine and starts looking like your company. It’s built once, it lives outside the code, and every update keeps it.</p>
+            <p className="reveal text-lg text-ink-2">A custom theme is how your Baselyn stops looking like mine and starts looking like your company. It’s built once, it lives outside the code, and every update keeps it.</p>
           </div>
           <Swipe label="How a custom theme gets made" desktop="md:grid md:grid-cols-2 md:gap-4 xl:grid-cols-4" item="basis-[80%] sm:basis-[48%]" className="reveal mt-10">
             {MAKE.map(([n, t, d]) => (

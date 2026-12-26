@@ -1,5 +1,5 @@
 // The blocks that fall on the booking page (/book/): an app people pay for, and what takes its place. `module` is a
-// Command Center module (content/modules.ts); `open` is an open-source app installed on the client's own machine
+// Baselyn module (content/modules.ts); `open` is an open-source app installed on the client's own machine
 // as part of a build (hosting by Bruce came off the menu 2026-11-30). Names only, never logos. Keep it to swaps the site already claims
 // (content/stack.ts, content/pricing.ts): a block is a promise.
 

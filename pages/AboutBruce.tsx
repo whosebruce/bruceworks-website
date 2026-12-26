@@ -40,7 +40,7 @@ export const AboutBruce: React.FC = () => {
         op="OP-11"
         tag="About Bruce"
         title={<>I'm Bruce. <span className="sig">I build the system.</span></>}
-        sub="Marine Corps veteran, San Diego, founder of Bruce Works. I build private AI command centers: one place for your files, your work and your AI agents, set up for you on a machine you own."
+        sub="Marine Corps veteran, San Diego, founder of Bruce Works. I set up Baselyn: one private place for your files, your work and your AI agents, on a machine you own."
         aside={<ArtPanel slot="bruceBriefing" name="Bruce" tilt={-2} eager className="mx-auto aspect-[4/5] w-3/5 max-w-[420px] lg:w-full" nameClass="text-5xl lg:text-7xl" />}
       />
 
@@ -113,11 +113,11 @@ export const AboutBruce: React.FC = () => {
           <SectionHeader num="04" label="What I build now" />
           <div className="mt-8 grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-10">
             <Display className="reveal text-5xl md:text-6xl">One system, <span className="sig">built to your life.</span></Display>
-            <p className="reveal text-lg text-ink-2">Stop paying for a stack of apps that each want a login and a copy of your files. I build one Command Center around how you live and work, with your files organized and your AI agents working next to them. The business, the homework, the skit, the content: one place, on a machine you own. I set it up, train you on it, and hand it over.</p>
+            <p className="reveal text-lg text-ink-2">Stop paying for a stack of apps that each want a login and a copy of your files. I set up Baselyn around how you live and work, with your files organized and your AI agents working next to them. The business, the homework, the skit, the content: one place, on a machine you own. I set it up, train you on it, and hand it over.</p>
           </div>
           <div className="reveal mt-8 flex flex-col gap-3 sm:flex-row">
             <Link to="/live-demo/" className="btn btn-outline">Try the live demo <ArrowRight size={18} /></Link>
-            <Link to="/command-center/" className="btn btn-outline">What's in it</Link>
+            <Link to="/baselyn/" className="btn btn-outline">What's in it</Link>
           </div>
           <Corners />
 

@@ -13,13 +13,14 @@ import { USE_CASES } from '../content/usecases';
 import { LOOPS } from '../content/media';
 import { californiaCertifications, identifiers, samRegistration, sbaCertifications } from '../content/government';
 
-// /services/: what Bruce Works sells and the boundaries around it. The anchors (#ai-audit, #command-center-foundation,
+// /services/: what Bruce Works sells and the boundaries around it. The anchors (#ai-audit, #baselyn-setup,
 // #workflow-buildout, #local-ai-setup, #pricing) are the ones old links and the old footer used; keep them. Prices: only
 // the three doors (content/pricing.ts DOORS) show here; every other price is on /pricing/ (Bruce, 2026-10-22).
 
 export const Services: React.FC = () => {
   useReveal();
-  useHashScroll();
+  // the Baselyn section's old addresses, from when it was the Command Center install
+  useHashScroll({ 'command-center-foundation': 'baselyn-setup', 'command-center-operator': 'baselyn-operator' });
   const audit = auditPrices();
   const foundation = tier('foundation');
   const operator = tier('operator');
@@ -30,7 +31,7 @@ export const Services: React.FC = () => {
       <PageIntro
         op="OP-06" tag="Services"
         title={<>Done for you. <span className="sig">Built to your work.</span></>}
-        sub={<p>Stop paying for a stack of apps that add friction. I build you one Command Center on a machine you own: your files organized, your agents briefed, your workflows wired. Then I train you on it and, if you want, keep it current.</p>}
+        sub={<p>Stop paying for a stack of apps that add friction. I set up Baselyn on a machine you own: your files organized, your agents briefed, your workflows wired. Then I train you on it and, if you want, keep it current.</p>}
         actions={<>
           <Link to={FIT_CALL} className="btn btn-primary">Book a free call <ArrowRight size={18} /></Link>
           <Link to="/pricing/" className="btn btn-outline">See pricing</Link>
@@ -48,7 +49,7 @@ export const Services: React.FC = () => {
       <section className="border-y border-line bg-ground-2">
         <ul className="container-x grid divide-y divide-line md:grid-cols-3 md:divide-x md:divide-y-0">
           {[
-            [KeyRound, 'Yours, on your machine', 'Accounts, files, subscriptions, credentials and hardware stay under your control wherever practical. The Command Center’s code stays private; your data never becomes mine.'],
+            [KeyRound, 'Yours, on your machine', 'Accounts, files, subscriptions, credentials and hardware stay under your control wherever practical. Your data never becomes mine.'],
             [FileCheck2, 'Defined deliverables', 'Every engagement has a written scope, acceptance criteria, training and a handoff. You know what done looks like before I start.'],
             [Eye, 'No black box', 'I don’t host your agents or hold your data by default. They run on your machine, you can see what each one does, and anything risky waits for your OK.'],
           ].map(([Icon, t, d]: any) => (
@@ -130,10 +131,10 @@ export const Services: React.FC = () => {
         </div>
       </GridBand>
 
-      {/* ── 04 command center install ── */}
-      <GridBand id="command-center-foundation" tone="raised" className="scroll-mt-24">
+      {/* ── 04 the Baselyn setup ── */}
+      <GridBand id="baselyn-setup" tone="raised" className="scroll-mt-24">
         <div className="py-12 md:py-24">
-          <SectionHeader num="04" label="Offer 03 // Command Center install" />
+          <SectionHeader num="04" label="Offer 03 // Baselyn setup" />
           <div className="mt-8 grid gap-6 lg:grid-cols-2 lg:items-end">
             <Display className="reveal text-5xl md:text-6xl">One dashboard, <span className="sig">on your machine.</span></Display>
             <div className="reveal space-y-4 text-lg text-ink-2">
@@ -142,9 +143,9 @@ export const Services: React.FC = () => {
               <p className="font-mono text-sm font-semibold uppercase tracking-[0.12em] text-ink">{priceText(foundation)}, {foundation.per} <span className="text-ink-3">·</span> scope and price in writing before work starts</p>
             </div>
           </div>
-          <Swipe label="Command Center installs" desktop="md:grid md:grid-cols-2 md:gap-4" className="mt-10">
+          <Swipe label="Baselyn setups" desktop="md:grid md:grid-cols-2 md:gap-4" className="mt-10">
             {[foundation, operator].map((t) => (
-              <div key={t.id} id={t.id === 'operator' ? 'command-center-operator' : undefined} className={`flex h-full flex-col p-6 md:p-8 ${t.featured ? 'border-theme border-signal bg-ground-2 rounded-theme-lg' : 'panel'}`}>
+              <div key={t.id} id={t.id === 'operator' ? 'baselyn-operator' : undefined} className={`flex h-full flex-col p-6 md:p-8 ${t.featured ? 'border-theme border-signal bg-ground-2 rounded-theme-lg' : 'panel'}`}>
                 <p className="label">{t.op}{t.featured && <span className="sig"> · Recommended</span>}</p>
                 <h3 className="display mt-3 text-4xl">{t.name}</h3>
                 <p className="mt-3 text-ink-2">{t.forWho}</p>
@@ -165,7 +166,7 @@ export const Services: React.FC = () => {
           <div>
             <SectionHeader num="05" label="Offer 04 // Workflow buildouts" />
             <Display className="reveal mt-8 text-5xl md:text-6xl">One workflow at a time, <span className="sig">built end to end.</span></Display>
-            <p className="reveal mt-6 text-lg text-ink-2">Pick one bounded job with an owner, inputs, outputs, a review point and a definition of done. I build it inside your Command Center, or on its own in the tools you already use, then write it down, train the people who run it and hand it over.</p>
+            <p className="reveal mt-6 text-lg text-ink-2">Pick one bounded job with an owner, inputs, outputs, a review point and a definition of done. I build it inside Baselyn, or on its own in the tools you already use, then write it down, train the people who run it and hand it over.</p>
             <p className="reveal mt-6 font-mono text-sm font-semibold uppercase tracking-[0.12em] text-ink">On its own after the audit <span className="text-ink-3">·</span> two included in {operator.name} <span className="text-ink-3">·</span> a small one every month with {CARE.name}</p>
             <p className="reveal label mt-8">Jobs that fit</p>
             <ul className="reveal mt-3 grid gap-2 text-ink sm:grid-cols-2">
@@ -208,7 +209,7 @@ export const Services: React.FC = () => {
           <div>
             <SectionHeader num="06" label="Offer 05 // Local AI and hardware" />
             <Display className="reveal mt-8 text-5xl md:text-6xl">Your hardware. <span className="sig">Your data at home.</span></Display>
-            <p className="reveal mt-6 text-lg text-ink-2">By default, your Command Center runs on a machine you own. I can work with one you already have, or source a mini PC or Mac mini at cost and set it up. Local AI models, offline storage and extra backups get added when the job earns them, not by default.</p>
+            <p className="reveal mt-6 text-lg text-ink-2">By default, Baselyn runs on a machine you own. I can work with one you already have, or source a mini PC or Mac mini at cost and set it up. Local AI models, offline storage and extra backups get added when the job earns them, not by default.</p>
             <Link to="/pricing/#hardware" className="reveal btn btn-outline mt-8">How hardware works</Link>
           </div>
           <Chamfer className="reveal hidden self-start md:block" innerClassName="p-6 md:p-8">
