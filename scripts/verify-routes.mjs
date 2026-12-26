@@ -830,7 +830,7 @@ async function main() {
     },
   });
   // the themes with the widest faces still fit the BBB badge and the name on a phone
-  for (const theme of ['highspot', 'midnight-plush', 'island-delicacy']) {
+  for (const theme of ['highspot', 'midnight-plush', 'island-delicacy', 'liquid-glass']) {
     await browserTest(`/links/ on a phone in ${theme}`, `/links/?theme=${theme}`, {
       viewport: { width: 390, height: 844, mobile: true },
       mounted: true,
@@ -871,7 +871,7 @@ async function main() {
     mounted: true,
     evaluate: { 'no horizontal overflow': cardChecks['no horizontal overflow'], 'the name stays inside the card': "(() => { const c = document.querySelector('main article').getBoundingClientRect(); const h = document.querySelector('main h1').getBoundingClientRect(); return h.left >= c.left && h.right <= c.right; })()" },
   });
-  for (const theme of ['highspot', 'midnight-plush', 'island-delicacy']) {
+  for (const theme of ['highspot', 'midnight-plush', 'island-delicacy', 'liquid-glass']) {
     await browserTest(`/bruce/ on a phone in ${theme}`, `/bruce/?theme=${theme}`, {
       viewport: { width: 390, height: 844, mobile: true },
       mounted: true,
