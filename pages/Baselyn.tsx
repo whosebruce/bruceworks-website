@@ -36,7 +36,7 @@ const SPEC: [string, string][] = [
   ['Modules', `${LIVE_MODULES.length} live${COMING ? ` · ${COMING} coming` : ''}`],
   ['Agents', 'Next to your files'],
   ['Brakes', 'Your OK before anything risky'],
-  ['Runs on', 'A Mac or Linux machine you own'],
+  ['Runs on', 'A Linux machine you own'],
   ['Look', 'Your theme, your logo'],
   ['Updates', 'Roll in. Your look stays.'],
   ['Status', 'Private beta. Set up for you.'],
@@ -44,7 +44,7 @@ const SPEC: [string, string][] = [
 
 // The two parts, and Bruce's job. Private beta: say so, and don't say when the app reaches the App Store.
 const PARTS = [
-  [Monitor, 'Baselyn OS', 'On your computer', 'It runs on a Mac or Linux machine you own. Your files, projects, chats and history live there, and it opens in the browser on your other computers.', ''],
+  [Monitor, 'Baselyn OS', 'On your computer', 'It runs on a Linux machine you own, and a small home server is plenty. A Mac works for trying it out. Your files, projects, chats and history live there, and it opens in the browser on your other computers.', ''],
   [Smartphone, 'Baselyn app', 'On your phone and tablet', 'For iPhone, iPad and Android. See what needs you, talk to your agents and answer what they ask. It connects to your own machine.', 'Private beta. Not in the App Store yet.'],
   [Wrench, 'Bruce Works', 'Sets it up and supports it', 'I check the gear you own, install Baselyn OS, connect the AI you already pay for and train you on your real work.', ''],
 ] as const;

@@ -448,7 +448,7 @@ async function main() {
         check(`${name}: rendered page emits no #/ links`, hashAnchors === 0, `found ${hashAnchors}`);
         const staleLinks = await page.evaluate(`[...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')).filter((h) => ${JSON.stringify(movedFrom)}.some((m) => h.startsWith(m))).join(', ')`);
         check(`${name}: links go straight to the new address, never through a redirect`, staleLinks === '', `found ${staleLinks}`);
-        // baselynos.com shows up only when its switch is on (content/baselyn.ts)
+        // baselynos.app shows up only when its switch is on (content/baselyn.ts)
         if (!baselynLive) {
           const early = await page.evaluate(`document.querySelectorAll('a[href*="${baselynHost}"]').length`);
           check(`${name}: no link to ${baselynHost} while its switch is off`, early === 0, `found ${early}`);

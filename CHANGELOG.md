@@ -19,9 +19,11 @@ for the site as a whole (see "Releases" in the README).
 - "Command Center from $1,950" is now "Baselyn setup from $1,950". Same price, same contents. Foundation, Operator and
   Support keep their names. The last mentions of the old Command tier now say Support, its name since v2.19.0.
 - The questions and the spec sheet no longer say the code stays private. They say private beta.
+- Baselyn OS "runs on a Linux machine you own", and a Mac works for trying it out. It said "a Mac or Linux machine".
 
 ### Added
-- `content/baselyn.ts`: Baselyn's own website address behind one switch, off until that site opens. Off, "See Baselyn"
+- `content/baselyn.ts`: Baselyn's own website address, baselynos.app (Bruce, 2026-12-25: ".app instead of .com since the
+  other apps is on .app"; baselynos.com will forward there), behind one switch, off until that site opens. Off, "See Baselyn"
   stays on /baselyn/ and nothing links to the new address. The route check reads the switch and checks either way.
 - `redirects` in `seo/routes.json`, for pages that move.
 - Route checks: the old addresses, old names left in the build, links that go through a redirect, the product page.
