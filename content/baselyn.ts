@@ -1,11 +1,11 @@
 // Baselyn (said "base line"): the product Bruce Works sets up. Bruce, 2026-12-25: the site stops calling it "Command
 // Center" and "Bruce Works OS". Two parts: Baselyn OS (the computer) and the Baselyn app (iPhone, iPad, Android).
 //
-// Its own website, baselynos.app, is not up yet. The address lives here and nowhere else, behind one switch:
+// Its own website, baselynos.app, went up 2026-12-25. The address lives here and nowhere else, behind one switch:
 //   live: false  every "See Baselyn" button stays on this site, at /baselyn/, and no page links to the new address
 //   live: true   "See Baselyn" goes to the new site, and /baselyn/ gets a button to it too
 // Flip it only once https://baselynos.app/ opens. scripts/verify-routes.mjs reads the switch and checks whichever is on.
-export const BASELYN_SITE = { url: 'https://baselynos.app/', live: false as boolean };
+export const BASELYN_SITE = { url: 'https://baselynos.app/', live: true as boolean };
 
 /** This site's own page: what it is, and how Bruce sets it up. */
 export const BASELYN_PAGE = '/baselyn/';

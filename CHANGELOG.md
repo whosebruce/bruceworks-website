@@ -23,8 +23,9 @@ for the site as a whole (see "Releases" in the README).
 
 ### Added
 - `content/baselyn.ts`: Baselyn's own website address, baselynos.app (Bruce, 2026-12-25: ".app instead of .com since the
-  other apps is on .app"; baselynos.com will forward there), behind one switch, off until that site opens. Off, "See Baselyn"
-  stays on /baselyn/ and nothing links to the new address. The route check reads the switch and checks either way.
+  other apps is on .app"; baselynos.com forwards there), behind one switch. That site opened 2026-12-25, so the switch is
+  on and "See Baselyn" goes there. Off, it stays on /baselyn/ and nothing links to the new address. The route check reads
+  the switch and checks either way.
 - `redirects` in `seo/routes.json`, for pages that move.
 - Route checks: the old addresses, old names left in the build, links that go through a redirect, the product page.
 
