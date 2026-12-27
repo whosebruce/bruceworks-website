@@ -3,7 +3,7 @@
 // :root[data-theme="<id>"]; this file is what the picker shows and what the live demo is told to wear.
 // index.html sets data-theme before first paint from ?theme= or localStorage, so keep the ids in sync with it.
 
-export type ThemeId = 'field-manual' | 'field-day' | 'midnight-plush' | 'harbor' | 'phosphor'
+export type ThemeId = 'field-manual' | 'field-day' | 'liquid-glass' | 'midnight-plush' | 'harbor' | 'phosphor'
   | 'two-ship' | 'island-delicacy' | 'highspot' | 'kitsap-brakes' | 'wakandaboy';
 
 export type Theme = {
@@ -30,6 +30,10 @@ export const THEMES: Theme[] = [
   {
     id: 'field-day', name: 'Field Manual // Day', tagline: 'The same standard on Bone paper, for daylight work.',
     swatch: ['#E8E4DA', '#E0DBCE', '#15181C', '#FEB019'], demo: { theme: 'field-manual', mode: 'light' }, themeColor: '#E8E4DA', brand: true,
+  },
+  {
+    id: 'liquid-glass', name: 'Liquid Glass', tagline: 'Frosted panels over folded light. The look of the Baselyn app.',
+    swatch: ['#DCE7FF', '#FFFFFF', '#0B1226', '#073FF0'], demo: { theme: 'harbor', mode: 'light' }, themeColor: '#DCE7FF',
   },
   {
     id: 'midnight-plush', name: 'Midnight Plush', tagline: 'Soft, rounded and after dark. For a personal setup.',

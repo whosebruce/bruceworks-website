@@ -4,6 +4,15 @@ Every release of [bruceworks.net](https://bruceworks.net). The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/)
 for the site as a whole (see "Releases" in the README).
 
+## [2.23.0] - 2026-12-27
+
+### Added
+- **Liquid Glass, a new theme** (Bruce, 2026-12-25: "We should also add Liquid Glass to the theme on bruceworks.net").
+  Frosted panels over folded light, in the colors and type of baselynos.app. It's in the picker, on /themes/ and at
+  `?theme=liquid-glass`. New visitors still open in Field Manual // Day. The live demo has no
+  glass look yet, so it wears Harbor. Small print measures 4.5:1 or better on the deepest blue in the background.
+  Funnel Display and Funnel Sans (OFL) load only when someone picks it.
+
 ## [2.22.0] - 2026-12-27
 
 ### Changed

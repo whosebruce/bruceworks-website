@@ -36,6 +36,8 @@ theme that uses them. All are SIL Open Font License 1.1, Latin subset, variable 
 | JetBrains Mono | JetBrainsMono-Variable.woff2 | Phosphor | github.com/JetBrains/JetBrainsMono (via @fontsource-variable 5.3.0) |
 | Quicksand | Quicksand-Variable.woff2 | Midnight Plush | github.com/andrew-paglinawan/QuicksandFamily (Google Fonts) |
 | Baloo 2 | Baloo2-Variable.woff2 | Midnight Plush | github.com/EkType/Baloo2 (Google Fonts) |
+| Funnel Display | FunnelDisplay-Variable.woff2 | Liquid Glass | github.com/Dicotype/Funnel (Google Fonts) |
+| Funnel Sans | FunnelSans-Variable.woff2 | Liquid Glass | github.com/Dicotype/Funnel (Google Fonts) |
 
 ## Client theme fonts (2026-10-01)
 
