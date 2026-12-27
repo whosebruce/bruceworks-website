@@ -166,8 +166,8 @@ loaded, and three phone screens. Keep each under about 150 KB.
   BBB profile, with "Click for Review" next to it, and the rating never written as text. On dark themes the seal sits on
   a Bone plate (`.bbb-plate` in `index.css`, which lists the light themes). BBB accreditation is not a government
   certification, so it never goes in the certification lists. The government check and the route check hold all of it.
-- **Baselyn:** `content/baselyn.ts` holds its screens and the switch for its own website. `BASELYN_SITE.live` is `false`
-  until that site opens: "See Baselyn" stays on `/baselyn/`. Set it to `true` and the buttons go there. Pictures of the
+- **Baselyn:** `content/baselyn.ts` holds its screens and the switch for its own website. `BASELYN_SITE.live` is `true`
+  since that site opened: "See Baselyn" goes there. Set it to `false` and the buttons stay on `/baselyn/`. Pictures of the
   Baselyn app go in `APP_SHOTS` in the same file; with none, the page shows no gap.
 - **Logo:** `components/Logo.tsx` (vector; its colors follow the theme). Favicons and the social card are in `public/`.
 - **Themes:** add or change one in `theme/themes.ts` and its token block in `index.css`; `docs/DESIGN-SYSTEM.md` explains the tokens.

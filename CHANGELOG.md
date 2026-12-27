@@ -4,7 +4,7 @@ Every release of [bruceworks.net](https://bruceworks.net). The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/)
 for the site as a whole (see "Releases" in the README).
 
-## [2.22.0] - 2026-12-25 (draft, not live)
+## [2.22.0] - 2026-12-27
 
 ### Changed
 - **The product is called Baselyn everywhere** (Bruce, 2026-12-25), said "base line". "Command Center" and "Bruce Works
