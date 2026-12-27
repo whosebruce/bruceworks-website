@@ -17,7 +17,7 @@ import { BUILT, BUILT_LEDE, HERO, JOBS, PUNCH, STEPS, WAYS, door, type Cost, typ
 // Home, services first (Bruce, 2026-11-14): what Bruce Works does before what it sells. The hero names the job and
 // keeps the theme row; a sample punch list shows the kinds of fixes; then how it goes, every job, how much help you
 // want, what's already been built here, the client brands, the Field Brief, and the free call. The product itself
-// (the live demo, the stack calculator, the modules) lives on /command-center/ and /live-demo/, under Products.
+// (the live demo, the stack calculator, the modules) lives on /baselyn/ and /live-demo/, under Products.
 // The words are in content/home.ts; the only prices are the three doors (see the note there).
 
 const ICON: Record<JobIcon, LucideIcon> = {
@@ -131,14 +131,14 @@ export const Home: React.FC = () => {
               </div>
               <div className="panel border-signal p-5">
                 <p className="label !text-signal-text">After</p>
-                <p className="display mt-2 text-4xl">One Command Center</p>
-                <p className="text-ink-2"><DoorPrice d={door('command-center')} />, once</p>
+                <p className="display mt-2 text-4xl">Baselyn</p>
+                <p className="text-ink-2"><DoorPrice d={door('baselyn')} />, once</p>
                 <ul className="mt-4 flex flex-wrap gap-1.5">
                   {after.map((m) => <li key={m.id} className="chip border-theme border-line bg-ground px-2 py-0.5 text-xs text-ink" style={radius}>{m.name}</li>)}
                 </ul>
               </div>
               <p className="text-sm text-ink-3 sm:col-span-2">
-                That stack runs about {money(beforeMonthly * 12)} a year on typical plans. Yours is different: <Link to="/command-center/#math" className="font-semibold text-ink underline underline-offset-4">run your own numbers</Link>.
+                That stack runs about {money(beforeMonthly * 12)} a year on typical plans. Yours is different: <Link to="/baselyn/#math" className="font-semibold text-ink underline underline-offset-4">run your own numbers</Link>.
               </p>
             </div>
           </div>

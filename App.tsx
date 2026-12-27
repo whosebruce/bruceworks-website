@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import { AnnouncementBar } from './components/AnnouncementBar';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
@@ -8,6 +8,7 @@ import { RouteMetadata } from './components/RouteMetadata';
 import { AdPixels } from './components/Tracking';
 import { TAGGED_LINKS } from './content/tracking';
 import { ThemeProvider } from './theme/ThemeProvider';
+import seo from './seo/routes.json';
 
 // Pages. Home loads with the app (it's where most visits start); every other page loads when it's opened, so the
 // first visit doesn't download the whole site.
@@ -27,7 +28,7 @@ const Book = page(() => import('./pages/Book'), 'Book');
 const GovernmentCapabilities = page(() => import('./pages/GovernmentCapabilities'), 'GovernmentCapabilities');
 const Contact = page(() => import('./pages/Contact'), 'Contact');
 const NotFound = page(() => import('./pages/NotFound'), 'NotFound');
-const CommandCenter = page(() => import('./pages/CommandCenter'), 'CommandCenter');
+const Baselyn = page(() => import('./pages/Baselyn'), 'Baselyn');
 const LiveDemo = page(() => import('./pages/LiveDemo'), 'LiveDemo');
 const Themes = page(() => import('./pages/Themes'), 'Themes');
 const Pricing = page(() => import('./pages/Pricing'), 'Pricing');
@@ -43,6 +44,13 @@ const Card = page(() => import('./pages/Card'), 'Card');
 // (2026-12-08), so a scan lands on the card and nothing else.
 const BARE_PATHS = ['/bruce'];
 const isBare = (pathname: string) => BARE_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+
+// A page that moved (`redirects` in seo/routes.json). On the live site the old address has its own small page that sends
+// people on before the app loads (scripts/generate-route-shells.mjs); this covers the dev server and links inside the app.
+const Moved: React.FC<{ to: string }> = ({ to }) => {
+  const { search, hash } = useLocation();
+  return <Navigate to={`${to}${search}${hash}`} replace />;
+};
 
 // Scroll to top component
 const ScrollToTop = () => {
@@ -63,7 +71,7 @@ function Shell() {
           <React.Suspense fallback={<main className="min-h-[70vh]" aria-busy="true" />}>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/command-center" element={<CommandCenter />} />
+            <Route path="/baselyn" element={<Baselyn />} />
             <Route path="/live-demo" element={<LiveDemo />} />
             <Route path="/themes" element={<Themes />} />
             <Route path="/pricing" element={<Pricing />} />
@@ -88,6 +96,7 @@ function Shell() {
             <Route path="/bruce" element={<Card />} />
             {/* the short addresses Bruce hands out, each counted under its own name (content/tracking.ts) */}
             {TAGGED_LINKS.map((t) => <Route key={t.path} path={t.path} element={t.shows === 'links' ? <Links /> : <Home />} />)}
+            {seo.redirects.map((r) => <Route key={r.from} path={r.from} element={<Moved to={r.to} />} />)}
             <Route path="*" element={<NotFound />} />
           </Routes>
           </React.Suspense>

@@ -10,7 +10,7 @@ import { FREE_PREVIEW_CALL, FREE_REPORT_CALL, WEBSITES } from '../content/pricin
 
 // /websites/: the page just for the local website offer (winner research, 2026-11-01: the offer only lived on /pricing/,
 // and the edge is seeing the homepage before paying, not the price). One job: a local owner sees the two prices and takes
-// the one free step that fits them. So no audit or Command Center here, and no three-doors band at the bottom. Every price
+// the one free step that fits them. So no audit or Baselyn here, and no three-doors band at the bottom. Every price
 // and term comes from content/pricing.ts. Never say "custom" for the $500 site, and no other company's prices or
 // "worth $X" figures: the value lines on the cards only point at Bruce's own prices.
 

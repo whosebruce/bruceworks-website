@@ -7,7 +7,7 @@ export const RECORD: Post[] = [
     points: [
       'Build practical systems for clients using AI, documentation, templates, technical setup and hands-on support.',
       'Help owner-led service businesses organize scattered information into usable workflows.',
-      'Develop the AI Leverage Audit, the client-owned Command Center Foundation, bounded workflow builds and support offers.',
+      'Develop the AI Leverage Audit, the Baselyn setup on client-owned hardware, bounded workflow builds and support offers.',
     ],
   },
   {

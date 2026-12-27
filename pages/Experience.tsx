@@ -127,7 +127,7 @@ export const Experience: React.FC = () => {
                 <p className="label">In the field</p>
                 <p className="mt-2 text-lg font-semibold text-ink-2">{then}</p>
                 <p aria-hidden="true" className="my-4 font-mono text-ink-3">↓</p>
-                <p className="label">In your Command Center</p>
+                <p className="label">In your Baselyn</p>
                 <p className="mt-2 text-lg text-ink">{now}</p>
               </div>
             ))}

@@ -39,6 +39,14 @@ const attrContent = (html, pattern) => {
   return match ? decodeEntities(match[1]) : null;
 };
 
+// Pages that moved, and the markdown copy that moved with /command-center/.
+const movedFrom = seo.redirects.flatMap((r) => [r.from, r.from.replace(/\/$/, '.md')]);
+// Baselyn's own site and its on/off switch, read from content/baselyn.ts so the checks follow whichever way it's set.
+const baselynSource = readFileSync(join(root, 'content', 'baselyn.ts'), 'utf8');
+const [, baselynUrl, baselynSwitch] = baselynSource.match(/BASELYN_SITE = \{ url: '([^']+)', live: (true|false)/);
+const baselynHost = new URL(baselynUrl).host;
+const baselynLive = baselynSwitch === 'true';
+
 let server = null;
 let chrome = null;
 
@@ -131,6 +139,40 @@ async function main() {
         `got ${redirect.status} → ${redirect.headers.get('location')}`
       );
     }
+  }
+
+  // Moved pages: the old address answers, says where the page went, and stays out of the sitemap and the route list.
+  for (const { from, to } of seo.redirects) {
+    const bare = await fetch(`${origin}${from.slice(0, -1)}`, { redirect: 'manual' });
+    check(`GET ${from.slice(0, -1)} → 301 ${from}`, bare.status === 301 && bare.headers.get('location') === from);
+    const response = await fetch(`${origin}${from}`, { redirect: 'manual' });
+    const html = await response.text();
+    check(`GET ${from} → 200, a redirect page`, response.status === 200 && !html.includes('<div id="root">'), `got ${response.status}`);
+    check(`${from} canonical is ${to}`, html.includes(`<link rel="canonical" href="${siteOrigin}${to}">`));
+    check(`${from} moves without JavaScript too`, html.includes(`<noscript><meta http-equiv="refresh" content="0; url=${to}"></noscript>`));
+    check(`${from} has a plain link to ${to}`, html.includes(`<a href="${to}">`));
+    check(`${from} isn't noindex, so search follows the move`, !/noindex/i.test(html));
+    check(`${to} is a route and ${from} isn't`, seo.routes.some((r) => r.path === to) && !seo.routes.some((r) => r.path === from));
+    const md = await fetch(`${origin}${from.replace(/\/$/, '.md')}`).then((r) => r.text());
+    const newMd = await fetch(`${origin}${to.replace(/\/$/, '.md')}`).then((r) => r.text());
+    check(`${from.replace(/\/$/, '.md')} still serves the text and names its new address`, md.startsWith(`> This file moved to ${siteOrigin}${to.replace(/\/$/, '.md')}.`) && md.endsWith(newMd));
+  }
+
+  // The product is Baselyn: its old names are gone from everything the build ships, the demo included. (Skin files are
+  // left out: the old name is only in their comments.)
+  {
+    const stale = [];
+    const scan = (dir) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const full = join(dir, entry.name);
+        if (entry.isDirectory()) scan(full);
+        else if (/\.(html|js|json|md|txt|xml|svg|webmanifest)$/.test(entry.name) && /command center|bruce works os\b/i.test(readFileSync(full, 'utf8'))) stale.push(full.replace(dist, ''));
+      }
+    };
+    scan(dist);
+    // the demo's title bar puts this tag after the company name, so "OS" there reads as the old name
+    check('the demo title bar says Baselyn', readFileSync(join(dist, 'demo', 'index.html'), 'utf8').includes('"short":"Baselyn"'));
+    check('no old product name in the built site', stale.length === 0, stale.join(', '));
   }
 
   for (const page of seo.staticPages) {
@@ -377,7 +419,7 @@ async function main() {
         check(`${name}: lands on ${expectations.final}`, final === expectations.final, `got ${final}`);
       }
       check(
-        `${name}: at most one redirect hop (no loops)`,
+        `${name}: at most ${(expectations.maxNavigations ?? 2) === 2 ? 'one redirect hop' : `${expectations.maxNavigations - 1} redirect hops`} (no loops)`,
         hops <= (expectations.maxNavigations ?? 2),
         `navigations: ${page.navigations.map(urlTail).join(' → ')}`
       );
@@ -404,6 +446,13 @@ async function main() {
         check(`${name}: React replaces the static fallback`, staticFallbackRemoved === true);
         const hashAnchors = await page.evaluate('document.querySelectorAll(\'a[href*="#/"]\').length');
         check(`${name}: rendered page emits no #/ links`, hashAnchors === 0, `found ${hashAnchors}`);
+        const staleLinks = await page.evaluate(`[...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')).filter((h) => ${JSON.stringify(movedFrom)}.some((m) => h.startsWith(m))).join(', ')`);
+        check(`${name}: links go straight to the new address, never through a redirect`, staleLinks === '', `found ${staleLinks}`);
+        // baselynos.app shows up only when its switch is on (content/baselyn.ts)
+        if (!baselynLive) {
+          const early = await page.evaluate(`document.querySelectorAll('a[href*="${baselynHost}"]').length`);
+          check(`${name}: no link to ${baselynHost} while its switch is off`, early === 0, `found ${early}`);
+        }
       }
       if (expectations.title !== undefined) {
         const title = await page.evaluate('document.title');
@@ -435,6 +484,54 @@ async function main() {
       title: route.title,
     });
   }
+
+  // Moved pages, in a real browser: one hop, with the query and the #section kept, and the section is there.
+  for (const { from, to } of seo.redirects) {
+    const title = seo.routes.find((route) => route.path === to).title;
+    await browserTest(`moved ${from}`, from, { final: to, mounted: true, title });
+    await browserTest(`moved ${from} without the slash`, from.slice(0, -1), { final: to, mounted: true, title });
+    await browserTest(`moved ${from} keeps ?query`, `${from}?utm_source=flyer`, { final: `${to}?utm_source=flyer`, mounted: true });
+    // two moves, years apart: #/ to the clean address, then to the new one
+    await browserTest(`moved ${from} as an old hash route`, `/#${from}`, { final: to, exactNavigations: 3, maxNavigations: 3, mounted: true, title });
+  }
+  for (const id of ['pitch', 'modules', 'agents', 'look', 'privacy', 'stack', 'math']) {
+    await browserTest(`moved /command-center/#${id}`, `/command-center/?a=1#${id}`, {
+      final: `/baselyn/?a=1#${id}`,
+      mounted: true,
+      evaluate: { 'the section is there': `!!document.getElementById('${id}')` },
+    });
+  }
+  // Sections that were renamed on pages that didn't move: the old # still lands on the same section.
+  for (const [path, old, id] of [
+    ['/services/', 'command-center-foundation', 'baselyn-setup'],
+    ['/services/', 'command-center-operator', 'baselyn-operator'],
+    ['/faq/', 'command-center', 'baselyn'],
+  ]) {
+    await browserTest(`old section ${path}#${old}`, `${path}#${old}`, {
+      mounted: true,
+      evaluate: { [`lands on #${id}`]: `(async () => { await new Promise((r) => setTimeout(r, 1200)); const e = document.getElementById('${id}'); if (!e) return 'no #${id}'; const t = Math.round(e.getBoundingClientRect().top); return Math.abs(t) < 250 || 'top at ' + t; })()` },
+    });
+  }
+  // The product page names it, says how to say it and that it's a private beta, and never promises the App Store.
+  await browserTest('/baselyn/ on a phone', '/baselyn/', {
+    viewport: { width: 390, height: 844, mobile: true },
+    mounted: true,
+    evaluate: {
+      'the name is the headline': "/^baselyn/i.test(document.querySelector('h1').innerText)",
+      'says how to say it, in the first screen': "(() => { const p = [...document.querySelectorAll('main p')].find((x) => x.textContent.includes('“base line.”')); return !!p && p.getBoundingClientRect().top < innerHeight; })()",
+      'both parts, the private beta and the App Store line': "['Baselyn OS', 'Baselyn app', 'Private beta. Not in the App Store yet.'].every((t) => document.querySelector('#parts').textContent.includes(t))",
+      'nothing about open source': "!/open.?source/i.test(document.querySelector('main').innerText)",
+      'every picture loads': "(async () => { const imgs = [...document.querySelectorAll('main img')]; imgs.forEach((i) => { i.loading = 'eager'; }); await Promise.all(imgs.map((i) => i.decode().catch(() => null))); const bad = imgs.filter((i) => !i.naturalWidth).map((i) => i.getAttribute('src')); return bad.length === 0 || 'broken: ' + bad.join(', '); })()",
+      [`its own site is ${baselynLive ? 'linked' : 'not linked yet'}`]: `!!document.querySelector('main a[href="${baselynUrl}"]') === ${baselynLive}`,
+      'no horizontal overflow': 'document.documentElement.scrollWidth <= document.documentElement.clientWidth',
+    },
+  });
+  await browserTest('"See Baselyn" on the homepage follows the switch', '/', {
+    mounted: true,
+    evaluate: {
+      [`goes to ${baselynLive ? baselynUrl : '/baselyn/'}`]: `(() => { const a = [...document.querySelectorAll('#built a')].find((x) => /^see baselyn/i.test(x.innerText.trim())); return !!a && a.getAttribute('href') === '${baselynLive ? baselynUrl : '/baselyn/'}'; })()`,
+    },
+  });
 
   // Legacy hash-route compatibility, exactly one hop, data preserved.
   await browserTest('legacy /#/services', '/#/services', {
@@ -607,7 +704,7 @@ async function main() {
 
   // /websites/ at phone width: the first screen names the buyer, says see it first, gives both prices with their terms
   // (word for word from content/pricing.ts) and both free steps, with nothing below the fold and nothing off the side.
-  // The $500 card never says "custom", and the audit and Command Center doors stay off the page.
+  // The $500 card never says "custom", and the audit and Baselyn doors stay off the page.
   {
     const src = readFileSync(join(root, 'content', 'pricing.ts'), 'utf8');
     const terms = [...src.matchAll(/terms: '([^']+)'/g)].map((m) => m[1]);
@@ -623,7 +720,7 @@ async function main() {
         'no horizontal overflow': 'document.documentElement.scrollWidth <= document.documentElement.clientWidth',
         'the $500 card never says custom': "!/custom/i.test([...document.querySelectorAll('main h3')].find((h) => /starter website/i.test(h.innerText)).closest('div.p-5').innerText)",
         'no comparison prices': '!/\\$3,000|not \\$|was \\$/i.test(document.querySelector("main").innerText)',
-        'no audit or Command Center on the page': "!/ai leverage audit|command center/i.test(document.querySelector('main').innerText)",
+        'no audit or Baselyn on the page': "!/ai leverage audit|baselyn/i.test(document.querySelector('main').innerText)",
         'three samples, each labelled as made up and linked': "(() => { const c = [...document.querySelectorAll('main [data-sample]')]; return c.length === 3 && c.every((x) => /sample of a made-up business/i.test(x.innerText) && x.querySelector('a[href^=\"/samples/\"]')); })()",
         'both client sites shown as proof': "['kitsapmobilebrakes.com', 'islanddelicacy.com'].every((d) => document.querySelector('main a[href*=\"' + d + '\"]'))",
       },
@@ -642,7 +739,7 @@ async function main() {
       'every built product shows its logo': "(async () => { document.querySelector('#built').scrollIntoView(); const imgs = [...document.querySelectorAll('#built article img')]; await Promise.all(imgs.map((i) => i.decode().catch(() => null))); return imgs.length === 4 && imgs.every((i) => i.complete && i.naturalWidth > 0) || 'logos: ' + imgs.map((i) => i.getAttribute('src') + ' ' + i.naturalWidth).join(', '); })()",
       'no monthly plan on the homepage jobs': "!/monthly|a month/i.test(document.querySelector('#jobs').innerText)",
       'the footer links the four channels': "['youtube.com/@bruceworks', 'instagram.com/bruceworksai', 'facebook.com/bruceworksai', 'linkedin.com/in/brucejonathan'].every((d) => document.querySelector('footer a[href*=\"' + d + '\"] svg'))",
-      'built band shows the four products': "['bruce works os', 'redlyn', 'chalklyn', 'baby forecast'].every((n) => document.querySelector('#built').innerText.toLowerCase().includes(n)) && !!document.querySelector('#built a[href=\"https://redlyn.app/\"]') && !!document.querySelector('#built a[href=\"https://chalklyn.app/\"]')",
+      'built band shows the four products': "['baselyn', 'redlyn', 'chalklyn', 'baby forecast'].every((n) => document.querySelector('#built').innerText.toLowerCase().includes(n)) && !!document.querySelector('#built a[href=\"https://redlyn.app/\"]') && !!document.querySelector('#built a[href=\"https://chalklyn.app/\"]')",
       // a surprise gift and a client's own product stay off the site until their owners say yes
       'held-back work stays off': "!/tradewinds|shipping desk|staffing/i.test(document.querySelector('main').innerText)",
       // BBB accredited 2026-11-16: it shows only on its own row under the government strip, as BBB's dynamic seal
@@ -676,7 +773,7 @@ async function main() {
     evaluate: {
       'Websites is in the top bar': "!!document.querySelector('header nav a[href=\"/websites/\"]')",
       'Services opens with websites and custom apps': "(async () => { const b = [...document.querySelectorAll('header nav button')].find((x) => /^services/i.test(x.innerText.trim())); if (!b) return 'no Services button'; b.click(); await new Promise((r) => setTimeout(r, 150)); const p = document.getElementById(b.getAttribute('aria-controls')); return !!p && !!p.querySelector('a[href=\"/websites/\"]') && !!p.querySelector('a[href=\"/#built\"]'); })()",
-      'Products opens with the OS, Redlyn and Chalklyn': "(async () => { const b = [...document.querySelectorAll('header nav button')].find((x) => /^products/i.test(x.innerText.trim())); if (!b) return 'no Products button'; b.click(); await new Promise((r) => setTimeout(r, 150)); const p = document.getElementById(b.getAttribute('aria-controls')); return !!p && !!p.querySelector('a[href=\"/command-center/\"]') && !!p.querySelector('a[href=\"https://redlyn.app/\"][target=\"_blank\"]') && !!p.querySelector('a[href=\"https://chalklyn.app/\"][target=\"_blank\"]'); })()",
+      'Products opens with Baselyn, Redlyn and Chalklyn': "(async () => { const b = [...document.querySelectorAll('header nav button')].find((x) => /^products/i.test(x.innerText.trim())); if (!b) return 'no Products button'; b.click(); await new Promise((r) => setTimeout(r, 150)); const p = document.getElementById(b.getAttribute('aria-controls')); return !!p && !!p.querySelector('a[href=\"/baselyn/\"]') && !!p.querySelector('a[href=\"https://redlyn.app/\"][target=\"_blank\"]') && !!p.querySelector('a[href=\"https://chalklyn.app/\"][target=\"_blank\"]'); })()",
     },
   });
   // BBB (accredited 2026-11-16; BBB Trademark Usage Guidelines): only BBB's dynamic seal, hot-linked from BBB's seal server,

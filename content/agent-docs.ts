@@ -22,7 +22,7 @@ const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 const qa = (items: { q: string; a: string; link?: { label: string; href: string } }[]) =>
   items.map((x) => `**${x.q}**\n${x.a}${x.link ? ` [${x.link.label}](${abs(x.link.href)})` : ''}`).join('\n\n');
 
-const ABOUT = 'Bruce Works LLC builds one private command center for your work, your files and your AI agents, set up to the way you run your day, on hardware you own. San Diego based, California service, remote nationwide. Service-disabled veteran-owned (SDVOSB and VOSB, SBA VetCert).';
+const ABOUT = 'Bruce Works LLC sets up Baselyn (said “base line”): one private place for your work, your files and your AI agents, fitted to the way you run your day, on hardware you own. Baselyn has two parts, Baselyn OS on your computer and the Baselyn app for phones and tablets. It is in private beta; the app is not in the App Store yet. San Diego based, California service, remote nationwide. Service-disabled veteran-owned (SDVOSB and VOSB, SBA VetCert).';
 
 const header = (title: string, page: string, generated: string, extra = '') => `# ${title}
 
@@ -144,16 +144,16 @@ ${BOOK()}
 `;
 };
 
-// ── /command-center.md ───────────────────────────────────────────────────────────────────────────────────────────────
+// ── /baselyn.md ───────────────────────────────────────────────────────────────────────────────────────────────
 const GROUPS = ['Agents', 'Work', 'Make', 'System'] as const;
-const commandCenterMarkdown = (generated: string): string => {
+const baselynMarkdown = (generated: string): string => {
   const live = MODULES.filter((m) => m.status === 'live');
   const coming = MODULES.filter((m) => m.status === 'coming');
-  return `${header('The Bruce Works Command Center', '/command-center/', generated)}
+  return `${header('Baselyn', '/baselyn/', generated)}
 
 ## What it is
 
-${qa(faqGroup('command-center').items)}
+${qa(faqGroup('baselyn').items)}
 
 ## Modules
 
@@ -271,12 +271,20 @@ ${GOV_WHY.map(([, title, line]) => `- **${title}** ${line}`).join('\n')}
 export type AgentDoc = { path: string; page: string; title: string; about: string; body: (generated: string) => string };
 
 export const AGENT_DOCS: AgentDoc[] = [
-  { path: PRICING_MD_PATH, page: '/pricing/', title: 'Pricing', about: 'every price in US dollars: websites, the audit, Command Center tiers, add-ons and monthly options, and how to book', body: pricingMarkdown },
-  { path: '/command-center.md', page: '/command-center/', title: 'The Command Center', about: `what it is and all ${MODULES.length} modules, what each one does`, body: commandCenterMarkdown },
+  { path: PRICING_MD_PATH, page: '/pricing/', title: 'Pricing', about: 'every price in US dollars: websites, the audit, Baselyn setup tiers, add-ons and monthly options, and how to book', body: pricingMarkdown },
+  { path: '/baselyn.md', page: '/baselyn/', title: 'Baselyn', about: `what it is and all ${MODULES.length} modules, what each one does`, body: baselynMarkdown },
   { path: '/ai-leverage-audit.md', page: '/ai-leverage-audit/', title: 'The AI Leverage Audit', about: 'the price, the four deliverables to choose from, and what to bring', body: auditMarkdown },
   { path: '/faq.md', page: '/faq/', title: 'FAQ', about: 'every question on the FAQ page, answered', body: faqMarkdown },
   { path: '/government-capabilities.md', page: '/government-capabilities/', title: 'Government capabilities', about: 'certifications, identifiers, NAICS codes and capabilities for agencies and primes', body: governmentMarkdown },
 ];
+
+/** Markdown copies whose address changed. A .md file can't redirect, so the old address serves the same text with a line
+ *  saying where it lives now. Not listed in llms.txt. */
+export const MOVED_DOCS = [{ from: '/command-center.md', to: '/baselyn.md' }];
+export const movedDoc = ({ to }: { to: string }, generated: string) => {
+  const doc = AGENT_DOCS.find((d) => d.path === to)!;
+  return `> This file moved to ${ORIGIN}${to}. Please use that address from now on.\n\n${doc.body(generated)}`;
+};
 
 export const llmsTxt = (): string => `# Bruce Works
 
@@ -290,7 +298,7 @@ ${AGENT_DOCS.map((d) => `- [${d.title}](${ORIGIN}${d.path}): ${d.about}`).join('
 
 - [Websites for local businesses](${ORIGIN}/websites/)
 - [Book a free call or the audit](${ORIGIN}/book/)
-- [Live demo of the Command Center](${ORIGIN}/live-demo/)
+- [Live demo of Baselyn](${ORIGIN}/live-demo/)
 - [Services](${ORIGIN}/services/)
 - [Case studies](${ORIGIN}/case-studies/)
 - [Contact](${ORIGIN}/contact/)

@@ -24,8 +24,8 @@ export const SOCIAL: { href: string; name: string; label: string; path: string }
 ];
 
 const cols: { title: string; links: { label: string; href: string; external?: boolean }[] }[] = [
-  { title: 'Command Center', links: [
-    { label: 'What it does', href: '/command-center/' }, { label: 'Live demo', href: '/live-demo/' }, { label: 'Themes', href: '/themes/' },
+  { title: 'Baselyn', links: [
+    { label: 'What it does', href: '/baselyn/' }, { label: 'Live demo', href: '/live-demo/' }, { label: 'Themes', href: '/themes/' },
     { label: 'Pricing', href: '/pricing/' }, { label: 'Pricing for AI agents', href: '/pricing.md', external: true }, { label: 'Systems in use', href: '/our-work/' },
   ] },
   { title: 'Work with Bruce', links: [

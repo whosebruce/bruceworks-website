@@ -1,7 +1,7 @@
 # Bruce Works Website
 
-Source for [bruceworks.net](https://bruceworks.net), the public website of Bruce Works LLC: a private AI Command Center,
-built for you and installed on a machine you own. One super app for the files, documents, tasks, content, school
+Source for [bruceworks.net](https://bruceworks.net), the public website of Bruce Works LLC: **Baselyn** (say it "base line"), your
+own system for files, work and AI, set up on a machine you own. One super app for the files, documents, tasks, content, school
 work and AI agents that usually live in a dozen paid apps.
 
 [![Release](https://img.shields.io/github/v/release/whosebruce/bruceworks-website?label=release&color=FEB019)](https://github.com/whosebruce/bruceworks-website/releases)
@@ -16,10 +16,10 @@ The site is live and deploys automatically from `main`. What changed in each rel
 
 - **A theme engine.** Every page wears the visitor's pick: five house themes plus themes built from client brand kits
   (tokens only, never their logos). The logo, the motion graphics and the embedded demo follow along.
-- **The real Command Center as a live demo** at [`/live-demo/`](https://bruceworks.net/live-demo/): the OS front end,
+- **The real Baselyn OS as a live demo** at [`/live-demo/`](https://bruceworks.net/live-demo/): the OS front end,
   built in a static demo mode on sample data and served from `public/demo/`.
 - **A booking page** at [`/book/`](https://bruceworks.net/book/): Bruce's self-hosted Cal.com in the middle, wearing the
-  visitor's theme (the audit, remote or in person, or a free 30-minute fit call), with the apps the Command Center
+  visitor's theme (the audit, remote or in person, or a free 30-minute fit call), with the apps Baselyn
   replaces falling around it as blocks you can grab, throw and flip.
 - **Motion loops for every module**, rendered with Remotion, and on-brand art, all in `public/media/`.
 - **Government capabilities** for agencies and primes: SBA VetCert SDVOSB and VOSB, California DVBE and SB (Micro),
@@ -28,17 +28,18 @@ The site is live and deploys automatically from `main`. What changed in each rel
 
 ![Six of the themes: Field Manual, Field Manual Day, Midnight Plush, Harbor, Phosphor and the Island Delicacy client theme](docs/screenshots/themes.webp)
 
-| Live demo | Command Center |
+| Live demo | Baselyn |
 | --- | --- |
-| ![The live demo: the real Command Center on sample data](docs/screenshots/live-demo.webp) | ![The Command Center product page](docs/screenshots/command-center.webp) |
+| ![The live demo: the real Baselyn OS on sample data](docs/screenshots/live-demo.webp) | ![The Baselyn product page](docs/screenshots/baselyn.webp) |
 | **Booking** | **Pricing** |
-| ![The booking page: the audit calendar with the replaced apps fallen around it](docs/screenshots/book.webp) | ![Pricing: Recon, Foundation, Operator and Command tiers](docs/screenshots/pricing.webp) |
+| ![The booking page: the audit calendar with the replaced apps fallen around it](docs/screenshots/book.webp) | ![Pricing: the four starting prices and what every tier includes](docs/screenshots/pricing.webp) |
 | **Government capabilities** | |
 | ![Government capabilities with the SBA, California and SAM.gov credentials](docs/screenshots/government.webp) | |
 
-![Three phone screens: Home, Command Center and Pricing](docs/screenshots/mobile.webp)
+![Three phone screens: Home, Baselyn and Pricing](docs/screenshots/mobile.webp)
 
-The home picture is from release v2.14.0; the others are from v2.2.0. All taken at 1440 × 900 and 390 × 844. See [Screenshots](#screenshots) for how to
+The home picture is from release v2.14.0, the government picture from v2.2.0, and the others from v2.22.0. Taken at
+1440 × 900 and 390 × 844. See [Screenshots](#screenshots) for how to
 retake them.
 
 ## Stack
@@ -69,7 +70,7 @@ The build writes to `dist/`, which is not committed.
 | Page | Route | Notes |
 | --- | --- | --- |
 | Home | `/` | |
-| Command Center | `/command-center/` | The product: every module, agents, approvals |
+| Baselyn | `/baselyn/` | The product: its two parts, every module, agents, approvals. It was `/command-center/` until v2.22.0 |
 | Live Demo | `/live-demo/` | The real OS on sample data (`public/demo/`) |
 | Themes | `/themes/` | House and client themes |
 | Pricing | `/pricing/` | Every price: the three doors, tiers, the loadout builder, add-ons, websites and the free report |
@@ -91,6 +92,8 @@ The build writes to `dist/`, which is not committed.
 | Review | `/review/` | `noindex`, not in the sitemap |
 | Privacy Policy | `/privacy-policy/` | Static HTML in `public/` |
 | SMS Consent and Messaging Terms | `/sms-consent/` | Static HTML in `public/` |
+
+A page that moves keeps its old address: add it to `redirects` in `seo/routes.json` and the build writes a small page there that sends visitors on at once, with their `?query` and `#section`, and tells search engines the new address. (GitHub Pages can't send a 301 for an address we choose.) `/command-center/` goes to `/baselyn/` this way. Links on the site always use the new address; the route check holds that.
 
 Older `#/` hash URLs from the previous HashRouter version are rewritten once to the clean route by an inline script in `index.html`.
 
@@ -114,7 +117,7 @@ Older `#/` hash URLs from the previous HashRouter version are rewritten once to 
 ├── docs/                 # DESIGN-SYSTEM.md, PRICING.md (where prices show), the README screenshots
 ├── public/               # Copied into the build as-is
 │   ├── CNAME             # bruceworks.net
-│   ├── demo/             # The static demo build of the Command Center
+│   ├── demo/             # The static demo build of Baselyn OS
 │   ├── media/            # art/, motion/ (loops + posters), cases/ (client screenshots)
 │   ├── documents/        # Capability statement and certification verification summary PDFs
 │   ├── fonts/            # Self-hosted fonts, licenses in FONT-LICENSES.md
@@ -149,7 +152,7 @@ The route verifier looks for `google-chrome-stable`, `google-chrome`, `chromium-
 `npm run screenshots` captures 1440px desktop and 390px mobile full-page screenshots of key routes from an existing `dist/` build into `screenshots/`, or into a directory you pass after `--`.
 
 The README images in `docs/screenshots/` are viewport shots (1440 × 900 and 390 × 844, WebP) of a production build,
-retaken for each release whose look changed: the home hero, the same hero in six themes, the live demo with the OS
+retaken for each release whose look changed: the home hero, the product page in six themes, the live demo with the OS
 loaded, and three phone screens. Keep each under about 150 KB.
 
 ## Common edits
@@ -163,10 +166,13 @@ loaded, and three phone screens. Keep each under about 150 KB.
   BBB profile, with "Click for Review" next to it, and the rating never written as text. On dark themes the seal sits on
   a Bone plate (`.bbb-plate` in `index.css`, which lists the light themes). BBB accreditation is not a government
   certification, so it never goes in the certification lists. The government check and the route check hold all of it.
+- **Baselyn:** `content/baselyn.ts` holds its screens and the switch for its own website. `BASELYN_SITE.live` is `true`
+  since that site opened: "See Baselyn" goes there. Set it to `false` and the buttons stay on `/baselyn/`. Pictures of the
+  Baselyn app go in `APP_SHOTS` in the same file; with none, the page shows no gap.
 - **Logo:** `components/Logo.tsx` (vector; its colors follow the theme). Favicons and the social card are in `public/`.
 - **Themes:** add or change one in `theme/themes.ts` and its token block in `index.css`; `docs/DESIGN-SYSTEM.md` explains the tokens.
 - **Prices:** `content/pricing.ts` only, and only with Bruce's approval. Outside /pricing/ the site shows only the three
-  doors (websites, the audit, the Command Center); [docs/PRICING.md](docs/PRICING.md) says where other prices may show.
+  doors (websites, the audit, a Baselyn setup); [docs/PRICING.md](docs/PRICING.md) says where other prices may show.
 - **Booking blocks:** `content/replaced.ts`. Each block is a promise: keep it to swaps the site already claims.
 - **Images and motion loops:** `content/media.ts`, with the files in `public/media/`.
 - **Government facts** (registration, certifications, PDFs): edit `content/government.json`; the government page, home trust strip, contact page and static route summary read it. Then update the pinned facts in `scripts/check_government_capabilities.py`, the literal text in `seo/routes.json` and the `index.html` JSON-LD, and the PDF sources in `documents/`, and re-render `public/documents/`. The build checks them together.

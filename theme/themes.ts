@@ -1,4 +1,4 @@
-// The site's themes. Bruce Works wears Field Manual; the others show what a Command Center can look like for a client
+// The site's themes. Bruce Works wears Field Manual; the others show what Baselyn can look like for a client
 // (the same skin idea the OS itself uses: tokens, corners, type). The CSS for each lives in index.css under
 // :root[data-theme="<id>"]; this file is what the picker shows and what the live demo is told to wear.
 // index.html sets data-theme before first paint from ?theme= or localStorage, so keep the ids in sync with it.
@@ -32,7 +32,7 @@ export const THEMES: Theme[] = [
     swatch: ['#E8E4DA', '#E0DBCE', '#15181C', '#FEB019'], demo: { theme: 'field-manual', mode: 'light' }, themeColor: '#E8E4DA', brand: true,
   },
   {
-    id: 'midnight-plush', name: 'Midnight Plush', tagline: 'Soft, rounded and after dark. For a personal command center.',
+    id: 'midnight-plush', name: 'Midnight Plush', tagline: 'Soft, rounded and after dark. For a personal setup.',
     swatch: ['#1A1320', '#2D2238', '#F6EAD0', '#FF9DB8'], demo: { theme: 'midnight-plush', mode: 'dark' }, themeColor: '#1A1320',
   },
   {

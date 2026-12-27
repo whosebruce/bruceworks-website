@@ -21,16 +21,16 @@ const Cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export const FAQ_GROUPS: FAQGroup[] = [
   {
-    id: 'command-center', label: 'The Command Center',
+    id: 'baselyn', label: 'Baselyn',
     items: [
       {
-        q: 'What is the Command Center?',
-        a: 'One private dashboard on a machine you own. Your files, notes, documents, tasks, content and AI agents live in one place instead of a stack of separate apps. I install it, build it to how you work, and train you on it.',
-        link: { label: 'See what it does', href: '/command-center/' },
+        q: 'What is Baselyn?',
+        a: 'Say it “base line.” It’s one private place for your files, notes, documents, tasks, content and AI agents, on a machine you own, instead of a stack of separate apps. It has two parts: Baselyn OS on your computer, and the Baselyn app on your phone or tablet. I install it, build it to how you work, and train you on it. It’s in private beta today.',
+        link: { label: 'See what it does', href: '/baselyn/' },
       },
       {
         q: 'Is it an app I download?',
-        a: 'No. It’s done for you. I install it on your hardware, switch on the modules you use and move your work in. The code stays private; the machine, your files and your data are yours.',
+        a: 'No. It’s done for you. I install Baselyn OS on your hardware, switch on the modules you use and move your work in. The Baselyn app for iPhone, iPad and Android is in private beta too, and it isn’t in the App Store yet. The machine, your files and your data are yours.',
       },
       {
         q: 'What’s in it today?',
@@ -43,7 +43,7 @@ export const FAQ_GROUPS: FAQGroup[] = [
       },
       {
         q: 'Is this ChatGPT with a new skin?',
-        a: 'No. ChatGPT or another AI plan powers the agents, but the Command Center is where your files, tasks and approvals live, so the agents work with real context instead of whatever you paste into a chat.',
+        a: 'No. ChatGPT or another AI plan powers the agents, but Baselyn is where your files, tasks and approvals live, so the agents work with real context instead of whatever you paste into a chat.',
       },
     ],
   },
@@ -87,7 +87,7 @@ export const FAQ_GROUPS: FAQGroup[] = [
     items: [
       {
         q: 'What does “agent-native” mean?',
-        a: 'Your AI agents live inside the Command Center, next to your documents, calendar and files, so they work with real context. Each one has its own job, its own briefing and its own approvals.',
+        a: 'Your AI agents live inside Baselyn, next to your documents, calendar and files, so they work with real context. Each one has its own job, its own briefing and its own approvals.',
       },
       {
         q: 'Can an agent do something I didn’t approve?',
@@ -109,7 +109,7 @@ export const FAQ_GROUPS: FAQGroup[] = [
       },
       {
         q: 'How do updates work?',
-        a: `New features roll in without touching your look. With Command, I roll them in for you, run health checks, verify your backups and fix what breaks. Without Command, your system keeps running the way it was installed.`,
+        a: `New features roll in without touching your look. With Support, I roll them in for you, run health checks, verify your backups and fix what breaks. Without Support, your system keeps running the way it was installed.`,
       },
       {
         q: 'What’s coming next?',
@@ -124,7 +124,7 @@ export const FAQ_GROUPS: FAQGroup[] = [
     items: [
       {
         q: 'What does it cost?',
-        a: `Every business is different, so there are three ways in: websites ${priceText({ price: WEBSITES.quick.price, from: true })}, the AI Leverage Audit at ${audit.remote} remote, and a Command Center ${priceText(foundation)}, paid once. Every price is on the pricing page, and your exact price is set in writing before work starts.`,
+        a: `Every business is different, so there are three ways in: websites ${priceText({ price: WEBSITES.quick.price, from: true })}, the AI Leverage Audit at ${audit.remote} remote, and a Baselyn setup ${priceText(foundation)}, paid once. Every price is on the pricing page, and your exact price is set in writing before work starts.`,
         link: { label: 'Every price', href: '/pricing/' },
       },
       {
@@ -162,7 +162,7 @@ export const FAQ_GROUPS: FAQGroup[] = [
       },
       {
         q: 'Can I get just one workflow built?',
-        a: `Yes. A workflow buildout (${workflowAddOn.price}) can be booked on its own after the audit; you don’t need the Command Center for it. I build it in the tools you already use, write it down, train whoever runs it and hand it over. Book it within 30 days of the audit and the audit fee comes off. Anything bigger than one job is a scoped build.`,
+        a: `Yes. A workflow buildout (${workflowAddOn.price}) can be booked on its own after the audit; you don’t need Baselyn for it. I build it in the tools you already use, write it down, train whoever runs it and hand it over. Book it within 30 days of the audit and the audit fee comes off. Anything bigger than one job is a scoped build.`,
       },
     ],
   },

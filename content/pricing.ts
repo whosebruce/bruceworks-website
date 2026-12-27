@@ -1,10 +1,10 @@
 // The tiers, approved by Bruce on 2026-10-01 (the audit prices are his existing ones). Change a number here only with
-// his say-so. Done-for-you only: the Command Center's code stays private; every tier is Bruce setting it up for you.
+// his say-so. Done-for-you only: every Baselyn tier is Bruce setting it up for you.
 // 2026-10-04 (Bruce): Tier 04 Command is now Bruce hosting it, $295 a month with everything the old monthly care had,
 // after a Foundation or Operator build, limited slots, fit confirmed first. Care on the client's own machine stays as
 // its own monthly option at the same price (CARE below).
 // 2026-10-06 (Bruce): a workflow buildout can be booked on its own after the audit, in the tools the client already uses
-// (no Command Center needed). No bare install or cheap VPS setup fee: a server in the client's name is still a
+// (no Baselyn needed). No bare install or cheap VPS setup fee: a server in the client's name is still a
 // Foundation or Operator build. The audit fee comes off a standalone workflow buildout booked within 30 days, too.
 
 export const PRICES_APPROVED = true;
@@ -34,7 +34,7 @@ export const TIERS: Tier[] = [
   {
     id: 'foundation', op: 'TIER 02', name: 'Foundation', price: '$1,950', from: true, per: 'one time', sub: 'House call and install',
     forWho: 'You want it set up for you: your gear checked, one dashboard installed, and your AI taught your business.',
-    includes: ['A house call: in person in San Diego, or by video call anywhere', 'What you already own checked first: your computer, network and accounts', 'Your Command Center installed on a machine you own, up to 6 modules', 'Your business written down for AI: services, prices, policies, common questions and how you talk', 'Connected to the AI you already pay for: ChatGPT, Claude, Grok or Gemini', 'One AI agent set up, with five real jobs tested on your own work', 'Your files organized into one structure, on a stock theme', 'One 90-minute training session, 14 days of support'],
+    includes: ['A house call: in person in San Diego, or by video call anywhere', 'What you already own checked first: your computer, network and accounts', 'Baselyn installed on a machine you own, up to 6 modules', 'Your business written down for AI: services, prices, policies, common questions and how you talk', 'Connected to the AI you already pay for: ChatGPT, Claude, Grok or Gemini', 'One AI agent set up, with five real jobs tested on your own work', 'Your files organized into one structure, on a stock theme', 'One 90-minute training session, 14 days of support'],
     cta: { label: 'Start with Foundation', href: '/contact/?topic=foundation' },
   },
   {
@@ -46,7 +46,7 @@ export const TIERS: Tier[] = [
   {
     id: 'app', op: 'TIER 04', name: 'Custom app', price: '$2,950', from: true, per: 'one time', sub: 'Software built for you',
     forWho: 'You need software that doesn’t exist yet, or you pay every month for an app that almost fits.',
-    includes: ['One job done well: the screens, the sign-in and the data behind it', 'For the web or your phone', 'Runs on a machine or an account you own', 'No Command Center needed', 'Scope, price and timeline in writing before work starts', 'Training on your real work, and 30 days of fixes after launch'],
+    includes: ['One job done well: the screens, the sign-in and the data behind it', 'For the web or your phone', 'Runs on a machine or an account you own', 'No Baselyn needed', 'Scope, price and timeline in writing before work starts', 'Training on your real work, and 30 days of fixes after launch'],
     cta: { label: 'Book a free call', href: '/book/?event=fit' },
   },
   {
@@ -181,7 +181,7 @@ export const WEBSITES = {
 export const AUDIT_BUILD_NOTE = `Want one job running for you, not just written down? A workflow buildout (${ADD_ONS.find((a) => a.name === 'Workflow buildout')!.price}) can follow the audit on its own. Working software, integrations or several connected workflows need a separately scoped build.`;
 
 // 2026-11-30 DRAFT (Bruce): hosting comes off the menu. Bruce does not run customers' systems on his own servers: the
-// point of the Command Center is that it is local and it is yours. The old Tier 04 Command (hosted, $295 a month) is
+// point of Baselyn is that it is local and it is yours. The old Tier 04 Command (hosted, $295 a month) is
 // gone; the same monthly price is now Support on the customer's own machine (CARE above), and Tier 04 is the custom
 // app. No machine at home? It goes on a cloud server in the customer's name, as part of a build.
 export const HOSTING_LITE = 'No spare machine? I can install it on a cloud server in your name, as part of a Foundation or Operator build. You pay the cloud provider directly, and it stays yours.';
@@ -196,11 +196,11 @@ export const FREE_REPORT_CALL = `${FIT_CALL}&for=report`;
 // from $2,950, so /pricing/ reads as four lines: websites, the audit, the house call and a custom app. It is NOT a
 // fourth door: outside /pricing/ the home page still says "Scoped" until Bruce says. Foundation and Operator are worded
 // as what Bruce does (he comes out, checks the gear, installs, connects, and writes the business down so any AI the
-// owner already pays for knows it), since the software itself is headed to open source. Same prices.
+// owner already pays for knows it). Same prices.
 // 2026-10-22 (Bruce): three doors. Outside /pricing/ these are the only prices the site shows, always worded this way,
 // each with one button to the free call. Every other price lives on /pricing/ (and /pricing.md), and the audit's own
 // pages show its in-person price. No "was" or "normally" prices anywhere (Bus. & Prof. Code §17501).
-export type Door = { id: 'websites' | 'audit' | 'command-center'; name: string; price: string; from?: boolean; per?: string; line: string; cta: { label: string; href: string }; more: string };
+export type Door = { id: 'websites' | 'audit' | 'baselyn'; name: string; price: string; from?: boolean; per?: string; line: string; cta: { label: string; href: string }; more: string };
 const tierById = (id: Tier['id']) => TIERS.find((t) => t.id === id)!;
 export const DOORS: Door[] = [
   { id: 'websites', name: 'Websites', price: WEBSITES.quick.price, from: true,
@@ -209,7 +209,7 @@ export const DOORS: Door[] = [
   { id: 'audit', name: 'AI Leverage Audit', price: tierById('recon').price, per: 'remote',
     line: 'Your workflow mapped, the first things worth fixing ranked, and a 30-day plan you can run without me.',
     cta: { label: 'Book a free call', href: FIT_CALL }, more: '/ai-leverage-audit/' },
-  { id: 'command-center', name: 'Command Center', price: tierById('foundation').price, from: true,
-    line: 'I come out, check the gear you own, install one private dashboard and teach your AI your business.',
-    cta: { label: 'Book a free call', href: FIT_CALL }, more: '/command-center/' },
+  { id: 'baselyn', name: 'Baselyn setup', price: tierById('foundation').price, from: true,
+    line: 'I come out, check the gear you own, install Baselyn on it and teach your AI your business.',
+    cta: { label: 'Book a free call', href: FIT_CALL }, more: '/baselyn/' },
 ];

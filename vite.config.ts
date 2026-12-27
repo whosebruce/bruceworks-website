@@ -1,6 +1,6 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
-import { AGENT_DOCS, LLMS_TXT_PATH, llmsTxt } from './content/agent-docs'
+import { AGENT_DOCS, LLMS_TXT_PATH, MOVED_DOCS, llmsTxt, movedDoc } from './content/agent-docs'
 import { fieldBriefStub } from './scripts/field-brief-stub.mjs'
 
 // The markdown copies of the key pages (/pricing.md, /faq.md, …) and /llms.txt for AI agents, written from content/ on
@@ -10,6 +10,7 @@ const agentFiles = (): Plugin => {
     const generated = new Date().toISOString().slice(0, 10)
     return {
       ...Object.fromEntries(AGENT_DOCS.map((d) => [d.path, { type: 'text/markdown; charset=utf-8', body: d.body(generated) }])),
+      ...Object.fromEntries(MOVED_DOCS.map((d) => [d.from, { type: 'text/markdown; charset=utf-8', body: movedDoc(d, generated) }])),
       [LLMS_TXT_PATH]: { type: 'text/plain; charset=utf-8', body: llmsTxt() },
     }
   }

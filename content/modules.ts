@@ -1,4 +1,4 @@
-// What's inside the Command Center. Only modules that ship today are "live"; anything designed but not built says so.
+// What's inside Baselyn. Only modules that ship today are "live"; anything designed but not built says so.
 // Each is a switch in the OS (Settings → Features), so a client turns on what they use and nothing else.
 
 export type ModuleId =

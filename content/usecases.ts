@@ -1,6 +1,6 @@
 import type { ModuleId } from './modules';
 
-// "One place for every mission": a day in the Command Center for different people. Each step names the module it uses.
+// "One place for every mission": a day in Baselyn for different people. Each step names the module it uses.
 export type UseCase = { id: string; who: string; line: string; day: { time: string; what: string; module: ModuleId }[] };
 
 export const USE_CASES: UseCase[] = [

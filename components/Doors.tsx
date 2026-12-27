@@ -5,7 +5,7 @@ import { Display, OpTag, PhotoPanel } from './brand';
 import { STILLS } from '../content/media';
 import { DOORS, FIT_CALL, type Door } from '../content/pricing';
 
-// The three doors (Bruce, 2026-10-22): websites, the audit and the Command Center, each with its starting price and one
+// The three doors (Bruce, 2026-10-22): websites, the audit and the Baselyn setup, each with its starting price and one
 // button. Home and the offer pages lead with them; the closing band at the bottom of most pages lists them again. Every
 // other price lives on /pricing/.
 

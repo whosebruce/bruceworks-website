@@ -184,6 +184,52 @@ for (const route of seo.routes) {
   written += 1;
 }
 
+// Pages that moved (`redirects` in seo/routes.json). GitHub Pages can't answer with a 301 of its own choosing, so each old
+// address gets a small page that sends people on right away and tells search engines where it went (the canonical link).
+// The script keeps ?query and #section; without JavaScript the refresh inside <noscript> does the move. It can't sit
+// outside <noscript>: a refresh would race the script and drop the #section. It carries the new page's link preview, so
+// an old link pasted in a text still looks right.
+const buildRedirect = ({ to }) => {
+  const route = seo.routes.find((r) => r.path === to);
+  if (!route) throw new Error(`generate-route-shells: redirect target ${to} is not a route`);
+  const url = `${seo.site.origin}${to}`;
+  const title = escapeHtml(route.title);
+  const description = escapeHtml(route.ogDescription ?? route.description);
+  return `<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${title}</title>
+    <link rel="canonical" href="${url}">
+    <script>window.location.replace(${JSON.stringify(to)} + window.location.search + window.location.hash);</script>
+    <noscript><meta http-equiv="refresh" content="0; url=${to}"></noscript>
+    <meta name="description" content="${description}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="${url}">
+    <meta property="og:site_name" content="${escapeHtml(seo.site.siteName)}">
+    <meta property="og:title" content="${title}">
+    <meta property="og:description" content="${description}">
+    <meta property="og:image" content="${seo.site.ogImage}">
+    <meta name="twitter:card" content="summary_large_image">
+  </head>
+  <body>
+    <p>This page moved to <a href="${to}">${url.replace('https://', '')}</a>.</p>
+  </body>
+</html>
+`;
+};
+
+for (const redirect of seo.redirects) {
+  const target = join(dist, redirect.from.replace(/^\/|\/$/g, ''), 'index.html');
+  if (existsSync(target)) {
+    console.error(`generate-route-shells: ${redirect.from} is both a page and a redirect`);
+    process.exit(1);
+  }
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, buildRedirect(redirect));
+}
+
 // 404.html: GitHub Pages serves this (with a real 404 status) for unknown
 // paths; the app shell renders the React NotFound page there.
 writeFileSync(
@@ -196,4 +242,4 @@ writeFileSync(
   })
 );
 
-console.log(`generate-route-shells: wrote ${written} route shells + 404.html into dist/`);
+console.log(`generate-route-shells: wrote ${written} route shells, ${seo.redirects.length} redirect(s) + 404.html into dist/`);

@@ -13,20 +13,21 @@ type Entry = { key: string; label: string; href: string } | { key: string; label
 // The top bar: groups that open into a panel (each page with one line on what's there), and the pages buyers and
 // agencies go straight to, Websites, Pricing and Government, as plain links (Bruce, 2026-10-01; Websites 2026-11-01).
 // Services first, then Products (Bruce, 2026-11-14): what Bruce Works does, then what it has built. Redlyn and Chalklyn
-// are their own products with their own sites (redlyn.app, chalklyn.app); the Command Center is "Bruce Works OS" there. No prices in the panels:
+// are their own products with their own sites (redlyn.app, chalklyn.app); Baselyn gets its own page here,
+// /baselyn/ (its own site is switched in content/baselyn.ts). No prices in the panels:
 // outside /pricing/ the only prices are the three doors (content/pricing.ts).
 export const NAV: Entry[] = [
   { key: 'services', label: 'Services', items: [
     { label: 'Websites', href: '/websites/', blurb: 'A site built for phones. See your homepage before you pay.' },
     { label: 'Custom apps', href: '/#built', blurb: 'Software built around how you work. Scoped on a free call, price in writing.' },
-    { label: 'AI agents and setup', href: '/services/#command-center-foundation', blurb: 'One dashboard and an AI agent, on a machine you own.' },
+    { label: 'AI agents and setup', href: '/services/#baselyn-setup', blurb: 'Baselyn and an AI agent, set up on a machine you own.' },
     { label: 'AI Leverage Audit', href: '/ai-leverage-audit/', blurb: 'Not sure where to start? Your workflow mapped and a 30-day plan.' },
     { label: 'Every service', href: '/services/', blurb: 'The audit, the builds, workflows, care and training, done for you.' },
   ] },
   { key: 'products', label: 'Products', items: [
-    { label: 'Bruce Works OS', href: '/command-center/', blurb: 'The Command Center: your own app for files, docs, tasks and AI agents. Customize it how you want.' },
+    { label: 'Baselyn', href: '/baselyn/', blurb: 'Say it “base line.” Files, docs, tasks and AI agents in one place, on a machine you own.' },
     { label: 'Live Demo', href: '/live-demo/', blurb: 'Click around the real thing, on sample data.' },
-    { label: 'Themes', href: '/themes/', blurb: 'Your Command Center in your brand, or one of ours.' },
+    { label: 'Themes', href: '/themes/', blurb: 'Baselyn in your brand, or one of ours.' },
     { label: 'Redlyn', href: 'https://redlyn.app/', external: true, tag: 'iOS', blurb: 'The mileage and car app that draws the line on every drive.' },
     { label: 'Chalklyn', href: 'https://chalklyn.app/', external: true, tag: 'iOS · Android', blurb: 'A time clock for trades crews. The signed hours stay theirs.' },
   ] },

@@ -12,7 +12,7 @@ Outside /pricing/, the site shows three prices and no others, always worded the 
 |---|---|---|---|
 | Websites | from $500 | Book a free call | the free 30-minute call, `/book/?event=fit` (`FIT_CALL`); "What you get" goes to /websites/ |
 | AI Leverage Audit | $197 remote | Book a free call | the same free call |
-| Command Center | from $1,950 | Book a free call | the same free call |
+| Baselyn setup | from $1,950 | Book a free call | the same free call |
 
 Each door also has a small "What you get" link. Under them: "Every price is on the pricing page. Scope and price in
 writing before work starts."
@@ -40,7 +40,7 @@ writing before work starts."
 /websites/ asks for one free step instead of the free call button: "Get my free preview" (`FREE_PREVIEW_CALL`) or "Get my
 free report" (`FREE_REPORT_CALL`). Both are the same free call; /book/ says which it's for and pre-fills the booking notes.
 
-Everywhere else (Services, Command Center, Live Demo, Why Us, Themes, Contact, case studies, field notes) shows only
+Everywhere else (Services, Baselyn, Live Demo, Why Us, Themes, Contact, case studies, field notes) shows only
 the door prices or none. The main button is "Book a free call", not "Book the audit".
 
 ## Rules

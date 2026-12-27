@@ -111,7 +111,7 @@ export const CaseStudies: React.FC = () => {
           </div>
           <div className="reveal space-y-4 text-lg text-ink-2">
             <p>Each client theme comes from the brand kit or design I made for that client: the colors, the type, the corners and the line weight. Nothing else. No logo, no mascot, no photos, no copy.</p>
-            <p>Wear one and the header, the buttons, the panels and this text change over. Take it off and you're back where you were. A Command Center can wear your brand the same way.</p>
+            <p>Wear one and the header, the buttons, the panels and this text change over. Take it off and you're back where you were. Baselyn can wear your brand the same way.</p>
             <Link to="/themes/" className="label inline-block hover:!text-ink">Every theme, side by side →</Link>
           </div>
         </div>

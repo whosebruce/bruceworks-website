@@ -21,7 +21,7 @@ import { LOOPS } from '../content/media';
 // (approved by Bruce).
 
 /** Where each door's prices are on this page. */
-const DOOR_ANCHOR: Record<(typeof DOORS)[number]['id'], string> = { websites: '#websites', audit: '#tiers', 'command-center': '#tiers' };
+const DOOR_ANCHOR: Record<(typeof DOORS)[number]['id'], string> = { websites: '#websites', audit: '#tiers', baselyn: '#tiers' };
 
 export const Pricing: React.FC = () => {
   useReveal();
@@ -33,7 +33,7 @@ export const Pricing: React.FC = () => {
   const brief = LOOPS.missionBrief;
   const steps = [
     ['01', 'Recon', `The ${audit.remote} audit maps how you work and names the first things worth fixing.`],
-    ['02', 'Build', 'I come out, check the gear you own and install your Command Center, with only the modules you use.'],
+    ['02', 'Build', 'I come out, check the gear you own and install Baselyn, with only the modules you use.'],
     ['03', 'Train', 'You and your people learn it on your real work, not a demo.'],
     ['04', 'Support', 'Optional: I keep it current on your machine. New features roll in; your theme stays yours.'],
   ];
@@ -44,7 +44,7 @@ export const Pricing: React.FC = () => {
       <PageIntro
         op="OP-05" tag="Pricing"
         title={<>Pay once. <span className="sig">Own the system.</span></>}
-        sub={<p>Start with a clear plan. Add a build when it makes sense. The audit is a plan and one thing you keep. Foundation and Operator are house calls: I check the gear you already own, install your Command Center on it, connect your accounts and write your business down so the AI you already pay for knows it. Paid once. A custom app is its own job, with no Command Center needed. After a build, monthly Support is optional: I keep it current on your machine. Stop anytime.</p>}
+        sub={<p>Start with a clear plan. Add a build when it makes sense. The audit is a plan and one thing you keep. Foundation and Operator are house calls: I check the gear you already own, install Baselyn on it, connect your accounts and write your business down so the AI you already pay for knows it. Paid once. A custom app is its own job, with no Baselyn needed. After a build, monthly Support is optional: I keep it current on your machine. Stop anytime.</p>}
         actions={<>
           <a href="#loadout" className="btn btn-primary">Build your loadout <ArrowRight size={18} /></a>
           <Link to={FIT_CALL} className="btn btn-outline">Book a free call</Link>
@@ -208,7 +208,7 @@ export const Pricing: React.FC = () => {
           <div>
             <SectionHeader num="04" label="Hardware" />
             <Display className="reveal mt-8 text-5xl md:text-6xl">It runs on <span className="sig">a machine you own.</span></Display>
-            <p className="reveal mt-6 hidden text-lg text-ink-2 md:block">Not a seat in somebody else’s app. The Command Center runs on hardware you control: a machine at your place, or a cloud server in your name. Your files sit on storage you can see and back up.</p>
+            <p className="reveal mt-6 hidden text-lg text-ink-2 md:block">Not a seat in somebody else’s app. Baselyn runs on hardware you control: a machine at your place, or a cloud server in your name. Your files sit on storage you can see and back up.</p>
             <ul className="reveal mt-6 space-y-2.5 text-ink md:space-y-3">
               <Check>Hardware is at cost. You pay what the machine costs, and I set it up.</Check>
               <Check>Reachable from your devices on your network, and remotely if you want it that way.</Check>
