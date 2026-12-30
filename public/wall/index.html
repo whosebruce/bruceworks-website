@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How It All Connects | Bruce Works LLC</title>
+<meta name="description" content="One man, a pile of computers and eight AI helpers, on one 3D detective wall. Play the tour, tap any card, or pull a string.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#1c1916">
+<link rel="canonical" href="https://bruceworks.net/wall/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bruceworks.net/wall/">
+<meta property="og:site_name" content="Bruce Works LLC">
+<meta property="og:title" content="How It All Connects">
+<meta property="og:description" content="One man, a pile of computers and eight AI helpers, on one 3D detective wall. Play the tour, tap any card, or pull a string.">
+<meta property="og:image" content="https://bruceworks.net/og/wall.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A detective wall of photos, app icons and colored string, with T3 Code and Baselyn in the middle.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How It All Connects">
+<meta name="twitter:description" content="One man, a pile of computers and eight AI helpers, on one 3D detective wall. Play the tour, tap any card, or pull a string.">
+<meta name="twitter:image" content="https://bruceworks.net/og/wall.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body class="loading">
+<canvas id="wall" tabindex="0" aria-label="A 3D detective wall. Drag to move, scroll or pinch to zoom, tap a card to read about it. The Evidence List button has everything as plain text."></canvas>
+<div id="shade" aria-hidden="true"></div>
+
+<section id="intro">
+  <h1><span>How It All</span> <span>Connects</span></h1>
+  <p>One man, a pile of computers and eight AI helpers. This is every machine, app and agent, and the string that ties them together.</p>
+  <div class="row"><button id="go" class="yellow" disabled>Hanging The Photos</button><button id="look" class="plain" hidden>Look Around</button></div>
+  <small>Two and a half minutes, with sound. By <a href="/">Bruce Works</a>.</small>
+</section>
+
+<header id="chapter" hidden><b></b><span></span><button id="endcase" aria-label="Put the wall back" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+<ol id="stops" hidden></ol>
+<div id="caption" hidden></div>
+<div id="tip" hidden></div>
+
+<aside id="note" hidden aria-live="polite"><div class="paper"><button class="x" aria-label="Close this note"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2></h2><p class="kind"></p><p class="what"></p><h3>Strung To</h3><ul></ul></div></aside>
+<aside id="list" hidden aria-label="Evidence list"><div class="paper"><button class="x" aria-label="Close the list"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Evidence List</h2><p class="lead">Everything on the wall. Tap one to go to it.</p><div class="groups"></div><p class="lead">Every device photo is Bruce's own gear, cropped and printed in black and white. App icons belong to their owners.</p></div></aside>
+<div id="cases" class="menu" hidden><h3>Follow A Case</h3></div>
+<div id="strings" class="menu" hidden><h3>Show One Kind Of String</h3></div>
+
+<aside id="end" hidden aria-label="What next"><div class="paper"><h2>Want One For Your Business?</h2><div class="row"><a class="yellow" href="/book/?event=fit">Book A Call</a><button id="endlook">Look Around</button></div><a class="home" href="/">Bruce Works Home</a></div></aside>
+
+<nav id="dock" hidden aria-label="Controls">
+  <div id="steps"></div>
+  <div class="row">
+    <button id="play" class="yellow"><svg viewBox="0 0 24 24"><path class="p1" d="M8 5l11 7-11 7z"/><path class="p2" d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg><span>Play The Tour</span></button>
+    <button data-menu="cases"><svg viewBox="0 0 24 24"><path d="M4 18c4 0 3-6 7-6s3-6 9-6"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="6" r="2"/></svg><span>Cases</span></button>
+    <button data-menu="strings"><svg viewBox="0 0 24 24"><path d="M3 7c6 6 12-4 18 2M3 15c6 6 12-4 18 2"/></svg><span>String</span></button>
+    <button id="openlist"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>List</span></button>
+    <button id="home"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Whole Wall</span></button>
+    <button id="sound" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 010 7M19 6a9 9 0 010 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg><span class="small">Sound</span></button>
+  </div>
+</nav>
+<noscript><p style="position:fixed;inset:24px auto auto 24px;max-width:36ch;font:18px/1.5 sans-serif">This wall needs JavaScript. <a href="/" style="color:inherit">Go to Bruce Works</a>.</p></noscript>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

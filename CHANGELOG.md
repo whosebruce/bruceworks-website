@@ -4,6 +4,16 @@ Every release of [bruceworks.net](https://bruceworks.net). The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/)
 for the site as a whole (see "Releases" in the README).
 
+## [2.24.0] - 2026-12-30
+
+### Added
+- **The wall, at `/wall/`** (Bruce, 2026-12-30: "yea to putting it on my page"). A 3D detective wall of how his own setup fits together: every machine,
+  app and AI helper, with string between them, a narrated tour and a card to tap for each one. When the tour ends it
+  asks one thing: "Want one for your business?" with a button to the free call. It has its own link preview. It's a
+  plain page in `public/wall/`, made by `tools/site.mjs` in the wall's own source folder, so don't edit it by hand. It
+  loads nothing from other sites. The words wait for the voice, so a slow connection never shows them in silence.
+  Nothing on the home page links to it yet.
+
 ## [2.23.1] - 2026-12-29
 
 ### Changed

@@ -296,6 +296,7 @@ async function main() {
   const expectedLocs = new Set([
     ...seo.routes.filter((route) => route.sitemap).map((route) => `${siteOrigin}${route.path}`),
     ...seo.staticPages.map((page) => `${siteOrigin}${page.path}`),
+    ...seo.standalonePages.map((page) => `${siteOrigin}${page.path}`),
   ]);
   check(
     'sitemap matches indexable routes exactly',
@@ -694,6 +695,17 @@ async function main() {
         'no blocks and no audit form': "!document.querySelector('.swap-block') && !document.getElementById('contact-form')",
       },
     });
+  }
+
+  // The wall (/wall/): a generated page of its own. It loads nothing from other sites, shows a link preview, and ends with
+  // one next step (the free call) and a way home.
+  {
+    const wall = await fetch(`${origin}/wall/`), html = await wall.text();
+    const code = html + await (await fetch(`${origin}/wall/app.js`)).text() + await (await fetch(`${origin}/wall/style.css`)).text();
+    check('/wall/ → 200 with its own canonical and preview picture', wall.status === 200 && html.includes(`<link rel="canonical" href="${siteOrigin}/wall/"`) && html.includes(`content="${siteOrigin}/og/wall.jpg"`), `got ${wall.status}`);
+    check('/wall/ preview picture exists', (await fetch(`${origin}/og/wall.jpg`)).status === 200);
+    check('/wall/ loads nothing from other sites', [...code.matchAll(/https?:\/\/([\w.-]+)/g)].every(([, host]) => ['bruceworks.net', 'www.w3.org'].includes(host)));
+    check('/wall/ ends with the free call and a way home', html.includes('href="/book/?event=fit"') && html.includes('class="home" href="/"'));
   }
 
   for (const slug of ['lantern-row-builders', 'quartz-hollow-electric', 'thistle-road-tax-service']) {
