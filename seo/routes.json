@@ -641,6 +641,12 @@
       "sitemap": { "changefreq": "monthly", "priority": "0.8", "lastmod": "2026-07-17" }
     }
   ],
+  "standalonePages": [
+    {
+      "path": "/wall/",
+      "sitemap": { "changefreq": "monthly", "priority": "0.5", "lastmod": "2026-12-29" }
+    }
+  ],
   "notFound": {
     "title": "Page Not Found | Bruce Works LLC",
     "description": "Wrong grid square. Head back to the Bruce Works home page, try the live demo of Baselyn, or contact Bruce.",

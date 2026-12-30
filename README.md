@@ -92,6 +92,7 @@ The build writes to `dist/`, which is not committed.
 | Review | `/review/` | `noindex`, not in the sitemap |
 | Privacy Policy | `/privacy-policy/` | Static HTML in `public/` |
 | SMS Consent and Messaging Terms | `/sms-consent/` | Static HTML in `public/` |
+| The Wall | `/wall/` | 3D wall of how Bruce's setup connects; generated, in `public/wall/` |
 
 A page that moves keeps its old address: add it to `redirects` in `seo/routes.json` and the build writes a small page there that sends visitors on at once, with their `?query` and `#section`, and tells search engines the new address. (GitHub Pages can't send a 301 for an address we choose.) `/command-center/` goes to `/baselyn/` this way. Links on the site always use the new address; the route check holds that.
 
