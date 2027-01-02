@@ -4,6 +4,17 @@ Every release of [bruceworks.net](https://bruceworks.net). The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/)
 for the site as a whole (see "Releases" in the README).
 
+## [2.24.1] - 2027-01-01
+
+### Changed
+- **New drawings of Bruce all over the site**, from the one cartoon he picked (Bruce, 2027-01-01: "send it"): the crew at
+  the desk and its moving version, the pointing, sign and whiteboard poses, his card in the crew motion graphic, the
+  poster in the Studio one, and the two drawings inside the live demo. Same file names and sizes, so no page moved.
+- Otto's shirt in the crew motion graphic no longer carries another company's logo.
+
+### Removed
+- Two old poses no page used (`bruce-cta-salute`, `bruce-cta-thumbs-up`).
+
 ## [2.24.0] - 2026-12-30
 
 ### Added
